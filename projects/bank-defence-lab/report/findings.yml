@@ -1,0 +1,194 @@
+# The findings of lessons 7 to 11, written so that somebody acts. report.py checks this file and builds REPORT.md from it.
+# There is no field for "closed": the state is calculated from the notes of retest.py.
+# Every bank, person, customer and address here is invented. The commands and their output are real: they ran on 25 December 2026.
+report:
+  title: Security review of Sitara Bank, second report
+  date: 2026-12-25
+  tester: the security engineer
+  for: Saba, head of security, and the board
+  tested: The payment network, the new customer portal, the list of accounts and rights, the repair list for servers, and one cloud key. All in a practice copy with invented data.
+  headline: A stranger has read our customer list. And one guessed password was enough to take over the whole bank.
+  not_tested:
+    - The computers of our staff. Would we notice a bad program there?
+    - Cash machines, phones and card systems.
+    - Whether more copies of the stolen customer list exist. Nobody can test that.
+    - Whether the other 45 server repairs are done. Eleven of them can't wait, three on the mail server.
+
+people:                             # one person per job. A team can't be called at three in the morning
+  Rehan: network and directory
+  Bilal: portal, internet banking and cloud programs
+  Saba: head of security
+  Junaid: head of branch operations
+
+decisions:                          # what only the board can decide. At most three
+  - ask: Name one person who decides today whether we must tell the customers on the list and the regulator.
+    by: 2026-12-25
+    cost: One day of work for the legal team, and perhaps bad news in public.
+    if_not: The law may give us little time, and the customers hear it from somebody else.
+  - ask: Allow us to switch off internet banking on Sunday 27 December from 02:00 to 04:00 for an update.
+    by: 2026-12-26
+    cost: Two hours without internet banking, in the quietest night of the week.
+    if_not: Strangers can reach a known hole day and night. Bilal checks today whether they can use it.
+  - ask: Give Rehan's team ten working days to take away old rights that nobody needs.
+    by: 2026-12-31
+    cost: The move of the branch in Quetta to the new network starts two weeks later.
+    if_not: 242 people can still take over the account that reads every file of the bank.
+
+findings:
+  - id: F1
+    title: Two servers that have nothing to do with payments can reach the program that pays
+    lesson: 7
+    who_can: Somebody who has taken over the log server or the file server. Staff computers can reach both.
+    costs: With one stolen password more, somebody sends payment orders in the name of the bank. The money is gone the same day.
+    severity:
+      level: high
+      reach: Not from outside and not from a staff computer. One of our own servers must fall first.
+      sure: We opened the door ourselves from both servers, one connection each. A real order was not tried.
+      loss: Money leaves the bank, and we would first look for the mistake at the web server.
+      would_change: Critical if one of these servers runs a forgotten program that shows the password. We found one on the log server and stopped it.
+    evidence:
+      - command: python3 probe.py door
+        seen: 2026-12-25
+        output: |
+          web -> pay 8443: open
+          logs -> pay 8443: open
+          files -> pay 8443: open
+          a server without need reaches the payment program: yes, 2 of 2
+          the web server reaches the payment program: yes
+    repair:
+      what: In the firewall table, write the web server into the column only_from of the line "servers to payments, 8443". The tested table is lesson-05/zones-tight.csv. It must replace net/zones.csv, or the old rule comes back at the next start.
+      lasting: false
+      stays: A server that borrows the web server's address still gets through. A certificate for the web server is the next step.
+    owner: Rehan
+    due: 2027-01-08
+    retest:
+      look: door
+      open_if: "a server without need reaches the payment program: yes"
+      closed_if: "a server without need reaches the payment program: no, 0 of 2"
+      works_if: "the web server reaches the payment program: yes"
+
+  - id: F2
+    title: In the new portal, a customer can open the statement of another customer
+    lesson: 9
+    who_can: Every customer with their own password. They change one number in the address of the page.
+    costs: From the day the portal opens, every customer can read the balance of every other customer. We would have to tell all of them, and the regulator.
+    severity:
+      level: medium
+      reach: Today only test users. The portal is not live yet.
+      sure: We did it with two invented customers, first as the owner, then as a stranger.
+      loss: No customer was hurt, because the opening was stopped in time.
+      would_change: Critical on the day the portal opens with this hole.
+    evidence:
+      - command: py -X utf8 probe.py record
+        seen: 2026-12-25
+        output: |
+          the owner opens statement 4712: 200, balance shown [removed]
+          another customer opens statement 4712: 200, balance shown [removed]
+    repair:
+      what: The query for a statement also asks for the customer who is signed in (WHERE id = ? AND customer_id = ?). The refusal is written down.
+      lasting: true
+      stays: Each new page of the portal needs the same check. The test with two customers must run before every release.
+    owner: Bilal
+    due: 2026-12-31
+    retest:
+      look: record
+      open_if: "another customer opens statement 4712: 200"
+      closed_if: "another customer opens statement 4712: 404, no balance"
+      works_if: "the owner opens statement 4712: 200, balance shown"
+
+  - id: F3
+    title: Every employee could become administrator of the whole bank
+    lesson: 10
+    who_can: Anybody who has the password of any one of our 240 employees. On 21 December a stranger guessed one.
+    costs: The whole bank. Whoever controls the list of accounts can read, change or stop every system, also the backups.
+    severity:
+      level: critical
+      reach: Any staff account is enough, and a stranger was signed in with one at 02:39 at night.
+      sure: The way is complete in our own list of rights, five steps, each one allowed. We didn't walk it on a live system.
+      loss: All systems at once. We would have to rebuild the bank from backups that we can't trust.
+      would_change: Lower only when the last people without need have lost the way to the backup account.
+    evidence:
+      - command: py -X utf8 probe.py way
+        seen: 2026-12-25
+        output: |
+          an ordinary employee can become directory admin: yes, 240 of 240
+          the way of s122: s122 -[member of]-> Branch Multan -[member of]-> All staff -[may change]-> nightly-copy.ps1 -[runs as]-> svc-backup -[member of]-> Directory admins
+          the backup account can still read the files: yes
+          people who can become the backup account: 242
+      - command: sqlcmd -S localhost -E -d AIL_DEV_BANKDEF -W -i ../identity/score.sql
+        seen: 2026-12-25
+        output: |
+          at_utc source got_in_from_there
+          2026-12-21 02:39:40 203.0.113.50 s122
+    repair:
+      what: Take the account svc-backup out of the group Directory admins. It keeps the right to read files, so the backup still runs.
+      lasting: true
+      stays: 242 people can still become svc-backup, and that account reads every file (decision 3). And s122 needs a new password. Our retest doesn't look at that.
+    owner: Rehan
+    due: 2026-12-28
+    retest:
+      look: way
+      open_if: "an ordinary employee can become directory admin: yes"
+      closed_if: "an ordinary employee can become directory admin: no, 0 of 240"
+      works_if: "the backup account can still read the files: yes"
+
+  - id: F4
+    title: Internet banking runs on a web server with a known hole
+    lesson: 8
+    who_can: Anybody on the internet, if the part of the server with the hole is switched on. No password is needed.
+    costs: In the worst case a stranger runs our internet banking. Customers would be locked out for days while we build it new.
+    severity:
+      level: high
+      reach: Both servers face the internet. We count the part as switched on until Bilal has looked.
+      sure: The scanner reports it from the version number. We didn't try it, because a try can stop the server. The same servers have an older hole that is really used, but only by somebody who is already inside. For this one the makers knew of no attack when they repaired it. The public forecast says 97% that somebody, somewhere, uses it within 30 days.
+      loss: Every online customer, and the name of the bank. It is number 23 on our repair list, and the team manages 20.
+      would_change: Lower if the Lua part (mod_lua) is switched off. Critical if the hole appears on the list of holes that are really used.
+    evidence:
+      - command: py -X utf8 probe.py apache
+        seen: 2026-12-25
+        output: |
+          internet banking servers in the scan list: 2
+          an internet banking server has CVE-2021-44790: yes, 2 of 2
+          details: Apache web server, mod_lua, score 9.8, forecast 97%, KEV no, reach internet, place 23 in our order
+    repair:
+      what: Install Apache 2.4.54 or newer on both servers, not only the next small version. This also closes places 8, 24 and 25 of the repair list. Until then switch mod_lua off if nothing needs it.
+      lasting: true
+      stays: Our look reads the scan list, not the servers. After the update the scanner must run again, and a customer must sign in once. New holes will come, so one night per month must be free.
+    owner: Bilal
+    due: 2026-12-27
+    retest:
+      look: apache
+      open_if: "an internet banking server has CVE-2021-44790: yes"
+      closed_if: "an internet banking server has CVE-2021-44790: no, 0 of 2"
+      works_if: "internet banking servers in the scan list: 2"
+
+  - id: F5
+    title: A key to our customer list was left in a program, and a stranger has used it
+    lesson: 11
+    who_can: Anybody with a copy of the program's old versions. A stranger used the key on 10 October. How they got it, we don't know.
+    costs: The customer list is outside the bank, and nobody can bring it back. Customers will get calls and mails from people who know them.
+    severity:
+      level: critical
+      reach: The key worked from everywhere in the world, day and night.
+      sure: The cloud's own log shows it, one day after the key was deleted from the program. The address is not ours.
+      loss: It has already happened. The question is only how many customers, and whom we must tell.
+      would_change: Nothing makes this smaller. The log of the months before could make it bigger.
+    evidence:
+      - command: py -X utf8 probe.py key
+        seen: 2026-12-25
+        output: |
+          commit f879550 shows the key: kcl_[removed]
+          this old key opens the customer list today: yes
+          an active key may write the nightly statements: yes
+          in the cloud's log: 2026-10-10 03:14 read customers/list.csv from 198.51.100.77, not our address
+    repair:
+      what: Replace the key night-export. The new one may only write statements.
+      lasting: true
+      stays: The list is already copied. Not tested yet are the second key on the test branch, and the check of each commit for keys.
+    owner: Bilal
+    due: 2026-12-26
+    retest:
+      look: key
+      open_if: "this old key opens the customer list today: yes"
+      closed_if: "this old key opens the customer list today: no"
+      works_if: "an active key may write the nightly statements: yes"

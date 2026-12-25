@@ -1,0 +1,13 @@
+from,to,proto,port,reason
+staff,servers,tcp,80,staff open the intranet page
+staff,servers,tcp,445,staff use the shared files
+branches,servers,tcp,80,branches open the intranet page
+branches,servers,tcp,445,branches use the shared files
+servers,payments,tcp,8443,the web server sends payment orders to the payment program
+admin,servers,tcp,22,admins manage the servers
+admin,servers,tcp,80,admins check the intranet page
+admin,payments,tcp,1433,the database admin works on the payment database
+staff,internet,tcp,80,staff open websites
+branches,internet,tcp,80,branches open websites
+guest,internet,tcp,80,guests open websites
+cameras,servers,udp,514,cameras send their messages to the log server

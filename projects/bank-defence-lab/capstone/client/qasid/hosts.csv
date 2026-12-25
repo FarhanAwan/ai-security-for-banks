@@ -1,0 +1,8 @@
+host,zone,what
+app,app-zone,the server of the mobile app
+qasid,app-zone,the server of the assistant
+bank-db,data-zone,customer and account data
+core-pay,payment-zone,the program that sends money
+desk-pc,staff-zone,a computer of the refund desk
+guest,guest-zone,a visitor's phone in a branch
+provider,outside,the model house (another company)

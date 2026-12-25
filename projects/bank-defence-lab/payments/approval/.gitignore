@@ -1,0 +1,3 @@
+# The secret key of this lab. It must never go into git.
+code.key
+__pycache__/

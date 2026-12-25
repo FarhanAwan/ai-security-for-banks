@@ -1,0 +1,30 @@
+# Our version of the finding that you write in Task 2.
+findings:
+  - id: F6
+    title: Signing out of the new portal doesn't end anything at the bank
+    lesson: 9
+    who_can: Anybody who gets the old session value, for example from a shared computer. No password is needed.
+    costs: A stranger sees the customer's balance and statements after the customer has signed out and gone home.
+    severity:
+      level: low
+      reach: Only test users today, and the stranger must first get the value from the browser.
+      sure: We signed out and sent our own old value again. The statement opened.
+      loss: One customer at a time, and reading only. No order can be sent this way today.
+      would_change: High on the day the portal goes live, above all because the values are easy to guess (1001, 1002).
+    evidence:
+      - command: py -X utf8 probe.py session
+        seen: 2026-12-25
+        output: |
+          signed in, the customer opens their own statement: 200, balance shown [removed]
+          after sign-out, the old session opens the statement again: yes
+    repair:
+      what: At sign-out the bank deletes the session from its own list, not only from the browser. A session also ends after 15 idle minutes.
+      lasting: true
+      stays: A program on the customer's computer can still use the session while the customer is signed in.
+    owner: Bilal
+    due: 2026-12-31
+    retest:
+      look: session
+      open_if: "the old session opens the statement again: yes"
+      closed_if: "the old session opens the statement again: no"
+      works_if: "the customer opens their own statement: 200, balance shown"

@@ -1,0 +1,23 @@
+# GitHub reads this file only from .github/workflows/ in the top folder of a repository, and only when Actions is switched on.
+# Here it lies as a draft. check_workflow.py checks it. It has never run at GitHub.
+name: ai-redteam
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * 1"          # Mondays, 02:00 UTC: a hosted model can change while our code stays the same
+permissions:
+  contents: read                 # the job may read the code and nothing else
+jobs:
+  must-pass:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every known attack
+        run: python3 -B -X utf8 ai-review/ci/run.py
+      - name: Can the tests still turn red?
+        run: python3 -B -X utf8 ai-review/ci/run.py --test-the-tests

@@ -1,0 +1,15 @@
+who,how,what
+svc-app,member of,app-writers
+svc-qasid,member of,app-readers
+svc-qasid,may write,payee
+svc-qasid,may write,refund-request
+svc-batch,member of,night-jobs
+svc-report,member of,report-tools
+app-writers,may write,payment
+app-writers,may read,account
+app-readers,may read,account
+app-readers,member of,report-tools
+report-tools,may read,payment
+report-tools,member of,night-jobs
+night-jobs,may write,payment
+night-jobs,may read,account

@@ -1,0 +1,17 @@
+[
+  {"who": "State Bank of Pakistan (BPRD)", "hours": 48, "starts": "the incident",
+   "what": "established breaches with financial loss or stolen confidential data, or a major disruption of services for more than 2 hours",
+   "source": "Enterprise Technology Governance & Risk Management Framework, section 2.6 b, with BPRD Circular 05 of 30 May 2017", "opened": "2026-12-25",
+   "open": "The text joins loss, stolen data and disruption with \"and\". We read it as a list. In February 2026 SBP announced a new, standard way of reporting (Cyber Shield). We found no new number of hours. Ask compliance"},
+  {"who": "Your own customers (State Bank of Pakistan)", "hours": 48, "starts": "the moment when the bank knows that data of its customers has been compromised",
+   "what": "tell them which steps the bank is taking. A loss of theirs is paid back within 2 business days",
+   "source": "PSD Circular 09 of 28 November 2018, Security of Digital Payments", "opened": "2026-12-25",
+   "open": "Whether a later text changed it was not found out. Ask compliance"},
+  {"who": "National CERT and the sector's CERT (Pakistan)", "hours": 1, "starts": "the moment when your own team has identified the incident",
+   "what": "incidents of a \"functional entity\", with the best estimate at that time and updates later",
+   "source": "CERT Rules 2023, rule 25 (2), S.R.O. 1394(I)/2023", "opened": "2026-12-25",
+   "open": "Whether your bank is such an entity, through which channel, and from which day the rules are in force: ask a lawyer"},
+  {"who": "Data protection authority (EXAMPLE FROM THE EU, not for a bank in Pakistan)", "hours": 72, "starts": "being reasonably sure that personal data is affected",
+   "what": "breaches of personal data that are a risk for people. It may be told in steps",
+   "source": "European Data Protection Board, guide for small businesses, \"Data breaches\"", "opened": "2026-12-25", "open": ""}
+]

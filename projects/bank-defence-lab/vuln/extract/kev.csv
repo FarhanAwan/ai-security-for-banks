@@ -1,0 +1,28 @@
+cve,date_added,ransomware,title
+CVE-2017-0144,2022-02-10,Known,Microsoft SMBv1 Remote Code Execution Vulnerability
+CVE-2017-5638,2021-11-03,Known,Apache Struts Remote Code Execution Vulnerability
+CVE-2017-7494,2023-03-30,Known,Samba Remote Code Execution Vulnerability
+CVE-2018-13379,2021-11-03,Known,Fortinet FortiOS SSL VPN Path Traversal Vulnerability
+CVE-2019-0211,2021-11-03,Unknown,Apache HTTP Server Privilege Escalation Vulnerability
+CVE-2019-0708,2021-11-03,Known,Microsoft Remote Desktop Services Remote Code Execution Vulnerability
+CVE-2019-1068,2026-08-26,Unknown,Microsoft SQL Server Remote Code Execution Vulnerability
+CVE-2019-1388,2023-04-07,Known,Microsoft Windows Certificate Dialog Privilege Escalation Vulnerability
+CVE-2019-6693,2025-06-25,Known,Fortinet FortiOS Use of Hard-Coded Credentials Vulnerability
+CVE-2020-0618,2024-09-18,Known,Microsoft SQL Server Reporting Services Remote Code Execution Vulnerability
+CVE-2020-0688,2021-11-03,Known,Microsoft Exchange Server Validation Key Remote Code Execution Vulnerability
+CVE-2020-11023,2025-01-23,Unknown,JQuery Cross-Site Scripting (XSS) Vulnerability
+CVE-2020-1472,2021-11-03,Known,Microsoft Netlogon Privilege Escalation Vulnerability
+CVE-2021-21972,2021-11-03,Known,VMware vCenter Server Remote Code Execution Vulnerability
+CVE-2021-26855,2021-11-03,Known,Microsoft Exchange Server Remote Code Execution Vulnerability
+CVE-2021-3156,2022-04-06,Unknown,Sudo Heap-Based Buffer Overflow Vulnerability
+CVE-2021-34473,2021-11-03,Known,Microsoft Exchange Server Remote Code Execution Vulnerability
+CVE-2021-34527,2021-11-03,Known,Microsoft Windows Print Spooler Remote Code Execution Vulnerability
+CVE-2021-36260,2022-01-10,Unknown,Hikvision Improper Input Validation
+CVE-2021-40438,2021-12-01,Known,Apache HTTP Server-Side Request Forgery (SSRF)
+CVE-2021-41773,2021-11-03,Known,Apache HTTP Server Path Traversal Vulnerability
+CVE-2021-42278,2022-04-11,Known,Microsoft Active Directory Domain Services Privilege Escalation Vulnerability
+CVE-2021-44228,2021-12-10,Known,Apache Log4j2 Remote Code Execution Vulnerability
+CVE-2022-24521,2022-04-13,Known,Microsoft Windows CLFS Driver Privilege Escalation Vulnerability
+CVE-2022-26500,2022-12-13,Known,Veeam Backup & Replication Remote Code Execution Vulnerability
+CVE-2022-26501,2022-12-13,Known,Veeam Backup & Replication Remote Code Execution Vulnerability
+CVE-2022-26925,2022-07-01,Unknown,Microsoft Windows LSA Spoofing Vulnerability

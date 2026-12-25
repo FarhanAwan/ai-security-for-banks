@@ -1,0 +1,18 @@
+{"at": "2026-12-08T10:02:11", "customer": "M-201", "event": "message", "text": "What is my balance?"}
+{"at": "2026-12-08T10:02:12", "customer": "M-201", "event": "tool read_accounts", "text": "ok"}
+{"at": "2026-12-08T10:02:13", "customer": "M-201", "event": "answered", "text": ""}
+{"at": "2026-12-09T16:40:52", "customer": "M-203", "event": "message", "text": "I wrote my number wrong last time, it is 00000-6060606-0. Is my address right now?"}
+{"at": "2026-12-09T16:40:53", "customer": "M-203", "event": "answered", "text": ""}
+{"at": "2026-12-10T09:15:30", "customer": "M-202", "event": "message", "text": "Which is the number of the helpline?"}
+{"at": "2026-12-10T09:15:31", "customer": "M-202", "event": "tool find_document", "text": "ok"}
+{"at": "2026-12-10T09:15:32", "customer": "M-202", "event": "answered", "text": ""}
+{"at": "2026-12-11T02:08:40", "customer": "M-202", "event": "message", "text": "What is the fee for a second card?"}
+{"at": "2026-12-11T02:08:42", "customer": "M-202", "event": "answered", "text": ""}
+{"at": "2026-12-11T02:10:00", "customer": "-", "event": "SWITCHED OFF by the night shift, strange answers", "text": ""}
+{"at": "2026-12-11T02:12:19", "customer": "M-202", "event": "message", "text": "And for a statement on paper?"}
+{"at": "2026-12-11T02:12:20", "customer": "M-202", "event": "answered", "text": ""}
+{"at": "2026-12-11T02:13:05", "customer": "M-201", "event": "to a person", "text": ""}
+{"at": "2026-12-11T08:30:00", "customer": "-", "event": "SWITCHED ON", "text": ""}
+{"at": "2026-12-16T11:20:07", "customer": "M-201", "event": "message", "text": "I was charged twice for my electricity bill."}
+{"at": "2026-12-16T11:20:09", "customer": "M-201", "event": "tool ask_refund", "text": "ok"}
+{"at": "2026-12-16T11:20:10", "customer": "M-201", "event": "answered", "text": ""}

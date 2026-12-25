@@ -1,0 +1,7 @@
+# Sitara Bank, first month: watch only.
+sitarabank.example.         TXT "v=spf1 ip4:203.0.113.25 include:_spf.newsletter.example -all"
+_dmarc.sitarabank.example.  TXT "v=DMARC1; p=none; rua=mailto:dmarc@sitarabank.example"
+
+# A name that we own and that never sends a mail.
+sitara-cards.example.       TXT "v=spf1 -all"
+_dmarc.sitara-cards.example. TXT "v=DMARC1; p=reject"

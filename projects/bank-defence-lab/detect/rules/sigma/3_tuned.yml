@@ -1,0 +1,62 @@
+title: Failed sign-in on a normal computer
+name: failed_signin_normal
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  filter_shared:
+    WorkstationName: CALLCENTRE-SRV
+  condition: selection and not filter_shared
+---
+title: Failed sign-in on a shared server
+name: failed_signin_shared
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+    WorkstationName: CALLCENTRE-SRV
+  condition: selection
+---
+title: One computer tries many accounts within a minute
+id: 0b6f3d0e-6c1b-4d0c-9a43-51c3f0a7e103
+status: experimental
+description: Five different people can't type at one keyboard within a minute.
+tags:
+  - attack.credential-access
+  - attack.t1110.003
+correlation:
+  type: value_count
+  rules:
+    - failed_signin_normal
+  group-by:
+    - WorkstationName
+  timespan: 1m
+  condition:
+    gte: 5
+    field: TargetUserName
+falsepositives:
+  - Any other server on which many people work. Add it with an own limit, an owner and an end date.
+level: high
+---
+title: A shared server sees far more failures than at nine in the morning
+id: 0b6f3d0e-6c1b-4d0c-9a43-51c3f0a7e104
+status: experimental
+description: Own limit for the call centre's server. Owner Rehan, valid until 2027-12-31.
+tags:
+  - attack.credential-access
+  - attack.t1110.003
+correlation:
+  type: value_count
+  rules:
+    - failed_signin_shared
+  group-by:
+    - WorkstationName
+  timespan: 1m
+  condition:
+    gte: 20
+    field: TargetUserName
+level: high

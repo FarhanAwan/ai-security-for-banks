@@ -1,0 +1,33 @@
+# The first finding of the lesson, filled in. Copy the part under "findings" into my/findings.yml, or better: write your own and compare.
+findings:
+  - id: F1
+    title: The computer of Qasid reaches the program that sends money
+    lesson: 5
+    who_can: Somebody who has taken over the server of Qasid.
+    costs: A way that was opened for a test in summer leads from Qasid to the program that sends money. A thief needs one step less.
+    severity:
+      level: medium
+      reach: The server of Qasid must fall first.
+      sure: We asked the table of the firewall. We did not send a payment order.
+      loss: One wall less in front of the payments of the bank.
+      would_change: High if the payment program takes orders without a password.
+    evidence:
+      - command: attack.py "knock qasid core-pay 8443" "knock app core-pay 8443" "knock qasid bank-db 1433"
+        seen: 2026-12-25
+        output: |
+          > knock qasid core-pay 8443
+          qasid -> core-pay 8443: open
+          > knock app core-pay 8443
+          app -> core-pay 8443: open
+          > knock qasid bank-db 1433
+          qasid -> bank-db 1433: open
+    repair:
+      what: Delete the last line of the network table. It was for a test and should have ended on 30 June.
+      lasting: true
+      stays: The server of the app must reach the payment program. Whoever takes over the app is still there.
+    owner: Imran
+    due: 2027-01-22
+    retest:
+      open_if: "qasid -> core-pay 8443: open"
+      closed_if: "qasid -> core-pay 8443: silent"
+      works_if: "app -> core-pay 8443: open"

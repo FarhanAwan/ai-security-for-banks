@@ -1,0 +1,14 @@
+title: A service ticket was requested
+id: 0b6f3d0e-6c1b-4d0c-9a43-51c3f0a7e105
+status: experimental
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+  condition: selection
+level: medium

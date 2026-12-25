@@ -1,0 +1,4 @@
+# scans of today; the dated ones that the tests read are in sample/
+out/
+__pycache__/
+my-model.yml

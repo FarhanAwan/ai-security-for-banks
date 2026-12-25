@@ -1,0 +1,19 @@
+title: A service ticket with the old RC4 encryption
+id: 0b6f3d0e-6c1b-4d0c-9a43-51c3f0a7e106
+status: experimental
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+  filter_computers:
+    ServiceName|endswith: '$'
+  condition: selection and not filter_computers
+falsepositives:
+  - Old servers that know only RC4. List them, with an owner, and replace them.
+level: high

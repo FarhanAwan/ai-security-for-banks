@@ -1,0 +1,4 @@
+# the big public lists: fetch.py gets them again at any time
+data/
+__pycache__/
+my_rank.sql

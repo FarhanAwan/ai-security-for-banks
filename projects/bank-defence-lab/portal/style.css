@@ -1,0 +1,5 @@
+body{font-family:system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#1d2b2a;background:#f7f5ef}
+header{border-bottom:3px solid #0b6e63;margin-bottom:18px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d5d1c4;padding:6px;text-align:left}
+input,button{font:inherit;padding:6px 10px;margin:4px 0}pre{white-space:pre-wrap;background:#eee9dc;padding:10px}
+form.inline{display:inline}

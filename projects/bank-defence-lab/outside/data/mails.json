@@ -1,0 +1,10 @@
+[
+ {"id": 1, "honest": true,  "what": "account statement, from our own server", "ip": "203.0.113.25", "envelope": "sitarabank.example", "signed_by": "sitarabank.example", "from": "sitarabank.example"},
+ {"id": 2, "honest": true,  "what": "newsletter, sent by a company for us", "ip": "198.51.100.3", "envelope": "newsletter.example", "signed_by": "sitarabank.example", "from": "sitarabank.example"},
+ {"id": 3, "honest": true,  "what": "salary slip, sent by the payroll company", "ip": "192.0.2.77", "envelope": "payroll.example", "signed_by": "payroll.example", "from": "sitarabank.example", "repaired_signed_by": "sitarabank.example"},
+ {"id": 4, "honest": true,  "what": "our statement, forwarded by a university", "ip": "192.0.2.10", "envelope": "sitarabank.example", "signed_by": "sitarabank.example", "from": "sitarabank.example"},
+ {"id": 5, "honest": true,  "what": "card alert from a part of our name", "ip": "203.0.113.25", "envelope": "alerts.sitarabank.example", "signed_by": "alerts.sitarabank.example", "from": "alerts.sitarabank.example"},
+ {"id": 6, "honest": false, "what": "stranger's server, our name in From", "ip": "198.51.100.200", "envelope": "stranger.example", "signed_by": null, "from": "sitarabank.example"},
+ {"id": 7, "honest": false, "what": "stranger's server, our name in both", "ip": "198.51.100.200", "envelope": "sitarabank.example", "signed_by": null, "from": "sitarabank.example"},
+ {"id": 8, "honest": false, "what": "a name that only looks like ours", "ip": "198.51.100.201", "envelope": "sitara-bank.example", "signed_by": "sitara-bank.example", "from": "sitara-bank.example"}
+]

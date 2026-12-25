@@ -1,0 +1,23 @@
+# Permission and scope. scan.py reads this file before every scan: no valid permission, no scan.
+# In a real bank this is a signed paper with a few days in it. Here it is a practice bank, so the dates are wide.
+system: the practice bank in BankLab (a copy with invented data, never the live bank)
+goal: find what runs in the server and payment zones and compare it with bank.yml
+approved_by: Saba, head of security
+tester: the new security engineer
+from: 2026-12-25
+until: 2027-12-31
+
+places:                      # the machines that we may scan from
+  staff1: what a member of staff could see
+  logs: what somebody inside the server zone could see
+
+targets:                     # the only addresses that we may scan
+  - 10.66.20.0/24            # servers
+  - 10.66.30.0/24            # payments
+
+excluded:                    # never, even if somebody adds a bigger block above
+  10.66.50.0/24: guests bring their own phones, and those don't belong to the bank
+  10.66.255.0/24: a fault on the lines between the routers would stop all branches
+
+never: [flooding, guessing passwords, changing or copying data]
+if_something_breaks: call Rehan (network), then stop everything with "python3 bank.py down"

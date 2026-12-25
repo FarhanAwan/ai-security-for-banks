@@ -1,0 +1,45 @@
+# The practice bank, as data. bank.py reads this file and builds it from Linux network namespaces.
+# Everything is invented. The networks have no way to the home network or the internet.
+
+# A zone is a group of computers with the same trust. vlan: its number on the switch. gw: the router's address in it.
+zones:
+  staff:    {vlan: 10, net: 10.66.10.0/24, gw: 10.66.10.1}
+  servers:  {vlan: 20, net: 10.66.20.0/24, gw: 10.66.20.1}
+  payments: {vlan: 30, net: 10.66.30.0/24, gw: 10.66.30.1}
+  cameras:  {vlan: 40, net: 10.66.40.0/24, gw: 10.66.40.1}
+  guest:    {vlan: 50, net: 10.66.50.0/24, gw: 10.66.50.1}
+  admin:    {vlan: 99, net: 10.66.99.0/24, gw: 10.66.99.1}
+
+# Computers at head office, all on the switch hq-sw. listen: ports where a small test program answers.
+hosts:
+  staff1:   {zone: staff,    ip: 10.66.10.21}
+  staff2:   {zone: staff,    ip: 10.66.10.22}
+  cam1:     {zone: cameras,  ip: 10.66.40.31, listen: [80]}
+  guest1:   {zone: guest,    ip: 10.66.50.41}
+  admin1:   {zone: admin,    ip: 10.66.99.10}
+  web:      {zone: servers,  ip: 10.66.20.80, listen: [80]}
+  files:    {zone: servers,  ip: 10.66.20.90, listen: [445]}
+  logs:     {zone: servers,  ip: 10.66.20.50, listen: [514]}
+  pay:      {zone: payments, ip: 10.66.30.10, listen: [8443, 1433]}
+
+# Routers. wan: the lines between them (one /30 network per line). hq-rtr is also the firewall.
+routers:
+  hq-rtr:  {id: 10.66.255.254}
+  br1-rtr: {id: 10.66.255.253, lan: 10.66.129.0/24, gw: 10.66.129.1, host: br1-staff1, ip: 10.66.129.21}
+  br2-rtr: {id: 10.66.255.252, lan: 10.66.130.0/24, gw: 10.66.130.1, host: br2-staff1, ip: 10.66.130.21}
+wan:
+  - {a: hq-rtr,  b: br1-rtr, net: 10.66.255.0/30, cost: 10}
+  - {a: hq-rtr,  b: br2-rtr, net: 10.66.255.4/30, cost: 10}
+  - {a: br1-rtr, b: br2-rtr, net: 10.66.255.8/30, cost: 50}     # the backup line
+
+# The pretend internet: documentation addresses that nobody real uses.
+internet:
+  router: edge
+  link: {net: 203.0.113.0/24, hq: 203.0.113.2, edge: 203.0.113.1}
+  outsider: {net: 198.51.100.0/24, gw: 198.51.100.1, ip: 198.51.100.66, listen: [80]}
+
+names:            # what the bank's name server knows, zone sitara.lab
+  web: 10.66.20.80
+  files: 10.66.20.90
+  logs: 10.66.20.50
+  pay: 10.66.30.10

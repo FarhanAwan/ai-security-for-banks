@@ -1,0 +1,21 @@
+{
+  "checked_on": "2026-12-01",
+  "people": {
+    "You":        {"job": "security engineer on call", "ways": {"mobile": "0000-0000001", "home": "000-0000001"}},
+    "Asma":       {"job": "analyst, night shift",      "ways": {"mobile": "0000-0000002", "desk": "ext. 702"}},
+    "Saba":       {"job": "head of security",          "ways": {"mobile": "0000-0000003", "home": "000-0000003"}},
+    "Junaid":     {"job": "head of branch operations", "ways": {"mobile": "0000-0000004", "home": "000-0000004"}},
+    "Rehan":      {"job": "network engineer",          "ways": {"mobile": "0000-0000005", "mail": "rehan@sitarabank.example"}},
+    "The lawyer": {"job": "legal, on call",            "ways": {"mobile": "0000-0000006", "home": "000-0000006"}}
+  },
+  "roles": {
+    "leads":                      ["You", "Rehan"],
+    "writes":                     ["Asma", "Rehan"],
+    "talks":                      ["Saba", "Junaid"],
+    "yes: stop all payments":     ["Junaid", "Saba"],
+    "yes: switch off netbank":    ["Junaid", "Saba"],
+    "yes: message to regulator":  ["Saba", "The lawyer"]
+  },
+  "minutes_per_try": 5,
+  "alone_after_minutes": 10
+}

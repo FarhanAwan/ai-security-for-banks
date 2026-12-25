@@ -1,0 +1,11 @@
+# The answers, with the reason. test_report.py calculates 3, 4, 7 and 8 from the cases and compares.
+1: {answer: b, why: "A door that nobody wrote down has no owner and no reason. Filtered on pay is what we want to see from staff.", read: "lesson 7, idea C"}
+2: {answer: b, why: "The reason needs one branch and one server. The rule opens all branches to all servers.", read: "lesson 7, idea G"}
+3: {answer: bdac, why: "b: open and really used. d: unknown counts as reachable and as a high loss. a: none of the three. c: nobody can reach it.", read: "lesson 8, idea G"}
+4: {answer: "3", why: "old-fax stands in no list, so JOIN drops its three lines without an error. LEFT JOIN keeps them.", read: "lesson 8, idea E"}
+5: {answer: d, why: "a glues the text into the command. b forgets the owner. c takes the customer from the visitor, who can write anything there.", read: "lesson 9, ideas A and C"}
+6: {answer: b, why: "404 is right for a number that doesn't exist. Use a statement that its owner can open, and let the owner open it first.", read: "lesson 9, idea C"}
+7: {answer: s133, why: "One address, six accounts, and s133 got in. s050 is one person with typing mistakes, at the start of the working day, from a branch.", read: "lesson 10, idea C"}
+8: {answer: "4", why: "Without row 3 the helpdesk still gets there. Without row 5 Rehan is no admin any more. Row 4 stops both, and nobody needs it for printing.", read: "lesson 10, ideas E and F"}
+9: {answer: b, why: "Both checks passed for a name that doesn't fit the From line, so DMARC fails. With our signature the slip arrives and strangers don't.", read: "lesson 11, ideas A and B"}
+10: {answer: bdcea, why: "As long as the old key works, every other step is lost time. Cleaning the history comes last.", read: "lesson 11, idea D"}

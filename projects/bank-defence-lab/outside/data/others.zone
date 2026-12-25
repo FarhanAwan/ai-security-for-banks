@@ -1,0 +1,8 @@
+# The records of everybody else in the lab. All names are invented, all addresses are reserved for examples.
+newsletter.example.         TXT "v=spf1 include:_spf.newsletter.example -all"
+_spf.newsletter.example.    TXT "v=spf1 ip4:198.51.100.0/28 -all"
+payroll.example.            TXT "v=spf1 ip4:192.0.2.77 -all"
+university.example.         TXT "v=spf1 ip4:192.0.2.10 -all"
+stranger.example.           TXT "v=spf1 ip4:198.51.100.200 -all"
+sitara-bank.example.        TXT "v=spf1 ip4:198.51.100.201 -all"
+_dmarc.sitara-bank.example. TXT "v=DMARC1; p=reject"

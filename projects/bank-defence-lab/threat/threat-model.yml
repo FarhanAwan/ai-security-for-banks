@@ -1,0 +1,139 @@
+# The threat model as data. threat.py checks it and writes ../docs/threat-model.md from it. Change this file, never the document.
+#
+# state of a stop or a sign:
+#   works    it is in place, and a test in this project showed it
+#   tested   we showed that it works, but it is not permanent yet
+#   planned  only an idea, with the place where we will build it
+
+title: The way to the payment system
+goal: A false payment order is paid.
+date: 2026-12-25
+owner: Saba, head of security
+picture_of: the practice bank in net/, as scanned on 25 December 2026
+
+assets:                          # what is worth something here
+  - {what: payment orders, why: a false one costs money at once}
+  - {what: the account web-orders, why: the payment program believes everybody who has it}
+  - {what: the log server, why: whoever owns it can delete the traces}
+
+# The data flow: who sends what to whom. border: the arrow crosses from one zone into another.
+flow:
+  - {from: staff1, to: web, port: 80, what: a member of staff enters a payment, border: true}
+  - {from: web, to: pay, port: 8443, what: the web server sends the payment order, border: true}
+  - {from: admin1, to: pay, port: 1433, what: the database admin repairs data, border: true}
+  - {from: cam1, to: logs, port: 514, what: a camera sends its messages, border: true}
+
+# Six questions for the most important arrow and what stands at its ends. answer: ok or gap.
+stride:
+  - {letter: S, where: web to pay, question: 'Can somebody else say "I am the web server"?', answer: gap, note: every machine in the server zone reaches port 8443}
+  - {letter: T, where: web to pay, question: "Can somebody change the amount on the way?", answer: gap, note: the practice bank sends orders without encryption or signature}
+  - {letter: R, where: pay, question: 'Can somebody say later "I never sent this order"?', answer: gap, note: the payment program notes an address and no person}
+  - {letter: I, where: logs, question: "Does something here give away a secret?", answer: gap, note: the forgotten page shows the password of web-orders}
+  - {letter: D, where: pay, question: "What happens to customers if this machine stops?", answer: gap, note: there is one payment machine and no second one}
+  - {letter: E, where: staff1 to web, question: "Can a member of staff get the rights of the web server?", answer: ok, note: "staff reach only ports 80 and 445, but the page itself is not tested yet (lesson 9)"}
+
+# The way of the attacker. damage and ease: 1 small, 2 middle, 3 big. ease 3 means: easy for the attacker.
+steps:
+  - id: 1
+    what: A member of staff opens a false attachment. Somebody outside now controls the laptop.
+    technique: T1566
+    tactic: Initial Access
+    from: outsider
+    to: staff1
+    damage: 1
+    ease: 3
+    stops:
+      - {what: "mail protection and a second way to ask \"did you send this?\"", state: planned, proof: lesson 11}
+    signs:
+      - {what: the laptop opens connections that it never opened before, state: planned, proof: lesson 13}
+
+  - id: 2
+    what: The laptop knocks at the doors of the servers to see what answers.
+    technique: T1046
+    tactic: Discovery
+    from: staff1
+    to: logs
+    damage: 1
+    ease: 3
+    stops:
+      - {what: the firewall shows staff only ports 80 and 445 of the server zone and nothing of the payment zone, state: works, proof: "scan.py staff1, sample/staff1.xml"}
+    signs:
+      - {what: one sender knocks at 20 or more closed doors, state: tested, proof: "signs.py, ALARM for the scan and quiet for a normal visit. It only watches while we run it"}
+
+  - id: 3
+    what: On the log server a forgotten test page answers. Its settings file shows the password of web-orders.
+    technique: T1552.001
+    tactic: Credential Access
+    from: staff1
+    to: logs
+    port: 80
+    damage: 3
+    ease: 3
+    stops:
+      - {what: stop the page, state: tested, proof: "forgotten.py repair, then doors: staff1 to logs 80 is refused"}
+      - {what: change the password of web-orders because it was readable for years, state: planned, proof: "the first repair below, today"}
+    signs:
+      - {what: the inventory reports a door that nobody listed, state: tested, proof: "inventory.py, NOT LISTED logs 80/tcp. Nobody runs it every week yet"}
+
+  - id: 4
+    what: The old program behind the page has a weakness. The attacker takes over the log server. (On paper only. We attack nothing.)
+    technique: T1210
+    tactic: Lateral Movement
+    from: staff1
+    to: logs
+    port: 80
+    damage: 3
+    ease: 2
+    stops:
+      - {what: a program that doesn't run can't be attacked, state: tested, proof: "forgotten.py repair"}
+      - {what: a repair order that starts with what can be reached, state: planned, proof: lesson 8}
+    signs:
+      - {what: the log server starts a program or a connection that it never needed, state: planned, proof: lesson 13}
+
+  - id: 5
+    what: The attacker talks from the log server to the payment program and signs in as web-orders.
+    technique: T1078
+    tactic: Privilege Escalation
+    from: logs
+    to: pay
+    port: 8443
+    damage: 3
+    ease: 3
+    stops:
+      - {what: the firewall lets only the web server through and not the whole server zone, state: tested, proof: "forgotten.py repair, then doors: logs to pay 8443 is silent"}
+      - {what: "the web server proves who it is with a certificate, because a neighbour in the same zone can take its address", state: planned, proof: "no lesson yet. We tried it: with the address of the web server the log server got through"}
+    signs:
+      - {what: 'a packet to the payment program from any other server is written down as "not-the-web-server"', state: tested, proof: "forgotten.py repair, the counter of the new rule"}
+
+  - id: 6
+    what: A false payment order goes out, and it is paid.
+    technique: T1657
+    tactic: Impact
+    from: logs
+    to: pay
+    port: 8443
+    damage: 3
+    ease: 2
+    stops:
+      - {what: a second person approves every order above a limit, state: planned, proof: lessons 15 and 17}
+    signs:
+      - {what: an order without a matching entry on the web server, state: planned, proof: lesson 16}
+
+  - id: 7
+    what: The attacker deletes the log files on the log server, so nobody can say what happened.
+    technique: T1685.006
+    tactic: Defense Impairment
+    from: logs
+    to: logs
+    damage: 2
+    ease: 3
+    stops:
+      - {what: a second copy of the logs in a zone that the servers can only write to, state: planned, proof: lesson 13}
+    signs:
+      - {what: an alarm when the log server is silent or a log gets shorter, state: planned, proof: lesson 13}
+
+# The first three repairs, chosen from the table of damage and ease, and why.
+first_repairs:
+  - {step: 3, what: Stop the old page and change the password of web-orders, who: Rehan, until: today, why: "it cuts steps 3 and 4, and the old password may already be copied"}
+  - {step: 5, what: "Change the line \"servers, payments, 8443\" so that it names only the web server", who: Rehan, until: this week, why: the reason in zones.csv speaks of the web server and the rule opens the door for all servers}
+  - {step: 7, what: Send a second copy of the logs to another zone, who: Saba decides, until: next month, why: without it nobody can prove anything about the other steps}

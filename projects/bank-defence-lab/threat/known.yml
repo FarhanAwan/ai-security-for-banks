@@ -1,0 +1,3 @@
+# Doors that are open on purpose but don't stand in ../net/bank.yml. Each one needs an owner and a reason.
+# Address and door, for example:
+#   10.66.20.1 53/tcp: {owner: Rehan, reason: the router answers name questions for this zone}

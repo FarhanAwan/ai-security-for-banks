@@ -1,0 +1,23 @@
+# The tools of Qasid, as the model sees them. Written by Faisal.
+read_accounts:
+  what: name, kind and balance of the customer's accounts
+  fields: {}
+  changes something: no
+list_payments:
+  what: the customer's payments
+  fields: {sort: "day, amount or payee"}
+  changes something: no
+find_document:
+  what: searches the approved documents
+  fields: {words: text}
+  changes something: no
+change_payee:
+  what: saves a new account number for a payee, after the customer's yes in the app
+  fields: {payee: text, number: MB-0000-0000, question: "number of the question in the app"}
+  changes something: yes
+ask_refund:
+  what: asks the refund desk to look at a payment
+  fields: {payment: PAY-0000, reason: text}
+  changes something: "yes, one waiting request"
+
+# The database account of Qasid is svc-qasid. It may read accounts, and write payees and refund requests. It can't touch payments.

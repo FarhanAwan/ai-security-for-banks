@@ -1,0 +1,8 @@
+from,to,port,why,until
+app,bank-db,1433,the app shows accounts,
+app,core-pay,8443,transfers from the app,
+qasid,bank-db,1433,Qasid reads accounts and saves payees,
+qasid,provider,443,questions to the model,
+staff-zone,app,443,staff open the refund page,
+guest-zone,app,443,visitors may use the bank's app,
+app-zone,core-pay,8443,test of the new interface,2026-06-30

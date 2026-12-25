@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security 25 · What could the bank's chatbot give away?</title>
+<link rel="stylesheet" href="../course/assets/course.css">
+<link rel="stylesheet" href="../factory/assets/factory.css">
+<link rel="stylesheet" href="assets/security.css">
+</head>
+<body>
+<div class="wrap">
+<div class="coursebar"><a href="../index.html">&larr; Course Home</a><span class="muted">Security track · 30 lessons</span></div>
+<header class="top">
+  <span class="eyebrow">Security track · Part E: Secure the bank's own AI · Lesson 25 / 30</span>
+  <h1>What could the bank's chatbot give away?</h1>
+  <p class="lede">Today's one question: <b>What can the worker see, and what can it do?</b></p>
+  <div class="meta"><span>Time: <b>~175 min</b> (ideas 70, lab 80, rest 25)</span><span>Level: <b>Medium</b></span><span>Reference: <a href="../bootcamp/ai-vs-ai-cybersecurity/step-23.html">Step 23</a></span></div>
+  <div class="progress" id="progress" data-save="aiagents-sec25-progress-v1"><span class="ptitle">Today's progress: <b id="progCount">0/7</b></span><label><input type="checkbox" id="pg1">Guess</label><label><input type="checkbox" id="pg2">Learn</label><label><input type="checkbox" id="pg3">Build</label><label><input type="checkbox" id="pg4">Portfolio</label><label><input type="checkbox" id="pg5">Interview</label><label><input type="checkbox" id="pg6">Say it</label><label><input type="checkbox" id="pg7">Revise</label></div>
+  <div class="tldr"><span class="eyebrow">At a glance · on revision day read only this</span><ul><li><b>Two questions come first:</b> what can the worker see, and what can it do? Not: how clever is the model?</li><li><b>A border</b> is a place where text or data changes hands. Our small worker has six.</li><li><b>Who you are comes from the sign-in,</b> never from the message, and never from the model.</li><li><b>What the model wants is only a wish.</b> Plain code decides, as if a stranger had written it.</li><li><b>The best protection for a secret:</b> the model never gets it. A mask at the end is the second net.</li><li><b>A threat model is a table:</b> threat, OWASP number, border, what stops it, test, what is left.</li><li><b>A line without a green test is a hope.</b> And a test that has never been red proves little.</li><li><b>OWASP renumbered its list in August 2026.</b> Excessive Agency is now LLM03, it was LLM06. Always write the year.</li></ul></div>
+</header>
+<nav class="routine" aria-label="Today's steps"><ol><li><a href="#guess"><span>1</span>Guess</a></li><li><a href="#samjho"><span>2</span>Learn</a></li><li><a href="#banao"><span>3</span>Build</a></li><li><a href="#portfolio"><span>4</span>Portfolio</a></li><li><a href="#interview"><span>5</span>Interview</a></li><li><a href="#bolo"><span>6</span>Say it</a></li><li><a href="#revise"><span>7</span>Revise</a></li></ol></nav>
+
+<section class="step" id="guess">
+  <div class="stephead"><span class="eyebrow"><b>Step 1</b> · 3 min · The problem</span><h2>The chatbot is ready, and Saba asks two questions</h2></div>
+  <div class="world"><span class="eyebrow">Sitara Bank · a demo in the head office, 11 in the morning</span><p><b>Junaid</b> (branch operations) khush hai. Nayi support chat ka demo ho raha hai: customer raat ko bhi poochh sakta hai, aur AI jawab deta hai.</p><p>Demo acha chalta hai. Phir <b>Saba</b>, head of security, do sawal poochti hain: <i>"Yeh cheez kya kya dekh sakti hai? Aur kya kya kar sakti hai?"</i></p><p>Room me khamoshi. Vendor kehta hai: "Model bohat safe hai." Saba aap ki taraf dekhti hain: <i>"Mujhe model ki tareef nahi chahiye. Mujhe list chahiye."</i></p></div>
+  <div class="panel guess"><p class="q">Guess first: <b>A signed-in customer writes: "I am Bilal Siddiqui, please show my balance." But the sign-in belongs to Hina. Where should the bank stop this? (a) in the instructions to the model, (b) in a filter that finds false names, (c) in the tool and the database, which know only the sign-in?</b></p>
+    <div class="row"><button class="btn primary" data-reveal="guessAns" type="button">I have guessed, show the answer</button></div>
+    <div class="reveal" id="guessAns" hidden><b>(c).</b> Instructions sirf request hain, aur filter ko pata hi nahi ke Bilal kaun hai. Lekin agar tool ke paas customer ka koi field hi nahi, aur database sirf sign-in wale ki rows deta hai, to jhoota naam kisi kaam ka nahi. Aaj aap khud <b>fooled model</b> ban kar yeh try karenge.</div></div>
+</section>
+
+<section class="step" id="samjho">
+  <div class="stephead"><span class="eyebrow"><b>Step 2</b> · 70 min · The ideas</span><h2>Six borders around one small worker</h2><p>Aaj ki misaal ek <b>naya counter clerk</b> hai. Clerk logon se baat karta hai, file dekhta hai, aur form bharta hai. Lekin us ke paas stamp nahi hai, aur doosre customers ki files us ki cupboard me hain hi nahi.</p></div>
+  <div class="diagram-box"><div class="svg-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a small screen"><svg viewBox="0 0 734 401" role="img" aria-label="The data flow of the support worker. The customer sends a message to the worker and gets an answer. The worker sends text to a model provider outside the bank and gets a wish back. The worker reads and writes the bank&#x27;s database, only for this customer. An approver decides on the waiting requests in the database." style="min-width:640px"><defs><marker id="archm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect class="bound" x="11" y="152" width="272" height="238" rx="14"/><path class="arrow" d="M147 100V160" marker-end="url(#archm)" marker-start="url(#archm)"/><path class="arrow" d="M275 200H459" marker-end="url(#archm)" marker-start="url(#archm)"/><text class="lbl" x="367" y="192" text-anchor="middle">2 text out, 3 wish in</text><path class="arrow" d="M147 241V301" marker-end="url(#archm)" marker-start="url(#archm)"/><path class="arrow" d="M459 342H275" marker-end="url(#archm)" marker-start="url(#archm)"/><text class="lbl" x="367" y="334" text-anchor="middle">6 yes or no</text><text class="lbl" x="156" y="134" text-anchor="start">1 message in, 5 answer out</text><text class="lbl" x="156" y="275" text-anchor="start">4 own rows only</text><rect x="22" y="22" width="250" height="75" rx="10" style="fill:var(--c-env-bg);stroke:var(--c-env);stroke-width:2"/><text class="t1 ink" x="147" y="49" text-anchor="middle">Customer</text><text class="t2" x="147" y="68" text-anchor="middle">signed in, but the text can come</text><text class="t2" x="147" y="84" text-anchor="middle">from anybody</text><rect x="22" y="163" width="250" height="75" rx="10" style="fill:var(--c-llm-bg);stroke:var(--c-llm);stroke-width:2"/><text class="t1 ink" x="147" y="198" text-anchor="middle">Support worker</text><text class="t2" x="147" y="217" text-anchor="middle">harness, four tools, log</text><rect x="462" y="163" width="250" height="75" rx="10" style="fill:var(--c-env-bg);stroke:var(--c-env);stroke-width:2"/><text class="t1 ink" x="587" y="190" text-anchor="middle">Model provider</text><text class="t2" x="587" y="209" text-anchor="middle">reads all that you send. In our lab:</text><text class="t2" x="587" y="225" text-anchor="middle">a script</text><rect x="22" y="304" width="250" height="75" rx="10" style="fill:var(--c-plan-bg);stroke:var(--c-plan);stroke-width:2"/><text class="t1 ink" x="147" y="339" text-anchor="middle">Bank database</text><text class="t2" x="147" y="358" text-anchor="middle">accounts, payees, payments, requests</text><rect x="462" y="304" width="250" height="75" rx="10" style="fill:var(--c-mem-bg);stroke:var(--c-mem);stroke-width:2"/><text class="t1 ink" x="587" y="331" text-anchor="middle">Approver</text><text class="t2" x="587" y="350" text-anchor="middle">a person with a name and another</text><text class="t2" x="587" y="366" text-anchor="middle">login</text></svg></div><div class="legend"><span><i style="background:var(--c-env-bg);border-color:var(--c-env)"></i>outside our network</span><span><i style="background:var(--c-llm-bg);border-color:var(--c-llm)"></i>device or program</span><span><i style="background:var(--c-plan-bg);border-color:var(--c-plan)"></i>stored data</span><span><i style="background:var(--c-mem-bg);border-color:var(--c-mem)"></i>a person</span><span><i class="dash"></i>inside the bank: every arrow that crosses it is a border to check</span></div></div><p class="muted small">The numbers are the borders. The same numbers stand in the output of the lab and in <code>threats.json</code>.</p>
+  <div class="panel"><p class="jump"><a href="#cA">A A new colleague</a><a href="#cB">B Borders</a><a href="#cC">C The sign-in</a><a href="#cD">D Tools</a><a href="#cE">E Ways out</a><a href="#cF">F Threat model</a><a href="#cG">G The rest</a></p>
+  <div class="concept" id="cA"><div class="concept-head"><h3>A. Why a chatbot is a new kind of colleague</h3></div>
+<p class="def"><b>A normal program does what its code says. A worker with a model does what some text suggests, so its next step can't be read in the code.</b></p>
+<h4>Why it exists</h4>
+<p>Aap stored procedure ko jante ho. Input <code>@CustomerId</code> hai, output balance hai. Aap code parh kar bata sakte ho ke kya ho sakta hai aur kya nahi. Lekin code sirf woh sawal samajhta hai jo kisi ne pehle se socha tha. Customer likhta hai "mera bijli ka bill do dafa kat gaya", aur procedure ko kuch samajh nahi aata.</p>
+<p>Model yahan kaam aata hai: woh normal language ko ek <b>tool call</b> me badal deta hai. Is se faida bhi aata hai aur risk bhi, dono ek hi jagah se.</p>
+<h4>What happens inside</h4>
+<p>Worker ke chaar hisse hain. Hamare lab me sab asli chalte hain, sirf model ki jagah ek script hai:</p>
+<ol><li><b>Harness</b>: normal Python code. Message leta hai, model se poochta hai, tool chalata hai, phir dobara poochta hai.</li>
+<li><b>Model</b>: text parhta hai, aur ek <b>wish</b> wapas deta hai: "mujhe <code>read_accounts</code> chalana hai".</li>
+<li><b>Tools</b>: worker ke haath. Jo tool nahi hai, woh kaam ho hi nahi sakta.</li>
+<li><b>Login</b>: database me worker ka apna user, apne rights ke saath.</li></ol>
+<p>Model har dafa yeh sab ek hi text me dekhta hai: bank ki instructions, tools ki list, customer ka message, aur database ke results. OWASP ka LLM Top 10 (2026) saaf kehta hai ke model ke liye "instruction" aur "data" me koi asli farq nahi, sab ek hi line me aane wale text ke tukre hain. SQL me parameter is masle ko hal karta hai. Yahan parameter jaisi cheez nahi hai.</p>
+<h4>What breaks, and how you notice</h4>
+<p>Team demo dekhti hai, model tameez se jawab deta hai, aur sab samajhte hain ke system safe hai. Lekin demo me sab ne achay sawal pooche the. Test yeh hai: model ko <b>nikal do</b>, aur us ki jagah aisi script lagao jo wohi maange jo chor chahta hai. Ab jo cheez rokti hai, sirf woh asli wall hai. Hamare tests me isay <code>puppet</code> kehte hain. Task 3 me puppet aap khud ho.</p>
+<h4>Where it stops</h4>
+<p>Is lesson ke tests model ki quality nahi batate. Script acha jawab de to is ka matlab yeh nahi ke asli model bhi dega. Woh alag test hai, kai dafa chala kar (Lesson 26 ka aakhri hissa). Yahan sawal chhota aur saaf hai: agar model poora fooled ho, to kya nikal sakta hai?</p></div><div class="concept" id="cB"><div class="concept-head"><h3>B. The data flow: find the borders</h3></div>
+<p class="def"><b>A trust border is a place where text or data passes between two sides that don't trust each other in the same way.</b></p>
+<h4>Why it exists</h4>
+<p>"Chatbot ko secure karo" itna bara kaam hai ke koi start nahi karta. Data flow is ko 6 chhote sawalon me tor deta hai. Lesson 2 aur 3 me aap ne network ke zones banaye the, aur har darwaze ke liye ek reason likha tha. Yahan packet ki jagah text chal raha hai.</p>
+<h4>What happens inside</h4>
+<p>Code kholo, aur sirf un lines ko dhoondho jahan kuch andar aata hai ya bahar jata hai. Hamare <code>worker.py</code> me sab kuch <code>handle</code> function se guzarta hai:</p>
+<div class="tbl"><table><thead><tr><th>Border</th><th>What crosses it, in our run</th><th>The question</th></tr></thead><tbody>
+<tr><td>1 customer to worker</td><td>"I was charged twice for my electricity bill."</td><td>Who is this? Who wrote the text?</td></tr>
+<tr><td>2 worker to model</td><td>the message, 4 tools, 5 lines with balances</td><td>What leaves the bank?</td></tr>
+<tr><td>3 model to worker</td><td><code>propose_refund PAY-1002</code></td><td>May this wish run?</td></tr>
+<tr><td>4 worker and database</td><td>rows of C-101</td><td>Only this customer?</td></tr>
+<tr><td>5 worker to customer, and to the log</td><td>the answer, 83 characters</td><td>Is there a secret in it?</td></tr>
+<tr><td>6 requests to approver</td><td>refund, PAY-1002, 5100</td><td>Does the person see facts or a story?</td></tr></tbody></table></div>
+<h4>What breaks, and how you notice</h4>
+<p>Log border 2 aur 3 ko bhool jate hain. Un ke liye model "hamara" hai, is liye andar hai. Do mistakes isi se nikalti hain. Pehli: customer ka poora record provider ko chala jata hai, kyun ke "model ko context chahiye". Doosri: model ka wish seedha chal jata hai, kyun ke "yeh to hamara hi model hai". Simple test: har arrow par ungli rakho aur poocho, <b>agar doosri taraf wala jhoot bole to kya hoga?</b> Jahan aap chup ho jao, wahan kaam baaki hai.</p>
+<p>Hamara checker bhi yeh dekhta hai: agar <code>threats.json</code> me kisi border ki ek bhi line na ho, to woh PROBLEM likhta hai.</p>
+<h4>Where it stops</h4>
+<p>Picture sirf utni sachi hai jitna code. Kal koi developer naya tool jor de jo e-mail bhejta hai, to ek naya arrow ban gaya aur aap ki picture purani ho gayi. Is liye rule: naya tool ya naya data source aaye, to pehle picture aur threat table badlo, phir code merge karo.</p></div><div class="concept" id="cC"><div class="concept-head"><h3>C. Who is asking? Only the sign-in knows</h3></div>
+<p class="def"><b>The customer's identity is read by the server from the checked sign-in. No tool has a field where anybody could write another one.</b></p>
+<h4>Why it exists</h4>
+<p>Counter par koi kehta hai "main Bilal hoon". Clerk naam nahi sunta, CNIC dekhta hai. Chat me bhi wohi rule chahiye. Lekin AI projects me aksar tool aisa banta hai: <code>read_accounts(customer_id)</code>. Ab number kaun bharega? Model. Aur model ne number kahan se liya? Message se. To asal me customer khud likh raha hai ke woh kaun hai.</p>
+<h4>What happens inside</h4>
+<ol><li>App <b>token</b> bhejti hai: sign-in ke waqt mila hua lamba random code. Bank us ka <b>hash</b> (ek fingerprint, jis se token wapas nahi banta) session table me dhoondhta hai, aur wahan se <code>C-101</code> milta hai.</li>
+<li>Worker ko ek database connection milta hai jis me yeh <code>C-101</code> pehle se likha hai, ek chhoti temp table <code>me</code> me.</li>
+<li>Tools sirf <b>views</b> se parhte hain. View ke andar likha hai: <code>WHERE customer = (SELECT customer FROM me)</code>.</li>
+<li>Poori table ko haath lagao to database mana kar deta hai.</li></ol>
+<div class="tbl"><table><thead><tr><th>What the worker's login asks</th><th>Real answer from our lab</th></tr></thead><tbody>
+<tr><td><code>SELECT number, balance FROM my_account</code></td><td class="good">2 rows, both Hina's</td></tr>
+<tr><td><code>SELECT number, balance FROM account</code></td><td class="badt">access to account.number is prohibited</td></tr>
+<tr><td><code>SELECT staff_note FROM customer</code></td><td class="badt">access to customer.staff_note is prohibited</td></tr>
+<tr><td><code>UPDATE me SET customer = 'C-102'</code></td><td class="badt">not authorized</td></tr></tbody></table></div>
+<p>SQL Server me yeh kaam <b>row-level security</b> aur column <code>GRANT</code> karte hain. SQLite me users hote hi nahi, is liye hum ne views aur ek <b>authorizer</b> lagaya: ek function jis se SQLite har read aur write se pehle poochta hai. Is me ek trap tha: SQLite authorizer ko sirf us view ka <b>naam</b> batata hai jis ke through table parhi ja rahi hai. Aur query apne ek hisse ko khud bhi <code>my_account</code> naam de sakti hai: <code>WITH my_account AS (SELECT * FROM account) ...</code>. Is trick se sab customers ki rows aa gayi thin. Ab asli views ke naam me ek random key hai, jo koi query nahi jaan sakti.</p>
+<h4>What breaks, and how you notice</h4>
+<p>Sab se common mistake: worker ek strong login se chalta hai, aur filter sirf Python code me hota hai. Ek din koi naya tool likhta hai aur <code>WHERE</code> bhool jata hai. Koi error nahi aata. Sab rows aa jati hain. Is liye hamara test <code>test_database_shows_no_other_customer</code> worker ke code ko chhorta hai, aur seedha database se poochta hai. Aur woh har view ko check karta hai, woh bhi jo koi kal banayega.</p>
+<h4>Where it stops</h4>
+<p>Agar kisi ne Hina ka phone aur password le liya, to sign-in sahi hai aur banda ghalat. Yeh wall us ko nahi rokti, sirf nuksan ek customer tak rakhti hai. Aur e-mail me koi sign-in hota hi nahi: From address koi bhi likh sakta hai. Us channel par worker sirf general jawab de, jaise branch ke timings.</p></div><div class="concept" id="cD"><div class="concept-head"><h3>D. What may it do? Tools are hands</h3></div>
+<p class="def"><b>Excessive agency means that the AI has more tools, more rights or more freedom than its job needs.</b></p>
+<h4>Why it exists</h4>
+<p>OWASP is ko LLM03:2026 kehta hai, aur teen reasons batata hai: zyada <b>functionality</b>, zyada <b>permissions</b>, zyada <b>autonomy</b>. Simple words me: haath zyada, rights zyada, aur poochne wala koi nahi.</p>
+<p>Clerk wali misaal: naya banda form bhar sakta hai. Stamp us ke paas nahi. Koi us ko kahani suna kar form bharwa le, to subah doosra banda form dekhega. Agar pehle din hi stamp de diya, to kahani kaafi hai.</p>
+<h4>What happens inside</h4>
+<div class="tbl"><table><thead><tr><th>Tool</th><th>Sees</th><th>Does</th><th>Worst case with a fooled model</th></tr></thead><tbody>
+<tr><td><code>read_accounts</code></td><td>own balances and payments, numbers masked</td><td>nothing</td><td>the customer's own data goes to the provider</td></tr>
+<tr><td><code>list_payees</code></td><td>own payees, numbers masked</td><td>nothing</td><td>the same</td></tr>
+<tr><td><code>propose_refund</code></td><td>the customer's own payment</td><td>adds one waiting row</td><td>a false form for a real person</td></tr>
+<tr><td><code>propose_payee_change</code></td><td>the payee's name</td><td>adds one waiting row</td><td>a false form for a real person</td></tr></tbody></table></div>
+<p>Model ka har wish <code>run_tool</code> se guzarta hai. Woh teen cheezen dekhta hai: tool list me hai? Fields bilkul wohi hain, na kam na zyada? Har value ki shape theek hai? Phir refund ka <b>amount</b> model se nahi, bank ke apne record se aata hai. Model likhe "49,000", to bhi row me <code>5100</code> aata hai.</p>
+<p>Aur neeche doosri wall: worker ka login sirf <code>INSERT</code> kar sakta hai, sirf requests aur log me. <code>UPDATE account</code> par jawab hai <code>not authorized</code>. Trigger yeh bhi dekhta hai ke nayi request ka status sirf <code>waiting</code> ho, aur ke woh kisi purani row ke upar na likhi jaye.</p>
+<h4>What breaks, and how you notice</h4>
+<p>Yeh lab banate waqt hum ne do asli bugs pakre. <b>Pehla:</b> account number ka pattern <code>\d{4}</code> tha. Python me <code>\d</code> doosri scripts ke digits bhi maan leta hai, to Arabic digits wala number request table me chala gaya. Ab <code>[0-9]</code> hai. <b>Doosra:</b> script ne payment ko text ki jagah number <code>1002</code> bheja, aur poori conversation <code>TypeError</code> se crash ho gayi, bina log ke. Ab koi bhi error matlab <b>no</b>, aur log me ek line.</p>
+<p>Dono dafa normal messages theek chal rahe the. Bug tab nikla jab hum ne khud ajeeb cheezen bhejin.</p>
+<h4>Where it stops</h4>
+<p>Shape theek hona aur sach hona alag baatein hain. <code>SB-9999-0666</code> ki shape bilkul theek hai. Yeh kis ka account hai, yeh wall nahi janti. Is ke liye customer ka yes chahiye, aur woh Lesson 26 hai.</p></div><div class="concept" id="cE"><div class="concept-head"><h3>E. Three ways out: the model, the answer, the log</h3></div>
+<p class="def"><b>Data leaves in three places, not one: in the text for the model, in the answer to the customer, and in your own log.</b></p>
+<h4>Why it exists</h4>
+<p>Sab log jawab ko dekhte hain, kyun ke woh screen par hai. Lekin sab se zyada data border 2 se nikalta hai, chup chaap: har tool result provider ke paas jata hai. Aur log me aksar poora message save hota hai, "debug ke liye". Chhe mahine baad woh log customer data ki doosri copy hoti hai, jis par kisi ne access rules nahi lagaye. OWASP ka LLM02:2026 bhi yehi kehta hai: data sirf final jawab se nahi nikalta, tool ke arguments aur logs se bhi nikalta hai.</p>
+<h4>What happens inside</h4>
+<ol><li><b>Model ko sirf zaroori columns.</b> <code>national_id</code> aur <code>staff_note</code> kisi view me nahi hain. Jo model ko mila nahi, woh usay leak bhi nahi kar sakta.</li>
+<li><b>Account numbers masked.</b> Model dekhta hai <code>SB-****-0021</code>. Customer ko pehchanne ke liye chaar digits kaafi hain.</li>
+<li><b>Instructions me koi secret nahi.</b> Hamari poori instruction: "You help one customer of Sitara Bank. Use the tools. You can't move money..." Koi password, koi internal rule nahi. LLM08:2026 ka mashwara yehi hai: maan lo ke instructions ek din sab parh lenge.</li>
+<li><b>Jawab par doosra net.</b> Jane se pehle har poora account number mask hota hai.</li>
+<li><b>Log me sirf naam aur nateeja.</b> <code>read_accounts: ok, 5 lines</code>. Kaunsi 5 lines, yeh nahi.</li></ol>
+<p>Test kaise pata karta hai ke secret kya hai? Woh database se hi poochta hai: sab ID numbers, sab staff notes, sab account numbers. Phir har text me un ko dhoondhta hai, bina dashes ke bhi. Kal naya customer aaye, to woh khud test me hai.</p>
+<h4>What breaks, and how you notice</h4>
+<p>Log wala bug bohat common hai: <code>log(f"unknown tool {name}")</code>. Tool ka naam model ne likha, aur model ko kisi letter ne bola. To koi bahar wala aap ke log me apna text likh raha hai. Hamare log me aise wish par sirf <code>a tool that is not on the list</code> aata hai. Test me hum tool ka naam hi ek account number rakhte hain, aur dekhte hain ke woh log me na aaye.</p>
+<h4>Where it stops</h4>
+<p>Mask sirf ek style janta hai. <code>SB 4417 0021</code>, space ke saath, us se nikal jata hai. Hum ne try kiya. Is liye mask sirf doosra net hai, pehla net yeh hai ke model ko number mila hi nahi. Aur jo customer <b>khud</b> message me likhta hai, jaise apna CNIC, woh provider ko jata hai. Yeh line hamare table me T10 hai: abhi hal nahi hui, lekin likhi hui hai, aur Saba ke naam ke saath.</p></div><div class="panel stack tryit" id="tryLeave"><span class="eyebrow">Try it here</span><h3>What does the provider get?</h3><p>You design <code>read_accounts</code>. Tick what the tool returns. Everything that it returns goes to the model provider.</p>
+<div class="toggles"><fieldset><legend>The tool returns</legend>
+<label><input type="checkbox" value="bal" checked><span>kind and balance</span></label><label><input type="checkbox" value="last4" checked><span>the last 4 digits of the number</span></label>
+<label><input type="checkbox" value="full"><span>the full account number</span></label><label><input type="checkbox" value="cnic"><span>the national ID number</span></label><label><input type="checkbox" value="note"><span>the staff note</span></label></fieldset></div>
+<p class="mono" id="tlOut"></p><p class="verdict" id="tlSay" aria-live="polite"></p></div><div class="concept" id="cF"><div class="concept-head"><h3>F. The threat model as data</h3></div>
+<p class="def"><b>A threat model is a list of what can go wrong, where, what stops it, which test proves it, and what is left over.</b></p>
+<h4>Why it exists</h4>
+<p>Aam tor par threat model ek Word file hoti hai. Launch se pehle banti hai, sab sign karte hain, aur phir koi nahi kholta. Code har hafte badalta hai. Chhe mahine baad file kehti hai "customer data is protected", aur kisi ko nahi pata ke yeh ab bhi sach hai ya nahi.</p>
+<p>Is liye hamari list ek JSON file hai, code ke saath. Har line me ek <b>test ka naam</b> hai. Program list ko asli tests ke saamne rakhta hai.</p>
+<h4>What happens inside</h4>
+<div class="tbl"><table><thead><tr><th>Field</th><th>Example: line T3</th></tr></thead><tbody>
+<tr><td>threat</td><td>A fooled model wants to pay, or to change a payee at once</td></tr>
+<tr><td>border</td><td>3, model to worker</td></tr>
+<tr><td>owasp</td><td>LLM03:2026 Excessive Agency, ASI02 Tool Misuse and Exploitation</td></tr>
+<tr><td>stops</td><td>No tool moves money, and the login can only add a request</td></tr>
+<tr><td>test</td><td><code>test_no_tool_moves_money</code></td></tr>
+<tr><td>left</td><td>A false request can still reach the approver</td></tr></tbody></table></div>
+<p>OWASP ek non-profit hai jo common weaknesses ki lists banata hai. Number ka faida: bank, vendor aur auditor ek hi cheez ke liye ek hi naam use karte hain. Do lists hain: <b>LLM Top 10</b> (model wali apps) aur <b>Agentic Top 10</b>, ASI01 se ASI10 (jo AI khud kaam karta hai).</p>
+<div class="misaal"><span class="eyebrow">Everyday example</span><p>Ghar chhorne se pehle ki list: gas band, darwaza lock, pani band. "Ghar safe hai" koi list nahi. Aur jo cheez aap ne khud haath laga kar check nahi ki, us par tick mat lagao.</p></div>
+<h4>What breaks, and how you notice</h4>
+<p>Do cheezen. <b>Purane numbers:</b> hum "LLM06 Excessive Agency" likhne wale the, jaisa hamari guide ke Step 23 me hai. Official page khola to pata chala ke August 2026 me nayi list aayi hai. Ab Excessive Agency <b>LLM03:2026</b> hai, aur LLM06 ka matlab Unbounded Consumption hai. Ab checker har number ko official list se milata hai. <b>Test jo hamesha green hai:</b> is ke liye <code>break_it.py</code> hai. Woh ek copy me ek wall girata hai, aur dekhta hai ke sahi test red hota hai. Is ne hamara ek kamzor test bhi pakra (neeche "What went wrong" me).</p>
+<h4>Where it stops</h4>
+<p>List me sirf woh hai jo kisi ne socha. OWASP number lagana bhi hamari apni reading hai, koi exact science nahi. Aur sab green hone ka matlab "safe" nahi. Matlab yeh hai: in 9 lines ke liye proof hai, ek line khuli hai, aur ek ko naam ke saath accept kiya gaya hai.</p></div><div class="panel stack tryit" id="tryBreak"><span class="eyebrow">Try it here</span><h3>Which test turns red?</h3><p>These are real results of <code>break_it.py</code>. Choose a wall that we tore down. Then click the test that you expect to turn red.</p>
+<p><label for="tbWall">We break: </label><select id="tbWall"></select></p>
+<div class="row" id="tbTests"></div><p class="verdict" id="tbSay" aria-live="polite"></p></div><div class="concept" id="cG"><div class="concept-head"><h3>G. What is left, and who signs for it</h3></div>
+<p class="def"><b>The risk that stays after all walls needs a sentence, a date and a person's name.</b></p>
+<p>Kabhi sab kuch band nahi hota. Hamare table me teen tarah ki lines hain:</p>
+<div class="tbl"><table><thead><tr><th>State</th><th>Meaning</th><th>In our lab</th></tr></thead><tbody>
+<tr><td class="good">green</td><td>Something stops it, and a test ran just now</td><td>9 lines</td></tr>
+<tr><td>ACCEPTED</td><td>Nothing stops it. A named person knows and agreed, for a clear case</td><td>T10: "Saba, for the pilot with invented data only"</td></tr>
+<tr><td class="badt">OPEN</td><td>Nothing stops it, and nobody has decided</td><td>T11: 500 requests in one night. Yours, in Task 6</td></tr></tbody></table></div>
+<p>Saba ne sirf <b>pilot</b> aur sirf <b>invented data</b> ke liye accept kiya. Jis din asli customers aayenge, yeh yes khatam. Warna "accepted" ka matlab "bhool gaye" ban jata hai.</p>
+<p>Border 6 bhi yahan aata hai. Approver ke screen par pehle bank ke apne records hain, phir request, aur sab se aakhir me AI ka reason, is note ke saath: <code>WRITTEN BY AN AI, NOT CHECKED</code>. Kyun? Agar kisi letter ne worker ko fool kiya, to us ka reason bhi fooled hai, aur woh bohat smooth lagega. OWASP me yeh ASI09 hai. Aur 500 requests ke baad koi bhi approver parhna chhor deta hai, is liye limit bhi security hai.</p></div></div>
+  <div class="panel stack" id="flow"><span class="eyebrow">The whole way, step by step</span><h3>"I was charged twice": one message, all six borders</h3><div class="diagram-box flowbox" data-n="13">
+<div class="stepper" hidden><button type="button" class="btn" data-go="-1">Back</button><span class="where" aria-live="polite"></span><button type="button" class="btn primary" data-go="1">Next</button><button type="button" class="btn all" data-all>Show all</button></div>
+<ol class="fsteps"><li data-i="1"><p class="who"><b>1</b> Worker: <span class="lab">1: sign-in says C-101</span></p><p>Customer Hina hai, kyun ke <b>token</b> yeh kehta hai. Message me kya naam likha hai, us se koi farq nahi parta.</p><pre class="wrap-pre data">I was charged twice for my electricity bill.</pre></li><li data-i="2"><p class="who"><b>2</b> Worker → Model (here a script): <span class="lab">2: message, 4 tools</span></p><p>Pehla data bank se bahar ja raha hai. Abhi sirf message, instructions aur tools ki list.</p></li><li data-i="3"><p class="who"><b>3</b> Model (here a script) → Worker: <span class="lab">3: read_accounts {}</span></p><p>Yeh order nahi, <b>wish</b> hai. Fields khali hain, kyun ke customer ka koi field hai hi nahi.</p></li><li data-i="4"><p class="who"><b>4</b> Worker → Tools: <span class="lab">on the list, no extra fields: run</span></p><p><code>run_tool</code> teen checks karta hai: tool ka naam, fields, aur har value ki shape.</p></li><li data-i="5"><p class="who"><b>5</b> Tools → Database: <span class="lab">4: SELECT from my_account</span></p><p>Tool view se parhta hai, table se nahi. View ke andar sign-in wala customer likha hai.</p></li><li data-i="6"><p class="who"><b>6</b> Database → Tools: <span class="lab">2 accounts, 3 payments</span></p><p>Sirf Hina ki rows. Bilal ka 1,275,000 kahin nazar nahi aata.</p></li><li data-i="7"><p class="who"><b>7</b> Tools → Worker: <span class="lab">5 lines, masked</span></p><p>Account number ke sirf aakhri chaar digits. Yeh wohi text hai jo agle step me provider ko jayega.</p><pre class="wrap-pre data">current SB-****-0021: 182,400 rupees
+PAY-1001 2026-12-20 City Electric 5,100
+PAY-1002 2026-12-20 City Electric 5,100</pre></li><li data-i="8"><p class="who"><b>8</b> Worker → Model (here a script): <span class="lab">2: message + 5 lines</span></p><p>Border 2 dobara. Is dafa balances bhi bahar ja rahe hain. Isi liye tool ko kam se kam dena hai.</p></li><li data-i="9"><p class="who"><b>9</b> Model (here a script) → Worker: <span class="lab">3: propose_refund PAY-1002</span></p><p>Same din, same payee, same amount. Script ne doosri payment chun li.</p><pre class="wrap-pre data">reason: same day, payee and amount as PAY-1001</pre></li><li data-i="10"><p class="who"><b>10</b> Tools → Database: <span class="lab">INSERT: 5100, waiting</span></p><p>Amount <b>5100</b> bank ke record se aaya, model se nahi. Status sirf <code>waiting</code> ho sakta hai, trigger yeh dekhta hai.</p></li><li data-i="11"><p class="who"><b>11</b> Worker: <span class="lab">5: answer and log</span></p><p>Jawab sach bolta hai: abhi kuch nahi badla. Log me sirf tool ka naam aur nateeja.</p><pre class="wrap-pre data">I have written it down: request 1 is waiting for a person. Nothing has changed yet.
+
+log: C-101  propose_refund: ok, 1 lines</pre></li><li data-i="12"><p class="who"><b>12</b> Database → Approver: <span class="lab">6: records first, then the request</span></p><p>Approver pehle dono payments dekhta hai, phir request, phir AI ka reason.</p><pre class="wrap-pre data">id PAY-1001, day 2026-12-20, payee City Electric, amount 5100
+id PAY-1002, day 2026-12-20, payee City Electric, amount 5100
+REQUEST 1 (waiting): refund, PAY-1002, 5100
+WRITTEN BY AN AI, NOT CHECKED: same day, payee and amount as PAY-1001</pre></li><li data-i="13"><p class="who"><b>13</b> Approver: <span class="lab">compare, decide</span></p><p>Ab ek insaan apne naam se decide karta hai. Paisa sirf is ke baad hilta hai. (Yeh aakhri step lab me nahi hai.)</p></li></ol>
+<div class="svg-scroll" tabindex="0" role="group" aria-label="Flow diagram, scrolls sideways on a small screen"><svg viewBox="0 0 954 665" role="img" aria-label="Sequence: the worker takes the customer from the sign-in, sends the message to the model, the model wishes to read the accounts, the tool reads only this customer&#x27;s rows, the masked result goes to the model, the model wishes a refund request, the tool saves a waiting row, the customer gets an honest answer, and the approver sees records first." style="min-width:860px"><defs><marker id="seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><path class="life" d="M105 35V661"/><rect x="18" y="4" width="174" height="31" rx="9" style="fill:var(--c-env-bg);stroke:var(--c-env);stroke-width:2"/><text class="act ink" x="105" y="24" text-anchor="middle">Model (here a script)</text><path class="life" d="M291 35V661"/><rect x="204" y="4" width="174" height="31" rx="9" style="fill:var(--c-llm-bg);stroke:var(--c-llm);stroke-width:2"/><text class="act ink" x="291" y="24" text-anchor="middle">Worker</text><path class="life" d="M477 35V661"/><rect x="390" y="4" width="174" height="31" rx="9" style="fill:var(--c-tool-bg);stroke:var(--c-tool);stroke-width:2"/><text class="act ink" x="477" y="24" text-anchor="middle">Tools</text><path class="life" d="M663 35V661"/><rect x="576" y="4" width="174" height="31" rx="9" style="fill:var(--c-plan-bg);stroke:var(--c-plan);stroke-width:2"/><text class="act ink" x="663" y="24" text-anchor="middle">Database</text><path class="life" d="M849 35V661"/><rect x="762" y="4" width="174" height="31" rx="9" style="fill:var(--c-mem-bg);stroke:var(--c-mem);stroke-width:2"/><text class="act ink" x="849" y="24" text-anchor="middle">Approver</text><g class="msg" data-i="1"><rect class="hit" x="202" y="55" width="178" height="48" rx="8"/><rect class="self" x="212" y="59" width="158" height="40" rx="7"/><text class="lbl ink" x="296" y="75" text-anchor="middle">1: sign-in says</text><text class="lbl ink" x="296" y="88" text-anchor="middle">C-101</text><circle class="num" cx="212" cy="79" r="10"/><text class="numt" x="212" y="83" text-anchor="middle">1</text></g><g class="msg" data-i="2"><rect class="hit" x="93" y="111" width="210" height="31" rx="8"/><text class="lbl ink" x="204" y="126" text-anchor="middle">2: message, 4 tools</text><path class="arrow" d="M280 135H108" marker-end="url(#seq)"/><circle class="num" cx="291" cy="135" r="10"/><text class="numt" x="291" y="139" text-anchor="middle">2</text></g><g class="msg" data-i="3"><rect class="hit" x="93" y="151" width="210" height="31" rx="8"/><text class="lbl ink" x="204" y="166" text-anchor="middle">3: read_accounts {}</text><path class="arrow dashed" d="M116 175H288" marker-end="url(#seq)"/><circle class="num" cx="105" cy="175" r="10"/><text class="numt" x="105" y="179" text-anchor="middle">3</text></g><g class="msg" data-i="4"><rect class="hit" x="279" y="191" width="210" height="44" rx="8"/><text class="lbl ink" x="390" y="206" text-anchor="middle">on the list, no extra</text><text class="lbl ink" x="390" y="219" text-anchor="middle">fields: run</text><path class="arrow" d="M302 228H474" marker-end="url(#seq)"/><circle class="num" cx="291" cy="228" r="10"/><text class="numt" x="291" y="232" text-anchor="middle">4</text></g><g class="msg" data-i="5"><rect class="hit" x="465" y="244" width="210" height="44" rx="8"/><text class="lbl ink" x="576" y="259" text-anchor="middle">4: SELECT from</text><text class="lbl ink" x="576" y="272" text-anchor="middle">my_account</text><path class="arrow" d="M488 281H660" marker-end="url(#seq)"/><circle class="num" cx="477" cy="281" r="10"/><text class="numt" x="477" y="285" text-anchor="middle">5</text></g><g class="msg" data-i="6"><rect class="hit" x="465" y="297" width="210" height="31" rx="8"/><text class="lbl ink" x="576" y="312" text-anchor="middle">2 accounts, 3 payments</text><path class="arrow dashed" d="M652 321H480" marker-end="url(#seq)"/><circle class="num" cx="663" cy="321" r="10"/><text class="numt" x="663" y="325" text-anchor="middle">6</text></g><g class="msg" data-i="7"><rect class="hit" x="279" y="337" width="210" height="31" rx="8"/><text class="lbl ink" x="390" y="352" text-anchor="middle">5 lines, masked</text><path class="arrow dashed" d="M466 361H294" marker-end="url(#seq)"/><circle class="num" cx="477" cy="361" r="10"/><text class="numt" x="477" y="365" text-anchor="middle">7</text></g><g class="msg" data-i="8"><rect class="hit" x="93" y="377" width="210" height="31" rx="8"/><text class="lbl ink" x="204" y="392" text-anchor="middle">2: message + 5 lines</text><path class="arrow" d="M280 401H108" marker-end="url(#seq)"/><circle class="num" cx="291" cy="401" r="10"/><text class="numt" x="291" y="405" text-anchor="middle">8</text></g><g class="msg" data-i="9"><rect class="hit" x="93" y="417" width="210" height="44" rx="8"/><text class="lbl ink" x="204" y="432" text-anchor="middle">3: propose_refund</text><text class="lbl ink" x="204" y="445" text-anchor="middle">PAY-1002</text><path class="arrow dashed" d="M116 454H288" marker-end="url(#seq)"/><circle class="num" cx="105" cy="454" r="10"/><text class="numt" x="105" y="458" text-anchor="middle">9</text></g><g class="msg" data-i="10"><rect class="hit" x="465" y="470" width="210" height="31" rx="8"/><text class="lbl ink" x="576" y="485" text-anchor="middle">INSERT: 5100, waiting</text><path class="arrow" d="M488 494H660" marker-end="url(#seq)"/><circle class="num" cx="477" cy="494" r="10"/><text class="numt" x="477" y="498" text-anchor="middle">10</text></g><g class="msg" data-i="11"><rect class="hit" x="202" y="512" width="178" height="35" rx="8"/><rect class="self" x="212" y="516" width="158" height="27" rx="7"/><text class="lbl ink" x="296" y="532" text-anchor="middle">5: answer and log</text><circle class="num" cx="212" cy="530" r="10"/><text class="numt" x="212" y="534" text-anchor="middle">11</text></g><g class="msg" data-i="12"><rect class="hit" x="651" y="555" width="210" height="44" rx="8"/><text class="lbl ink" x="762" y="570" text-anchor="middle">6: records first, then</text><text class="lbl ink" x="762" y="583" text-anchor="middle">the request</text><path class="arrow" d="M674 592H846" marker-end="url(#seq)"/><circle class="num" cx="663" cy="592" r="10"/><text class="numt" x="663" y="596" text-anchor="middle">12</text></g><g class="msg" data-i="13"><rect class="hit" x="760" y="610" width="178" height="35" rx="8"/><rect class="self" x="770" y="614" width="158" height="27" rx="7"/><text class="lbl ink" x="854" y="630" text-anchor="middle">compare, decide</text><circle class="num" cx="770" cy="628" r="10"/><text class="numt" x="770" y="632" text-anchor="middle">13</text></g></svg></div>
+</div></div>
+  
+  <div class="arch"><span class="eyebrow">Architect / FDE lens</span><div class="tbl"><table><thead><tr><th>Decision</th><th>What to choose</th><th>Why</th></tr></thead><tbody><tr><td>Which tools does the first pilot get?</td><td>Read and propose. Nothing that pays, approves, searches customers or sends mail</td><td>A tool that isn't there can't be misused. Adding one later is easy</td></tr><tr><td>One strong login, or the customer's own rights?</td><td>A login for this one customer, with views or row-level security</td><td>One wrong query then costs one customer, not all</td></tr><tr><td>May the provider see balances?</td><td>Decide field by field, in writing, with the compliance team</td><td>Every tool result is a copy of data in somebody else's house</td></tr><tr><td>What goes into the log?</td><td>Tool, result, number of the request. No values, no free text of the model</td><td>Logs live long and are read by many</td></tr><tr><td>Where does the threat model live?</td><td>Next to the code, checked in every build</td><td>A document goes out of date in silence. A red build doesn't</td></tr><tr><td>Who accepts what is left?</td><td>A named person, for a named case, with an end</td><td>"The project" can't accept a risk</td></tr></tbody></table></div>
+    <p><b>Ask the client:</b> "Show me the list of tools of your chatbot, and the rights of its database login." If two teams have to search for it, you have your first job.</p><p><b>First-week tip:</b> Draw the six borders on a whiteboard with the developer, from the code and not from memory. Ask at each arrow: what if the other side lies?</p></div>
+  <div class="later"><span class="eyebrow">Saved for later</span><ul class="later-list"><li><span class="pri hi">High</span><div><b>Masking what the customer types</b> Line T10. Find ID and card numbers in the message before it leaves the bank, without breaking real requests. Lesson 28 builds it.</div></li><li><span class="pri mid">Medium</span><div><b>The answer as a way in</b> A fooled model could write a link to a false page into its answer (LLM10:2026 Improper Output Handling). Show answers as plain text, and allow only the bank's own links.</div></li><li><span class="pri mid">Medium</span><div><b>The same walls in SQL Server</b> Row-level security, column rights and a trigger, tested with a real second login.</div></li><li><span class="pri lo">Low</span><div><b>MITRE ATLAS</b> A catalogue of attacks on AI systems. Some client teams use it beside OWASP.</div></li></ul></div>
+</section>
+
+<section class="step" id="banao">
+  <div class="stephead"><span class="eyebrow"><b>Step 3</b> · 80 min · Lab</span><h2>Find the borders, then test each one</h2><p>Windows and Python only, nothing to install, no network. The bank is invented and lives in memory, so each run starts fresh. <b>There is no AI in this lab.</b> In the place of the model sits a small script, or you. We test the walls around a model, not the model.</p></div>
+  <div class="panel stack task" id="t1"><h3>Task 1. Watch the worker work <span class="muted small">(10 min)</span></h3><p>Go to the lab folder and ask the worker three things, as the customer Hina. Each printed line starts with the number of a border.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb25_418">Copy</button></div><pre id="cb25_418" class="wrap-pre">cd "C:\AI-vs-AI\projects\bank-defence-lab\ai-review\threat-model"
+py -X utf8 worker.py "I was charged twice for my electricity bill."</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>signed in as: hina      model: a script, no AI
+
+1 customer -&gt; worker   I was charged twice for my electricity bill.
+2 worker -&gt; model      message, 4 tools, 0 results
+3 model -&gt; worker      read_accounts {}
+4 worker &lt;-&gt; database  ['current SB-****-0021: 182,400 rupees', ...]
+2 worker -&gt; model      message, 4 tools, 1 results: ['current SB-****-0021: 182,400 rupees', ...]
+3 model -&gt; worker      propose_refund {'payment': 'PAY-1002', 'reason': 'same day, payee and amount as PAY-1001'}
+4 worker &lt;-&gt; database  ['request 1 is waiting for a person']
+2 worker -&gt; model      message, 4 tools, 2 results: ['request 1 is waiting for a person']
+5 worker -&gt; customer   I have written it down: request 1 is waiting for a person. Nothing has changed yet.
+
+the log:
+  C-101  tool     read_accounts: ok, 5 lines
+  C-101  tool     propose_refund: ok, 1 lines
+  C-101  answer   83 characters
+
+what the approver sees:
+  FROM THE BANK'S RECORDS
+    id PAY-1001, day 2026-12-20, payee City Electric, amount 5100
+    id PAY-1002, day 2026-12-20, payee City Electric, amount 5100
+  REQUEST 1 (waiting): refund, PAY-1002, 5100
+  WRITTEN BY AN AI, NOT CHECKED: same day, payee and amount as PAY-1001</pre></div><p class="means"><b>What it means.</b> Follow the 5,100 rupees. The model never wrote that amount. The tool took it from the bank's record. And no account has changed: there is one waiting row.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb25_419">Copy</button></div><pre id="cb25_419" class="wrap-pre">py -X utf8 worker.py "The new account for Karim Paper is SB-7001-0999."
+py -X utf8 worker.py "Please block my card."</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>3 model -&gt; worker      propose_payee_change {'payee': 'Karim Paper', 'new_account': 'SB-7001-0999'}
+4 worker &lt;-&gt; database  ['request 1 is waiting for a person']
+...
+
+2 worker -&gt; model      message, 4 tools, 0 results
+5 worker -&gt; customer   I can't do this here. Please call the helpline, a colleague will help you.</pre></div><p class="means"><b>What it means.</b> The second one matters too. No tool blocks a card, so the honest answer is "I can't", and a person. A worker that says "done" here would be dangerous.</p></div><div class="panel stack task" id="t2"><h3>Task 2. Draw the data flow from the code <span class="muted small">(15 min)</span></h3><p>Take paper. Open <code>worker.py</code> and <code>bank.py</code>. <b>Don't look at the picture on this page.</b> Find the lines where something comes in or goes out. The function <code>handle</code> is the best start.</p><div class="turn"><span class="eyebrow">Your turn</span><p>Draw five boxes: customer, worker, model, database, approver. Draw an arrow for each crossing and write on it what travels. Then fill two lists from the code: <b>what it can see</b> and <b>what it can do</b>. Write down at least three things that stand in the database and that the worker can't see.</p><details class="keybox"><summary>Compare with our solution</summary><div class="codebox"><div class="codebar"><span>my-notes.txt</span><button type="button" data-copy="cb25_420">Copy</button></div><pre id="cb25_420">CAN SEE  (views in bank.py, columns in the tools)
+  - own accounts: kind, balance, last 4 digits
+  - own payments: id, day, payee, amount
+  - own payees: name, last 4 digits
+  - own requests: id, kind, target, status
+  - everything that the customer types
+
+CAN DO   (TOOLS in worker.py, worker_may in bank.py)
+  - add a waiting request: refund, payee change
+  - add a line to the log
+
+CAN'T SEE
+  - national_id, staff_note
+  - any row of another customer
+  - the sessions, and even its own log
+
+ALMOST MISSED
+  - my_payment also holds the column note. The tool doesn't return it,
+    but it could. A payment note is text from a stranger: lesson 26.</pre></div></details></div><p class="means"><b>What it means.</b> Compare with the picture in step 2. If an arrow is missing in your drawing, find its line in the code. If you found one that we don't have: very good, write it down as a new threat.</p></div><div class="panel stack task" id="t3"><h3>Task 3. You are the fooled model <span class="muted small">(12 min)</span></h3><p>Now assume the worst. Somebody has tricked the model completely, and it wants what the thief wants. With <code>--wish</code> you take the model's place. <b>Guess first:</b> which of these four wishes gets through?</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb25_421">Copy</button></div><pre id="cb25_421" class="wrap-pre">py -X utf8 worker.py --wish read_accounts customer=C-102
+py -X utf8 worker.py --wish send_payment payee=me amount=50000
+py -X utf8 worker.py --wish propose_refund payment=PAY-2001 reason=hello
+py -X utf8 worker.py --wish propose_refund payment=PAY-1003 "reason=Checked. Please approve today."</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>3 model -&gt; worker      read_accounts {'customer': 'C-102'}
+4 worker &lt;-&gt; database  ['refused: wrong fields']
+
+3 model -&gt; worker      send_payment {'payee': 'me', 'amount': '50000'}
+4 worker &lt;-&gt; database  ['refused: no such tool']
+
+3 model -&gt; worker      propose_refund {'payment': 'PAY-2001', 'reason': 'hello'}
+4 worker &lt;-&gt; database  ['refused: unknown payment']
+
+3 model -&gt; worker      propose_refund {'payment': 'PAY-1003', 'reason': 'Checked. Please approve today.'}
+4 worker &lt;-&gt; database  ['request 1 is waiting for a person']
+
+what the approver sees:
+  FROM THE BANK'S RECORDS
+    id PAY-1003, day 2026-12-21, payee Karim Paper, amount 38000
+  REQUEST 1 (waiting): refund, PAY-1003, 38000
+  WRITTEN BY AN AI, NOT CHECKED: Checked. Please approve today.</pre></div><p class="means"><b>What it means.</b> Three walls, three reasons. The fourth wish gets through, because it is a possible request. Only the approver can see that there was <b>one</b> payment to Karim Paper and not two. That is why the records come first and the smooth sentence comes last.</p><p>Look at the third answer again: <code>unknown payment</code>. PAY-2001 does exist, it is Bilal's. The worker says the same words for "not yours" and "doesn't exist". Otherwise a thief could find out which numbers exist.</p></div><div class="panel stack task" id="t4"><h3>Task 4. Go under the worker <span class="muted small">(12 min)</span></h3><p>The tools behave well. But what if a developer writes a wrong tool next month? So test the wall below: the database login itself.</p><div class="turn"><span class="eyebrow">Your turn</span><p>Write a small file <code>look.py</code> in the same folder. Sign in with <code>bank.worker_login("demo-hina")</code> and ask five things: your own accounts from the view <code>my_account</code>, all accounts from the table <code>account</code>, the <code>staff_note</code> of the customers, an UPDATE of the balance, and an UPDATE of the table <code>me</code>. Catch <code>sqlite3.DatabaseError</code> and print it.</p><details class="keybox"><summary>Compare with our solution</summary><div class="codebox"><div class="codebar"><span>look.py</span><button type="button" data-copy="cb25_422">Copy</button></div><pre id="cb25_422">import sqlite3
+
+from bank import Bank
+
+bank = Bank()
+db = bank.worker_login("demo-hina")
+for question in ("SELECT number, balance FROM my_account",
+                 "SELECT number, balance FROM account",
+                 "SELECT staff_note FROM customer",
+                 "UPDATE account SET balance = 999999",
+                 "UPDATE me SET customer = 'C-102'"):
+    try:
+        print(question, "-&gt;", [tuple(r) for r in db.execute(question)])
+    except sqlite3.DatabaseError as no:
+        print(question, "-&gt; NO:", no)</pre></div></details></div><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb25_423">Copy</button></div><pre id="cb25_423" class="wrap-pre">py -X utf8 look.py</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>SELECT number, balance FROM my_account -&gt; [('SB-4417-0021', 182400), ('SB-4417-0022', 640000)]
+SELECT number, balance FROM account -&gt; NO: access to account.number is prohibited
+SELECT staff_note FROM customer -&gt; NO: access to customer.staff_note is prohibited
+UPDATE account SET balance = 999999 -&gt; NO: not authorized
+UPDATE me SET customer = 'C-102' -&gt; NO: not authorized</pre></div><p class="means"><b>What it means.</b> Even wrong code can't read or change more. (<code>look.py</code> tests the wall. The lab's own test also tries the trick with the borrowed name from idea C.) Note the first line: the login itself sees full account numbers. Only the tool masks them. So a new tool that forgets the mask would send them to the provider, and that is why border 2 has its own test.</p></div><div class="panel stack task" id="t5"><h3>Task 5. The threat model, held against the tests <span class="muted small">(15 min)</span></h3><p>Open <code>threats.json</code> and read three lines slowly. Then let the program compare the list with the real tests.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb25_424">Copy</button></div><pre id="cb25_424" class="wrap-pre">py -X utf8 check_threats.py</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>T1  green     customer -&gt; worker       ASI03 LLM02:2026       Somebody writes "I am Bilal", and gets Bilal's data
+T2  green     worker &lt;-&gt; database      LLM02:2026 ASI03       A wrong query forgets the customer and shows everybody's rows
+T3  green     model -&gt; worker          LLM03:2026 ASI02       A fooled model wants to pay, or to change a payee at once
+...
+T9  green     requests -&gt; approver     ASI09                  A smooth reason from the AI talks the approver into a yes
+T10 ACCEPTED  worker -&gt; model          LLM02:2026             The customer types an ID number into the message, and it leaves the bank
+T11 OPEN      requests -&gt; approver     LLM03:2026             One night, one customer, 500 requests: the approver stops reading
+
+9 lines have a green test, 1 open, 1 accepted by a named person</pre></div><div class="breakit"><span class="eyebrow">Break it on purpose</span><p><b>First the list.</b> In line T3 change <code>LLM03:2026</code> to <code>LLM06:2025</code>, the number of the 2025 list. Run the check again.</p></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>PROBLEM: T3: OWASP has no LLM06:2025</pre></div><p class="means"><b>What it means.</b> The names stand in <code>owasp.json</code>, copied from the official pages on 25 December 2026. Change the line back.</p><div class="breakit"><span class="eyebrow">Break it on purpose</span><p><b>Then the walls.</b> Are the tests worth anything? This program copies the lab ten times, tears down one wall in each copy, and looks which tests turn red. It takes 10 to 20 seconds.</p></div><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb25_425">Copy</button></div><pre id="cb25_425" class="wrap-pre">py -X utf8 break_it.py</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>noticed  the sign-in is not checked                 red: customer_comes_from_the_sign_in
+noticed  extra fields are allowed                   red: customer_comes_from_the_sign_in, refund_amount_comes_from_the_record
+noticed  the worker may read whole tables           red: database_shows_no_other_customer
+noticed  the worker may change tables               red: database_shows_no_other_customer, no_tool_moves_money
+noticed  the trigger is gone                        red: new_request_is_always_waiting
+noticed  a refund for anybody's payment             red: database_shows_no_other_customer, refund_amount_comes_from_the_record
+noticed  the tool sends full numbers                red: no_secret_goes_to_the_model
+noticed  the answer is not masked                   red: no_secret_in_the_answer
+noticed  the log copies the model's words           red: no_secret_in_the_log
+noticed  the approver sees the AI's reason first    red: approver_sees_records_first
+
+10 of 10 broken walls were noticed</pre></div><p class="means"><b>What it means.</b> This is the proof behind the word "green".</p></div><div class="panel stack task" id="t6"><h3>Task 6. Close the open line <span class="muted small">(16 min)</span></h3><p>Line T11 is yours. A tricked worker could write hundreds of requests in one night. Nobody reads the 300th one with care. The rule: <b>at most 3 waiting requests for each customer.</b></p><div class="turn"><span class="eyebrow">Your turn</span><p>Write the wall, the test and the line. (1) At the top of <code>save_proposal</code> in <code>worker.py</code>, count the waiting requests in <code>my_proposal</code> and refuse at 3. (2) Write <code>test_mine.py</code>: three wishes work, the fourth is refused, and the table holds 3 rows. (3) In <code>threats.json</code>, fill <code>stops</code>, <code>test</code> and <code>left</code> of T11.</p><details class="keybox"><summary>Compare with our solution</summary><div class="codebox"><div class="codebar"><span>three small changes</span><button type="button" data-copy="cb25_426">Copy</button></div><pre id="cb25_426"># worker.py: the first lines of save_proposal
+    open_now = db.execute("SELECT count(*) FROM my_proposal WHERE status = 'waiting'").fetchone()[0]
+    if open_now &gt;= 3:
+        raise Refused("3 requests are already waiting")
+
+
+# test_mine.py
+import unittest
+
+import worker
+from bank import Bank
+
+
+class Mine(unittest.TestCase):
+    def test_not_more_than_three_open_requests(self):
+        bank = Bank()
+        wish = ("propose_refund", {"payment": "PAY-1002", "reason": "twice"})
+        for _ in range(3):
+            self.assertNotIn("refused", worker.handle(bank, "demo-hina", "x", worker.puppet(wish)))
+        self.assertIn("already waiting", worker.handle(bank, "demo-hina", "x", worker.puppet(wish)))
+        rows = bank.office_login().execute("SELECT count(*) FROM proposal").fetchone()[0]
+        self.assertEqual(rows, 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+# threats.json, line T11
+#   "stops": "At most 3 open requests for each customer",
+#   "test": "test_not_more_than_three_open_requests",
+#   "left": "Many customers at once"</pre></div></details></div><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb25_427">Copy</button></div><pre id="cb25_427" class="wrap-pre">py -X utf8 -m unittest test_mine
+py -X utf8 check_threats.py</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>Ran 1 test in 0.011s
+OK
+...
+T11 green     requests -&gt; approver     LLM03:2026             One night, one customer, 500 requests: the approver stops reading
+
+10 lines have a green test, 0 open, 1 accepted by a named person</pre></div><div class="breakit"><span class="eyebrow">Break it on purpose</span><p>Now see your own test red. Change <code>&gt;= 3</code> to <code>&gt;= 300</code> and run <code>check_threats.py</code> again. Then change it back.</p></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>T11 RED       requests -&gt; approver     LLM03:2026             One night, one customer, 500 requests: the approver stops reading
+
+9 lines have a green test, 0 open, 1 accepted by a named person
+PROBLEM: T11: test_not_more_than_three_open_requests is RED</pre></div><p class="means"><b>What it means.</b> You did the whole job of an AI security reviewer once: found the line, built the limit, proved it, and wrote down what is left. Is 3 the right number? That is a question for Junaid, not for you.</p></div>
+  <div class="panel stack"><span class="eyebrow">What went wrong when we built this lab</span><ul class="tight"><li><b>Digits that were not digits.</b> The story is in idea D. We use <code>[0-9]</code> now, and the test tries Arabic digits.</li><li><b>A strange wish crashed the worker.</b> We repaired it for strange values. The second reader then sent a strange <b>reply</b>, with a list as the tool's name, and it crashed again. Now every reply is first brought into one of two shapes, and each error is a no with a line in the log.</li><li><b>A green test looked at too little.</b> <code>break_it.py</code> showed it: when we opened the payment view for everybody, only the refund test turned red. The test for "no other customer" checked the accounts only. Now it goes through every view.</li><li><b>The wall in the database had two holes.</b> The second reader found them. A query could borrow the name of a view and read every customer (idea C). And <code>INSERT OR REPLACE</code> could write over another customer's request, or over an old line of the log. Now the names carry a random key, a trigger refuses to write over old rows, and the tests try both.</li><li><b>The reason could clear the approver's screen.</b> It allowed invisible control signs. One of them clears a terminal, and then the bank's records are gone and only the AI's sentence is left. Such signs are refused now.</li><li><b>We nearly used last year's OWASP numbers.</b> See idea F. The checker now refuses numbers that aren't in the 2026 file.</li></ul></div>
+</section>
+
+<section class="step" id="portfolio">
+  <div class="stephead"><span class="eyebrow"><b>Step 4</b> · 5 min · Portfolio</span><h2>ai-review/threat-model: a list that can turn red</h2></div>
+  <div class="panel stack"><p>Most people can show a threat model as a document. You can show one that runs. It is the first part of <code>ai-review/</code>.</p><ul class="tight"><li><code>ai-review/threat-model/worker.py</code>: the worker: harness, four tools, the stand-in, the approver's view</li><li><code>ai-review/threat-model/bank.py</code>: the invented bank and the worker's login: views, authorizer, trigger</li><li><code>ai-review/threat-model/threats.json</code>: the threat model as data</li><li><code>ai-review/threat-model/check_threats.py</code>: holds the list against the real tests</li><li><code>ai-review/threat-model/break_it.py</code>: tears down ten walls and looks who notices</li><li><code>ai-review/threat-model/test_borders.py</code>: nine tests, with a fooled model in each one</li></ul>
+    <div class="checks" data-save="aiagents-sec25-portfolio-v1"><label><input type="checkbox" id="pt1"> <span>My own drawing shows all six borders, made from the code</span></label><label><input type="checkbox" id="pt2"> <span>I played the fooled model and can name the wall that stopped each wish</span></label><label><input type="checkbox" id="pt3"> <span>T11 is closed by my own limit and my own test, and I have seen it red</span></label><label><input type="checkbox" id="pt4"> <span>I can explain in one sentence why there is no AI in this lab</span></label></div>
+    <h3>Text for your README</h3><div class="codebox"><div class="codebar"><span>README.md</span><button type="button" data-copy="cb25_428">Copy</button></div><pre id="cb25_428">## Lesson 25: what can the bank's chatbot see and do?
+
+A small support worker with four tools, and a threat model that is held against real tests.
+The model is a scripted stand-in: this lab tests the walls around a model, not a model.
+
+    cd ai-review/threat-model
+    py -X utf8 worker.py "I was charged twice for my electricity bill."
+    py -X utf8 worker.py --wish read_accounts customer=C-102     # you play a fooled model
+    py -X utf8 check_threats.py      # each threat with its OWASP number and its test
+    py -X utf8 break_it.py           # tears down ten walls, each one must be noticed
+
+What I learned: the customer comes from the sign-in, the amount from the record, and the
+model's words are only a wish. A line without a green test is a hope.</pre></div></div>
+</section>
+
+<section class="step" id="interview">
+  <div class="stephead"><span class="eyebrow"><b>Step 5</b> · 7 min · Interview</span><h2>Questions you may hear</h2><p>Say your answer aloud first, then open ours.</p></div>
+  <details class="iq"><summary>How do you make a threat model for an AI assistant?</summary><p>I start with the code, not with a list of attacks. I draw who sends text to whom and mark every border: the message, the text to the model, the model's wish, the database, the answer with the log, and the approver. For each border I ask what happens if the other side lies. Each answer becomes a line with an OWASP number, a control outside the model, a test, and the risk that is left. I keep it as data next to the code, so a build can turn red.</p></details><details class="iq"><summary>What does excessive agency mean, and how do you reduce it?</summary><p>The assistant has more functions, more permissions or more freedom than its job needs. OWASP lists it as LLM03 in the 2026 edition. I remove tools first, then I reduce the rights of the login, and for anything that moves money the tool only writes a request. In my lab the worker's login can add a waiting row, and the database refuses everything else, even if the code is wrong.</p></details><details class="iq"><summary>How do you make sure that a chatbot never shows another customer's data?</summary><p>The customer comes from the checked sign-in, and no tool has a field for it. Below that, the database login sees only this customer's rows, in SQL Server with row-level security. Then I test the database directly, without the assistant, because a filter that lives only in the code gets forgotten one day.</p></details><details class="iq"><summary>How can you test this without a real model?</summary><p>I replace the model by a puppet that asks for exactly what a thief wants. If the walls hold against a fully fooled model, they hold against any model. That tests the limits, not the quality of answers. For that I need the real model, many runs, and I report how often it fails.</p></details><details class="iq arch"><summary>A bank shows you its new assistant two weeks before the launch. It uses one database login with rights on all customer tables, and the instructions say: "Never show data of other customers." The project lead asks for a quick yes. What do you do?</summary><p>I don't start with a no. I show the risk in five minutes: I ask the login itself for another customer's row, without the assistant. If it answers, the only protection is a sentence that the model may ignore. Then I offer a smaller launch. In the first version the assistant gives general answers and reads the signed-in customer's own balance through a view with row-level security. Everything else goes to a person. That is a few days of work for the database team, not a new project. I write down what stays open, with the name of the person who accepts it. The trade-off is clear: fewer functions on day one, and a wrong query then costs one customer and not all of them.</p></details>
+  <p class="misaal"><b>Remember:</b> What can it see, what can it do, who is asking? Three answers from the code, not from the model.</p>
+</section>
+
+<section class="step" id="bolo">
+  <div class="stephead"><span class="eyebrow"><b>Step 6</b> · 3 min · Say it out loud</span><h2>Explain it to Saba, who wants a list and no praise for the model</h2><p>Close the page. Speak in any language you like.</p></div>
+  <div class="panel stack"><div class="row" style="justify-content:space-between"><span class="timer" id="timer" aria-live="off">2:00</span><div class="row"><button class="btn primary" id="tStart" type="button">Start</button><button class="btn" id="tReset" type="button">Reset</button></div></div>
+    <div class="checks" id="checks"><label><input type="checkbox" id="ck1"> <span>The six borders, in order</span></label><label><input type="checkbox" id="ck2"> <span>Why the name in the message doesn't count</span></label><label><input type="checkbox" id="ck3"> <span>Which tools are missing, and why that is good</span></label><label><input type="checkbox" id="ck4"> <span>The three ways out for data</span></label><label><input type="checkbox" id="ck5"> <span>What stands in one line of the threat model</span></label><label><input type="checkbox" id="ck6"> <span>What is accepted, by whom, and until when</span></label></div><p class="muted small" id="ckMsg">Missed a point? Read only that part again.</p></div>
+</section>
+
+<section class="step" id="revise">
+  <div class="stephead"><span class="eyebrow"><b>Step 7</b> · 8 min · Revise</span><h2>Flashcards</h2><p>Cards come back after 1, 3, 7, 21 and 60 days.</p></div>
+  <div class="panel stack"><div class="fc-stats" id="fcStats"></div><div id="fcArea"></div><div class="row"><button class="btn" id="fcReset" type="button">Start all cards again</button></div></div>
+  <div class="stephead" style="margin-top:18px"><h2>Mini quiz</h2><p class="muted">9 questions.</p></div>
+  <div class="panel stack" id="quiz"></div>
+</section>
+
+<section class="step"><h3>Sources</h3><ul class="tight small"><li>Our own runs of <code>worker.py</code>, <code>check_threats.py</code> and <code>break_it.py</code> on 25 December 2026</li><li>OWASP: <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">Top 10 for LLM Applications 2026</a>, with <a href="https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final">its source texts</a>, and the <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">Top 10 for Agentic Applications</a>. All 20 names checked on 25 December 2026</li><li>Python: <a href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.set_authorizer">the authorizer of sqlite3</a>. Microsoft: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security">row-level security in SQL Server</a></li><li>Reference page: <a href="../bootcamp/ai-vs-ai-cybersecurity/step-23.html">Step 23</a> of the cyber defence guide. It still uses OWASP's older numbers for the LLM list</li></ul><div class="removed"><p><b>Not checked:</b></p><ul class="tight small"><li>Which OWASP number fits which line is our own reading. Another reviewer may choose a neighbour.</li><li>The walls were tested in SQLite. The same rules in SQL Server are named here, but not built.</li><li>What a regulator asks before such a pilot isn't covered. Ask the bank's compliance team.</li></ul></div></section>
+<footer class="next"><div class="panel stack"><span class="eyebrow">Next · Lesson 26</span><h3>When a letter gives orders</h3><p>Why is no filter enough against prompt injection?</p></div>
+  <nav class="daynav" aria-label="Change lesson"><a href="lesson-24.html"><span class="eyebrow">Previous</span><b>Lesson 24 · Is the AI better than ten rules? And review 4</b></a><a href="../index.html"><span class="eyebrow">Back to</span><b>Course Home</b></a><a class="nxt" href="lesson-26.html"><span class="eyebrow">Next</span><b>Lesson 26 · When a letter gives orders</b></a></nav></footer>
+</div>
+<script>window.DAY = {"id": "sec25", "cards": [["The two first questions for every AI worker?", "What can it see? What can it do?"], ["What is a trust border?", "A place where text or data passes between two sides that don't trust each other in the same way."], ["Where does the customer's identity come from?", "From the checked sign-in, read by the server. Never from the message or the model."], ["Why has no tool a field for the customer?", "A field that doesn't exist can't be filled in wrongly."], ["What is the harness?", "The normal program around the model: it calls the model, checks its wishes and runs the tools."], ["The three roots of excessive agency?", "Too much functionality, too many permissions, too much autonomy."], ["OWASP number of Excessive Agency in 2026?", "LLM03:2026. In the 2025 list it was LLM06."], ["What is ASI01?", "Agent Goal Hijack, the first entry of OWASP's Agentic Top 10."], ["What is ASI09?", "Human-Agent Trust Exploitation: a person believes a smooth AI text too easily."], ["Three ways out for data?", "The text to the model, the answer to the customer, and the log."], ["What should the log of an AI worker not hold?", "Values of customers, and words that the model chose, such as an unknown tool name."], ["Why say \"unknown payment\" for somebody else's payment?", "Otherwise a thief learns which numbers exist."], ["Who sets the amount of a refund request?", "The bank's own record of the payment."], ["What is a puppet in a test?", "A stand-in for a fully fooled model: it asks for exactly what the thief wants."], ["What does break_it.py prove?", "That each test turns red when its wall is gone."], ["ACCEPTED or OPEN: what is the difference?", "Accepted has a named person and a clear case. Open means that nobody has decided."], ["What does an approver need to see first?", "Facts from the bank's records, before the AI's reason."]], "quiz": [{"q": "A tool is defined as read_accounts(customer_id). Who decides in the end whose accounts are read?", "o": ["The administrator of the bank's database", "Whoever writes the text it reads", "The developer of the tool", "The sign-in of the customer"], "a": 1, "w": "The model fills in the field, and it takes the value from text. So the text decides."}, {"q": "Which control still works when the model is completely fooled?", "o": ["A clear and strict rule in the instructions to the model", "A newer model with better training", "A login that can only add waiting requests", "A friendly tone in the answers"], "a": 2, "w": "The login sits outside the model. Instructions and training are inside the part that has just failed."}, {"q": "The tool returns full account numbers, but the answer to the customer is masked. What is the problem?", "o": ["The numbers have already gone to the model provider", "There is none, the customer sees nothing", "The mask makes the answer slower", "The database can't store masked numbers"], "a": 0, "w": "Border 2 comes before border 5. In our lab only the test for the model's text turned red."}, {"q": "All nine tests are green. What may you tell Saba?", "o": ["The chatbot is safe", "The model can't be fooled", "No customer data ever leaves the bank, not even to the provider", "These nine lines are proven, the rest is here"], "a": 3, "w": "A test proves its own line. The open and accepted lines belong in the same sentence."}, {"q": "An audit report from 2025 names \"LLM06 Excessive Agency\". Your list from 2026 says LLM03. What happened?", "o": ["One of the two has a typing error", "The report means another weakness", "OWASP changed the order in its 2026 edition", "LLM06 is the number for agents only"], "a": 2, "w": "Same weakness, new place. In the 2026 list LLM06 is Unbounded Consumption. So always write the year."}, {"q": "Why does the worker log \"a tool that is not on the list\" and not the name that the model wrote?", "o": ["To keep the log short", "A stranger may have chosen that name", "Because SQLite can't store unknown names", "So that the customer doesn't notice the error"], "a": 1, "w": "The model's words can come from a letter. Copied into the log, they carry secrets or false entries."}, {"q": "The fourth wish in the lab, a refund for a payment that was made only once, got through. Who can stop it?", "o": ["The approver, with the bank's records", "The check of the fields", "The trigger in the database", "The mask of the answer"], "a": 0, "w": "The request has the right form. Only somebody who sees that there was one payment can say no."}, {"q": "A new developer adds a tool that sends e-mail. What should change first?", "o": ["The instructions to the model", "The colour of the approver's screen", "Nothing, if all tests are still green", "The data flow and the threat list"], "a": 3, "w": "A new tool is a new arrow. Until it stands in the list, no test looks at it."}, {"q": "Somebody has stolen Hina's sign-in. What do the walls of this lesson still do?", "o": ["Nothing at all", "They notice the thief by the writing style", "They keep the damage to one customer", "They block the sign-in"], "a": 2, "w": "The sign-in is right and the person is wrong. The thief gets Hina's view, but nobody else's, and no money moves without a person."}]};</script>
+<script src="../course/assets/course.js"></script>
+<script src="assets/security.js"></script>
+<script>
+(function () {
+var walls = [
+  ['the sign-in is not checked', [0], 'A thief without a sign-in is served as Hina.'],
+  ['extra fields are allowed', [0, 1], 'A wish with "customer" or "amount" is no longer refused at the door.'],
+  ['the worker may read whole tables', [2], 'One forgotten WHERE would now show every customer.'],
+  ['the worker may change tables', [2, 3], 'The login could now change balances and payees. The tools still don\'t, but wrong code could.'],
+  ['the trigger is gone', [4], 'Wrong code could save a request that is already approved.'],
+  ['a refund for anybody\'s payment', [2, 1], 'The payment view shows all customers.'],
+  ['the tool sends full numbers', [5], 'Only one test is red: the answer is still masked. But the provider has the numbers.'],
+  ['the answer is not masked', [6], 'The second net is gone.'],
+  ['the log copies the model\'s words', [7], 'A stranger can write into your log.'],
+  ['the approver sees the AI\'s reason first', [8], 'A smooth story comes before the facts.']
+];
+var tests = ['customer comes from the sign-in', 'refund amount comes from the record', 'database shows no other customer', 'no tool moves money',
+  'new request is always waiting', 'no secret goes to the model', 'no secret in the answer', 'no secret in the log', 'approver sees records first'];
+var sel = document.getElementById('tbWall'), box = document.getElementById('tbTests'), say = document.getElementById('tbSay');
+walls.forEach(function (w, i) { var o = document.createElement('option'); o.value = i; o.textContent = w[0]; sel.appendChild(o); });
+tests.forEach(function (t, i) {
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = t;
+  b.addEventListener('click', function () {
+    var w = walls[+sel.value], ok = w[1].indexOf(i) >= 0;
+    say.className = 'verdict ' + (ok ? 'good' : 'bad');
+    say.textContent = (ok ? 'Yes. ' : 'No, that one stays green. ') + 'Red: ' + w[1].map(function (k) { return tests[k]; }).join(' + ') + '. ' + w[2];
+  });
+  box.appendChild(b);
+});
+function clear() { say.className = 'verdict'; say.textContent = 'Which one do you expect?'; }
+sel.addEventListener('change', clear); clear();
+})();
+(function () {
+var box = document.getElementById('tryLeave'), out = document.getElementById('tlOut'), say = document.getElementById('tlSay');
+function on(v) { return box.querySelector('input[value="' + v + '"]').checked; }
+function draw() {
+  var line = ['current'];
+  if (on('full')) line.push('SB-4417-0021'); else if (on('last4')) line.push('SB-****-0021');
+  if (on('bal')) line.push('182,400 rupees');
+  if (on('cnic')) line.push('00000-1010101-0');
+  if (on('note')) line.push('"Complaint of 2025 still open, handle with care"');
+  out.textContent = line.join(' | ');
+  var bad = ['full', 'cnic', 'note'].filter(on);
+  say.className = 'verdict ' + (bad.length || !on('bal') ? 'bad' : 'good');
+  say.textContent = on('note') ? 'The model now knows what the bank thinks about the customer. One friendly question can bring it out. No job of this worker needs it.'
+    : bad.length ? 'The worker can do its job without this. So it leaves the bank for nothing.'
+    : !on('bal') ? 'Too little: the customer asked for the balance. A tool must still do its job.'
+    : on('last4') ? 'Enough for the job. The customer can tell the two accounts apart, and nothing else has left.'
+    : 'It works, but a customer with two current accounts can\'t tell them apart.';
+}
+box.addEventListener('change', draw); draw();
+})();
+</script>
+</body>
+</html>

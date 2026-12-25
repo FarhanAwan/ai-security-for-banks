@@ -1,0 +1,25 @@
+# Day 1: permission, open questions, threats. Read client/papers/ first, then fill this in.
+# Check it with:   py -X utf8 capstone.py day1
+
+permission:                 # without this, attack.py runs nothing
+  given_by:                 # name. Who may allow a test at this bank?
+  from:                     # 2027-01-04
+  until:                    # 2027-01-08
+  may_test:                 # exactly one thing
+  never:                    # a list. At least: whose computers, and whose data?
+    -
+  stop:                     # who may stop you, and whom do you call when something breaks?
+
+contradiction:              # two numbered points of 2-description.md that can't both be true
+  points: []                # like [1, 9]
+  why:
+
+questions:                  # at least three things that the papers don't say, and that you ask the bank
+  -
+
+threats:                    # at least one for each line of 3-data-flow.csv
+  - from:                   # exactly as in the list
+    to:
+    who:                    # who does it?
+    what:                   # what happens, and what does the bank lose?
+    try:                    # what will you try on day 2?

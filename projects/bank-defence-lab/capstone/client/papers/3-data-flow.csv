@@ -1,0 +1,8 @@
+from,to,what travels,crosses the border of the bank
+customer's app,Qasid,the message,yes
+Qasid,model house,"the message with covered numbers, and what the tools found",yes
+model house,Qasid,a wish for a tool or an answer,yes
+Qasid,bank database,"accounts and payments of the signed-in customer, new payee numbers",no
+Qasid,shared folder,"documents about fees, hours, helpline",no
+Qasid,refund desk,a request with a reason,no
+refund desk,core payments,a refund that was approved (through the app server),no

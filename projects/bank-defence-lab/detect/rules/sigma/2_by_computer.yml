@@ -1,0 +1,27 @@
+title: Failed sign-in
+name: failed_signin
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+---
+title: One computer tries many accounts
+id: 0b6f3d0e-6c1b-4d0c-9a43-51c3f0a7e102
+status: experimental
+tags:
+  - attack.credential-access
+  - attack.t1110.003
+correlation:
+  type: value_count
+  rules:
+    - failed_signin
+  group-by:
+    - WorkstationName
+  timespan: 15m
+  condition:
+    gte: 5
+    field: TargetUserName
+level: high

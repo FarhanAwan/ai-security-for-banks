@@ -1,0 +1,4 @@
+# The three lines of a small AI project. Lesson 11 asks: how many packages are really installed for them?
+numpy>=1.26
+sentence-transformers>=3.0
+streamlit>=1.35,<2

@@ -1,0 +1,18 @@
+from,to,why
+internet,*,nobody outside opens a connection to the inside
+guest,staff,a visitor is not a colleague
+guest,servers,a visitor needs the internet and nothing else
+guest,payments,a visitor needs the internet and nothing else
+guest,cameras,a visitor must not see the cameras
+guest,admin,a visitor needs the internet and nothing else
+guest,branches,a visitor needs the internet and nothing else
+cameras,payments,a camera is a small computer that nobody patches
+cameras,staff,a camera is a small computer that nobody patches
+cameras,admin,a camera is a small computer that nobody patches
+cameras,branches,a camera is a small computer that nobody patches
+cameras,internet,a camera has no reason to call somebody outside
+staff,payments,payments are reached through the web server only
+branches,payments,payments are reached through the web server only
+staff,admin,a normal desk must not reach the desks of the admins
+branches,admin,a normal desk must not reach the desks of the admins
+payments,internet,the payment program must not be able to send data out

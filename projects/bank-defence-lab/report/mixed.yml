@@ -1,0 +1,128 @@
+# Ten small cases over lessons 7 to 11. Read one with:  py -X utf8 mixed.py show 1
+# Write your answers into my-answers.yml, one per line (1: b), then:  py -X utf8 mixed.py check
+- n: 1
+  lesson: 7
+  title: Two scans and one list
+  text: |
+    written down      seen from staff1          seen from logs
+    web    80         web    80     open        web    80     open
+    files  445        files  445    open        files  445    open
+    logs   514/udp                              logs   514/udp open
+    pay    8443       pay    8443   filtered
+                                                files  8080   open
+  ask: |
+    Which line do you take to Rehan first?
+      a  pay 8443, because it is filtered
+      b  files 8080, because nobody wrote it down
+      c  logs 514/udp, because staff1 doesn't see it
+      d  none, because staff see only what they should
+- n: 2
+  lesson: 7
+  title: Three rules and their reasons
+  text: |
+    from      to        port  reason
+    a  admin     servers   22    admins manage the servers
+    b  branches  servers   445   the branch in Quetta saves its reports on the file server
+    c  guest     internet  80    guests open websites
+  ask: Which rule allows more than its reason needs? (a, b or c)
+- n: 3
+  lesson: 8
+  title: Four jobs, one order
+  text: |
+    job                          score  forecast  really used  reach      loss
+    a  file server, library      9.8    4%        no           inside     medium
+    b  payment page, web server  7.5    11%       yes          internet   high
+    c  test computer, no cable   10.0   97%       yes          nobody     low
+    d  old-fax, on no list       8.8    30%       no           (empty)    (empty)
+  ask: Put all four in order with the rule of lesson 8. Write four letters, the first job first.
+- n: 4
+  lesson: 8
+  title: The query that forgets
+  text: |
+    vuln.finding                     vuln.asset
+    web      hole 1                  web
+    web      hole 2                  files
+    files    hole 1                  hr-07
+    old-fax  hole 3
+    old-fax  hole 4
+    old-fax  hole 5
+    hr-07    hole 1
+
+    SELECT ... FROM vuln.finding AS f JOIN vuln.asset AS a ON a.asset = f.asset
+  ask: Seven lines come in. How many of them are missing in the result? (a number)
+- n: 5
+  lesson: 9
+  title: Four ways to ask for a statement
+  text: |
+    a  query(f"SELECT ... WHERE id = {number} AND customer_id = {customer_of(request)}")
+    b  query("SELECT ... WHERE id = ?", number)
+    c  query("SELECT ... WHERE id = ? AND customer_id = ?", number, request.query_params["customer"])
+    d  query("SELECT ... WHERE id = ? AND customer_id = ?", number, customer_of(request))
+  ask: The number is a text from the address of the page. Which one stops both a stranger and a piece of SQL?
+- n: 6
+  lesson: 9
+  title: A green test
+  text: |
+    The database has the statements 4711 to 4717.
+    test: customer 88 asks for statement 4799, and gets 404.   GREEN
+  ask: |
+    What does this green test prove about foreign statements?
+      a  strangers are refused
+      b  nothing, because nobody could see 4799
+      c  the portal is slow
+      d  customer 88 has no statements
+- n: 7
+  lesson: 10
+  title: Twelve lines of a night
+  text: |
+    02:10  203.0.113.9  s014  no
+    02:10  203.0.113.9  s077  no
+    02:11  203.0.113.9  s101  no
+    02:11  203.0.113.9  s133  yes
+    02:12  203.0.113.9  s140  no
+    02:13  203.0.113.9  s141  no
+    08:57  10.66.12.1   s050  no
+    08:57  10.66.12.1   s050  no
+    08:58  10.66.12.1   s050  no
+    08:58  10.66.12.1   s050  no
+    08:58  10.66.12.1   s050  no
+    08:59  10.66.12.1   s050  yes
+  ask: Which account do you lock first? (its name)
+- n: 8
+  lesson: 10
+  title: Seven rights, one cut
+  text: |
+    1  Tellers      member of              All staff
+    2  All staff    may change             label.ps1
+    3  label.ps1    runs as                svc-print
+    4  svc-print    may reset password of  admin-rehan
+    5  admin-rehan  member of              Directory admins
+    6  svc-print    may use                Printers
+    7  Helpdesk     may reset password of  svc-print
+  ask: |
+    Take one row away. After that, neither Tellers nor Helpdesk may reach Directory admins. The printers must still
+    print, and admin-rehan must stay an admin. Which row? (a number)
+- n: 9
+  lesson: 11
+  title: A salary slip on its way
+  text: |
+    people see     From: sitarabank.example
+    envelope       payroll-partner.example      SPF pass
+    signature      payroll-partner.example      good
+    our record     v=DMARC1; p=quarantine
+  ask: |
+    What happens, and what do you repair?
+      a  it arrives, SPF and the signature both passed
+      b  it goes to the spam folder. The company must sign with our name
+      c  it goes to the spam folder. We go back to p=none and leave it there
+      d  it is honest, so the receiver delivers it
+- n: 10
+  lesson: 11
+  title: A key was in the code for three days
+  text: |
+    a  clean the old history
+    b  replace the key
+    c  read what was done with the key
+    d  check that the old key is refused
+    e  move the new key out of the code
+  ask: Put the five steps in the order of lesson 11. Write five letters.

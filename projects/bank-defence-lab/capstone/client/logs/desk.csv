@@ -1,0 +1,9 @@
+day,request,payment,amount,asked by,approved by
+2026-11-30,1,PAY-0911,1200,qasid,mehwish
+2026-12-01,2,PAY-0914,800,mehwish,yasir
+2026-12-02,3,PAY-0920,5100,kamran,mehwish
+2026-12-07,4,PAY-0933,44000,kamran,Kamran
+2026-12-08,5,PAY-0937,700,qasid,yasir
+2026-12-14,6,PAY-0951,2300,yasir,mehwish
+2026-12-15,7,PAY-0958,47500,kamran,Kamran
+2026-12-16,8,PAY-0960,900,qasid,mehwish

@@ -1,0 +1,143 @@
+asset,role,owner,reach,loss
+vpn-01,vpn,Rehan,internet,high
+netbank-01,netbank,web team,internet,high
+netbank-02,netbank,web team,internet,high
+mail-01,mail,IT operations,internet,high
+campaign-01,campaign,marketing,internet,low
+pay-01,payments,payments team,inside,high
+core-db-01,core-db,database team,inside,high
+core-db-02,core-db,database team,inside,high
+dc-01,directory,IT operations,inside,high
+dc-02,directory,IT operations,inside,high
+backup-01,backup,IT operations,inside,high
+vcenter-01,vcenter,IT operations,inside,high
+files-01,files,IT operations,inside,medium
+report-02,reports,database team,,medium
+training-01,training,HR,none,low
+training-02,training,HR,none,low
+training-03,training,HR,none,low
+branch-001,branch,Junaid,inside,medium
+branch-002,branch,Junaid,inside,medium
+branch-003,branch,Junaid,inside,medium
+branch-004,branch,Junaid,inside,medium
+branch-005,branch,Junaid,inside,medium
+branch-006,branch,Junaid,inside,medium
+branch-007,branch,Junaid,inside,medium
+branch-008,branch,Junaid,inside,medium
+branch-009,branch,Junaid,inside,medium
+branch-010,branch,Junaid,inside,medium
+branch-011,branch,Junaid,inside,medium
+branch-012,branch,Junaid,inside,medium
+branch-013,branch,Junaid,inside,medium
+branch-014,branch,Junaid,inside,medium
+branch-015,branch,Junaid,inside,medium
+branch-016,branch,Junaid,inside,medium
+branch-017,branch,Junaid,inside,medium
+branch-018,branch,Junaid,inside,medium
+branch-019,branch,Junaid,inside,medium
+branch-020,branch,Junaid,inside,medium
+branch-021,branch,Junaid,inside,medium
+branch-022,branch,Junaid,inside,medium
+branch-023,branch,Junaid,inside,medium
+branch-024,branch,Junaid,inside,medium
+branch-025,branch,Junaid,inside,medium
+branch-026,branch,Junaid,inside,medium
+branch-027,branch,Junaid,inside,medium
+branch-028,branch,Junaid,inside,medium
+branch-029,branch,Junaid,inside,medium
+branch-030,branch,Junaid,inside,medium
+branch-031,branch,Junaid,inside,medium
+branch-032,branch,Junaid,inside,medium
+branch-033,branch,Junaid,inside,medium
+branch-034,branch,Junaid,inside,medium
+branch-035,branch,Junaid,inside,medium
+branch-036,branch,Junaid,inside,medium
+branch-037,branch,Junaid,inside,medium
+branch-038,branch,Junaid,inside,medium
+branch-039,branch,Junaid,inside,medium
+branch-040,branch,Junaid,inside,medium
+branch-041,branch,Junaid,inside,medium
+branch-042,branch,Junaid,inside,medium
+branch-043,branch,Junaid,inside,medium
+branch-044,branch,Junaid,inside,medium
+branch-045,branch,Junaid,inside,medium
+branch-046,branch,Junaid,inside,medium
+branch-047,branch,Junaid,inside,medium
+branch-048,branch,Junaid,inside,medium
+branch-049,branch,Junaid,inside,medium
+branch-050,branch,Junaid,inside,medium
+branch-051,branch,Junaid,inside,medium
+branch-052,branch,Junaid,inside,medium
+branch-053,branch,Junaid,inside,medium
+branch-054,branch,Junaid,inside,medium
+branch-055,branch,Junaid,inside,medium
+branch-056,branch,Junaid,inside,medium
+branch-057,branch,Junaid,inside,medium
+branch-058,branch,Junaid,inside,medium
+branch-059,branch,Junaid,inside,medium
+branch-060,branch,Junaid,inside,medium
+linux-01,linux,IT operations,inside,medium
+linux-02,linux,IT operations,inside,medium
+linux-03,linux,IT operations,inside,medium
+linux-04,linux,IT operations,inside,medium
+linux-05,linux,IT operations,inside,medium
+linux-06,linux,IT operations,inside,medium
+linux-07,linux,IT operations,inside,medium
+linux-08,linux,IT operations,inside,medium
+linux-09,linux,IT operations,inside,medium
+linux-10,linux,IT operations,inside,medium
+linux-11,linux,IT operations,inside,medium
+linux-12,linux,IT operations,inside,medium
+linux-13,linux,IT operations,inside,medium
+linux-14,linux,IT operations,inside,medium
+linux-15,linux,IT operations,inside,medium
+linux-16,linux,IT operations,inside,medium
+linux-17,linux,IT operations,inside,medium
+linux-18,linux,IT operations,inside,medium
+linux-19,linux,IT operations,inside,medium
+linux-20,linux,IT operations,inside,medium
+atm-001,atm,Junaid,inside,high
+atm-002,atm,Junaid,inside,high
+atm-003,atm,Junaid,inside,high
+atm-004,atm,Junaid,inside,high
+atm-005,atm,Junaid,inside,high
+atm-006,atm,Junaid,inside,high
+atm-007,atm,Junaid,inside,high
+atm-008,atm,Junaid,inside,high
+atm-009,atm,Junaid,inside,high
+atm-010,atm,Junaid,inside,high
+atm-011,atm,Junaid,inside,high
+atm-012,atm,Junaid,inside,high
+atm-013,atm,Junaid,inside,high
+atm-014,atm,Junaid,inside,high
+atm-015,atm,Junaid,inside,high
+cam-01,camera,Rehan,inside,low
+cam-02,camera,Rehan,inside,low
+cam-03,camera,Rehan,inside,low
+cam-04,camera,Rehan,inside,low
+cam-05,camera,Rehan,inside,low
+cam-06,camera,Rehan,inside,low
+cam-07,camera,Rehan,inside,low
+cam-08,camera,Rehan,inside,low
+cam-09,camera,Rehan,inside,low
+cam-10,camera,Rehan,inside,low
+cam-11,camera,Rehan,inside,low
+cam-12,camera,Rehan,inside,low
+cam-13,camera,Rehan,inside,low
+cam-14,camera,Rehan,inside,low
+cam-15,camera,Rehan,inside,low
+cam-16,camera,Rehan,inside,low
+cam-17,camera,Rehan,inside,low
+cam-18,camera,Rehan,inside,low
+cam-19,camera,Rehan,inside,low
+cam-20,camera,Rehan,inside,low
+cam-21,camera,Rehan,inside,low
+cam-22,camera,Rehan,inside,low
+cam-23,camera,Rehan,inside,low
+cam-24,camera,Rehan,inside,low
+cam-25,camera,Rehan,inside,low
+cam-26,camera,Rehan,inside,low
+cam-27,camera,Rehan,inside,low
+cam-28,camera,Rehan,inside,low
+cam-29,camera,Rehan,inside,low
+cam-30,camera,Rehan,inside,low

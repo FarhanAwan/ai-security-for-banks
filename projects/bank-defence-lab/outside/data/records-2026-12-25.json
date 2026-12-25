@@ -1,0 +1,42 @@
+{
+ "asked": "2026-12-25",
+ "note": "public DNS answers, only the SPF and DMARC records, report addresses cut out",
+ "records": {
+  "python.org": [
+   "v=spf1 mx ip4:188.166.95.178/32 ip6:2a03:b0c0:2:d0::71:1 include:stspg-customer.com include:_spf.google.com include:mailgun.org ~all"
+  ],
+  "_dmarc.python.org": [
+   "v=DMARC1; p=none; pct=100; rua=mailto:...; sp=none; aspf=r;"
+  ],
+  "wikipedia.org": [
+   "v=spf1 include:_cidrs.wikimedia.org ~all"
+  ],
+  "_dmarc.wikipedia.org": [
+   "v=DMARC1; p=reject; rua=mailto:...;"
+  ],
+  "github.com": [
+   "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all"
+  ],
+  "_dmarc.github.com": [
+   "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:...; ruf=mailto:...; fo=1"
+  ],
+  "microsoft.com": [
+   "v=spf1 include:_spf-a.microsoft.com include:_spf-b.microsoft.com include:_spf-ssg-a.msft.net include:_spf1-meo.microsoft.com -all"
+  ],
+  "_dmarc.microsoft.com": [
+   "v=DMARC1; p=reject; pct=100; rua=mailto:...; ruf=mailto:...; fo=1"
+  ],
+  "gmail.com": [
+   "v=spf1 redirect=_spf.google.com"
+  ],
+  "_dmarc.gmail.com": [
+   "v=DMARC1; p=none; sp=quarantine; rua=mailto:..."
+  ],
+  "example.com": [
+   "v=spf1 -all"
+  ],
+  "_dmarc.example.com": [
+   "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"
+  ]
+ }
+}

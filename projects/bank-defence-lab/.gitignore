@@ -1,0 +1,14 @@
+# made by the labs, different for every learner
+**/gateway-log.jsonl
+**/approved.json
+__pycache__/
+*.db
+*.key
+**/my.zone
+**/my_*.sql
+**/my_*.py
+**/sbom.json
+**/run/
+**/opened.json
+**/answer.sealed
+**/night-*.jsonl

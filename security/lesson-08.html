@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security 8 · Five hundred holes, time for twenty</title>
+<link rel="stylesheet" href="../course/assets/course.css">
+<link rel="stylesheet" href="../factory/assets/factory.css">
+<link rel="stylesheet" href="assets/security.css">
+</head>
+<body>
+<div class="wrap">
+<div class="coursebar"><a href="../index.html">&larr; Course Home</a><span class="muted">Security track · 30 lessons</span></div>
+<header class="top">
+  <span class="eyebrow">Security track · Part B: Find the holes and close them · Lesson 8 / 30</span>
+  <h1>Five hundred holes, time for twenty</h1>
+  <p class="lede">Today's one question: <b>Which weakness do you repair first?</b></p>
+  <div class="meta"><span>Time: <b>~150 min</b> (ideas 60, lab 65, rest 25)</span><span>Level: <b>Medium</b></span><span>Reference: <a href="../bootcamp/ai-vs-ai-cybersecurity/step-15.html">Step 15</a></span></div>
+  <div class="progress" id="progress" data-save="aiagents-sec08-progress-v1"><span class="ptitle">Today's progress: <b id="progCount">0/7</b></span><label><input type="checkbox" id="pg1">Guess</label><label><input type="checkbox" id="pg2">Learn</label><label><input type="checkbox" id="pg3">Build</label><label><input type="checkbox" id="pg4">Portfolio</label><label><input type="checkbox" id="pg5">Interview</label><label><input type="checkbox" id="pg6">Say it</label><label><input type="checkbox" id="pg7">Revise</label></div>
+  <div class="tldr"><span class="eyebrow">At a glance · on revision day read only this</span><ul><li><b>CVE</b> is the number of one known hole. It says nothing about danger.</li><li><b>CVSS</b> (0 to 10): how bad, if it works. Severity, not risk.</li><li><b>EPSS</b> (0 to 1): how likely is it that somebody uses it in the next 30 days?</li><li><b>KEV</b>: a list of holes that were really used in attacks, with proof.</li><li><b>Reach and loss</b> stand on no public list. Only the bank knows them.</li><li><b>Order:</b> reach, proven use, loss, forecast, score. Unknown reach counts as reachable.</li><li><b>LEFT JOIN, not JOIN:</b> a machine that nobody listed must not vanish from the repair list.</li></ul></div>
+</header>
+<nav class="routine" aria-label="Today's steps"><ol><li><a href="#guess"><span>1</span>Guess</a></li><li><a href="#samjho"><span>2</span>Learn</a></li><li><a href="#banao"><span>3</span>Build</a></li><li><a href="#portfolio"><span>4</span>Portfolio</a></li><li><a href="#interview"><span>5</span>Interview</a></li><li><a href="#bolo"><span>6</span>Say it</a></li><li><a href="#revise"><span>7</span>Revise</a></li></ol></nav>
+
+<section class="step" id="guess">
+  <div class="stephead"><span class="eyebrow"><b>Step 1</b> · 3 min · The problem</span><h2>The scanner found 503 holes</h2></div>
+  <div class="world"><span class="eyebrow">Sitara Bank · Thursday, 4 in the afternoon</span><p>Scanner ki report aa gayi: <b>503 lines</b>. IT operations kehti hai: "Is mahine hum zyada se zyada <b>bees</b> kaam kar sakte hain."</p><p><b>Junaid</b> (branch operations) kehta hai: "Simple hai. Score ke hisab se sort karo, upar se bees utha lo. 10 wala pehle."</p><p><b>Saba</b> aap ki taraf dekhti hain: <i>"Aur agar raat ko koi 6.5 wale hole se andar aa gaya, to main board ko kya kahungi? Mujhe ek order do jise main defend kar sakoon."</i></p></div>
+  <div class="panel guess"><p class="q">Guess first: <b>Which hole do you repair first? (a) score 9.8, in a library on 20 inside servers, no known attack, or (b) score 6.5, on the VPN box that faces the internet, used in real attacks?</b></p>
+    <div class="row"><button class="btn primary" data-reveal="guessAns" type="button">I have guessed, show the answer</button></div>
+    <div class="reveal" id="guessAns" hidden><b>(b).</b> Score batata hai ke hole <b>kitna bura</b> ho sakta hai. Yeh nahi batata ke koi wahan pohanch sakta hai, ya koi usay use kar raha hai. Aaj ke lab me yehi 6.5 wala hole score ki list me number <b>41</b> par hai. Jab aap khud query theek karoge, woh number <b>9</b> par aa jayega.</div></div>
+</section>
+
+<section class="step" id="samjho">
+  <div class="stephead"><span class="eyebrow"><b>Step 2</b> · 60 min · The ideas</span><h2>Four questions about one hole</h2><p>Aaj ki misaal <b>hospital ki emergency</b> hai. Nurse line me sab se darawni bimari wale ko pehle nahi bulati. Woh poochti hai: kitna bura hai? Phail raha hai? Abhi khoon beh raha hai? Aur is mareez ko intezar se kya nuqsan hoga?</p></div>
+  <div class="diagram-box"><div class="svg-scroll"><svg viewBox="0 0 800 350" role="img" aria-label="One hole in the middle and four questions around it. CVSS: how bad. EPSS: will somebody use it soon. KEV: is it already used. Your own map: can they reach it and what do we lose. Three answers are public, the fourth is only inside the bank.">
+<rect x="14" y="14" width="772" height="150" rx="14" fill="var(--surface-2)" stroke="var(--line)"/><text x="30" y="38" class="t2">public lists, the same for every bank in the world</text>
+<g class="node" data-k="cvss" tabindex="0" role="button" aria-label="CVSS"><rect x="30" y="52" width="230" height="94" rx="12" fill="var(--c-llm-bg)" stroke="var(--c-llm)"/><text x="145" y="84" class="t1" text-anchor="middle" fill="var(--c-llm)">CVSS</text><text x="145" y="108" class="t2" text-anchor="middle">How bad, if it works?</text><text x="145" y="130" class="t2" text-anchor="middle">0 to 10</text></g>
+<g class="node" data-k="epss" tabindex="0" role="button" aria-label="EPSS"><rect x="285" y="52" width="230" height="94" rx="12" fill="var(--c-plan-bg)" stroke="var(--c-plan)"/><text x="400" y="84" class="t1" text-anchor="middle" fill="var(--c-plan)">EPSS</text><text x="400" y="108" class="t2" text-anchor="middle">Used in the next 30 days?</text><text x="400" y="130" class="t2" text-anchor="middle">0 to 1</text></g>
+<g class="node" data-k="kev" tabindex="0" role="button" aria-label="KEV"><rect x="540" y="52" width="230" height="94" rx="12" fill="var(--c-env-bg)" stroke="var(--c-env)"/><text x="655" y="84" class="t1" text-anchor="middle" fill="var(--c-env)">KEV</text><text x="655" y="108" class="t2" text-anchor="middle">Already used in attacks?</text><text x="655" y="130" class="t2" text-anchor="middle">yes, or not on the list</text></g>
+<g class="node" data-k="own" tabindex="0" role="button" aria-label="Your own map"><rect x="150" y="196" width="500" height="84" rx="12" fill="var(--c-tool-bg)" stroke="var(--c-tool)" stroke-width="3"/><text x="400" y="228" class="t1" text-anchor="middle" fill="var(--c-tool)">Your own map: reach and loss</text><text x="400" y="254" class="t2" text-anchor="middle">Can they get there, and what do we lose?</text></g>
+<text x="400" y="312" class="t2" text-anchor="middle" style="font-weight:700">Three answers you can download. The most important one you must find out yourself.</text>
+<text x="400" y="336" class="t2" text-anchor="middle">Click a box.</text></svg></div><div class="chips" id="chips"></div><div class="info" id="info" aria-live="polite"></div></div>
+  <div class="panel"><p class="jump"><a href="#cA">A CVE</a><a href="#cB">B CVSS</a><a href="#cC">C EPSS</a><a href="#cD">D KEV</a><a href="#cE">E Reach, loss</a><a href="#cF">F Jobs</a><a href="#cG">G The order</a></p>
+  <div class="concept" id="cA"><div class="concept-head"><h3>A. CVE: one number for one hole</h3></div>
+<p class="def"><b>A CVE number names one publicly known weakness, so that scanners, suppliers and banks speak about the same thing.</b></p>
+<p><code>CVE-2021-44228</code>: saal, phir ek running number. Bas naam hai, jaise complaint number. Us me yeh nahi likha ke kitna bura hai. Us ka mashhoor naam Log4Shell hai, Log4j library ka hole.</p>
+<p>Number kaun deta hai? Companies jinhein yeh right mila hai, aksar product banane wala khud, jaise Microsoft. Unhein <b>CNA</b> kehte hain (CVE Numbering Authority).</p>
+<p>Teen baatein yaad rakho:</p>
+<ul><li>Saal us waqt ka hai jab number liya gaya, attack ka saal nahi. Hamari list ka <code>CVE-2019-6693</code> attack ki list me <b>June 2025</b> me aaya, yani chhe saal baad.</li><li>Ek machine par bees CVE ho sakte hain, aur ek CVE sau machines par.</li><li>Jis hole ka CVE nahi, woh bhi hole hai. Lesson 7 ka bhoola hua page aur us ka khula password kisi list me nahi tha.</li></ul></div><div class="concept" id="cB"><div class="concept-head"><h3>B. CVSS: how bad would it be?</h3></div>
+<p class="def"><b>The CVSS base score measures severity from 0 to 10: how easy the attack is and how much damage it does, without looking at any real network.</b></p>
+<h4>Why it exists</h4>
+<p>Pehle har supplier apne lafz use karta tha: "important", "serious", "urgent". Do suppliers ke "serious" ko compare kaise karoge? CVSS sab se same aath sawal poochta hai. Is liye 8.8 har jagah 8.8 hai.</p>
+<h4>What happens inside</h4>
+<p>Score ke saath ek chhoti si line aati hai, <b>vector</b>. Asli cheez woh hai, number to us se nikalta hai:</p>
+<div class="tbl"><table><thead><tr><th>Part</th><th>Question</th><th>Zerologon</th><th>sudo hole</th></tr></thead><tbody>
+<tr><td>AV</td><td>From where?</td><td>N, over the network</td><td>L, already on the machine</td></tr>
+<tr><td>AC</td><td>Does it need luck?</td><td>L, no</td><td>L, no</td></tr>
+<tr><td>PR</td><td>Which rights before?</td><td>N, none</td><td>L, a normal user</td></tr>
+<tr><td>UI</td><td>Must somebody click?</td><td>N, no</td><td>N, no</td></tr>
+<tr><td>S</td><td>Does it hurt others too?</td><td>C, yes</td><td>U, no</td></tr>
+<tr><td>C, I, A</td><td>Reading, changing, stopping</td><td>H, H, H</td><td>H, H, H</td></tr>
+<tr><td><b>Score</b></td><td></td><td><b>10.0</b></td><td><b>7.8</b></td></tr></tbody></table></div>
+<p><code>cvss.py</code> me yeh formula 20 lines ka hai. Hamare test ne 44 ke 44 scores khud nikale, aur sab match kiye. 9.0 ya zyada <b>critical</b> kehlata hai, 7.0 se 8.9 <b>high</b>.</p>
+<h4>What breaks, and how you notice</h4>
+<p>Do cheezen lab me saaf nazar aayin:</p>
+<ul><li><b>Sab ka number same hai.</b> Hamare 46 jobs me se 25 critical hain, aur <b>22 ka score bilkul 9.8</b> hai. Top 20 me un ka order kaun decide karta hai? Hamari query me CVE number, yani alphabet! Aur yeh bank ka repair plan ban jata hai.</li><li><b>Do doctors, do numbers.</b> Zerologon ko NVD (US ki official database) 10.0 deti hai, Microsoft khud 5.5. Apache wale <code>CVE-2021-41773</code> par NVD 9.8 kehti hai, aur CISA 7.5. Is liye hamari file me likha hai score <b>kis ne</b> diya.</li></ul>
+<h4>Where it stops</h4>
+<p>CVSS banane walon ki apni guide kehti hai ke base score akele risk ke liye use na karo. Us ko nahi pata ke aap ka server training room me band para hai. Base score ek baar banta hai aur aam tor par wahin rehta hai, chahe kal se sari duniya us hole par attack kare. Naya version 4.0 bhi hai, lekin hamare purane holes ke scores 3.1 ke hain.</p></div><div class="panel stack tryit" id="tryCvss"><span class="eyebrow">Try it here</span><h3>Make a score</h3><p>Answer the questions and watch the number. Start: the sudo hole, 7.8. Can you make it a 9.8? A 10?</p>
+<div class="toggles" id="tvBox"></div>
+<p class="mono" id="tvVec"></p><p class="verdict" id="tvSay" aria-live="polite"></p></div><div class="concept" id="cC"><div class="concept-head"><h3>C. EPSS: will somebody use it soon?</h3></div>
+<p class="def"><b>EPSS is a daily estimate, from 0 to 1, of the chance that a hole is used in real attacks within the next 30 days.</b></p>
+<h4>Why it exists</h4>
+<p>Attackers ke paas bhi time kam hai. Woh har hole use nahi karte. Hamari download me <b>434,025</b> holes ka forecast tha, aur un me se sirf <b>17,962</b> ka forecast 10% ya zyada tha. Yani 100 me se 4. Agar aap baqi 96 par mehnat kar rahe ho, to un 4 ke liye time nahi bachega.</p>
+<h4>What happens inside</h4>
+<ol><li>Ek computer model roz har CVE ki cheezen dekhta hai: kaunsa product, kitna purana, kya attack ka code public hai, vector kya hai.</li><li>Partners ke sensors batate hain ke pehle kin holes par sach me attack hua.</li><li>Model is se seekhta hai aur sab ke liye naya number nikalta hai. File roz badalti hai.</li></ol>
+<p>File me do numbers hote hain, aur log inhein mix kar dete hain:</p>
+<div class="tbl"><table><thead><tr><th>Hole</th><th>epss (the chance)</th><th>percentile (the place)</th></tr></thead><tbody>
+<tr><td>CVE-2021-44228 (Log4Shell)</td><td>0.99999</td><td>1.00000</td></tr>
+<tr><td>CVE-2019-6693 (Fortinet)</td><td>0.08269</td><td>0.95200</td></tr>
+<tr><td>CVE-2022-40674 (Expat library)</td><td>0.02540</td><td>0.85903</td></tr></tbody></table></div>
+<p>Doosri line dekho: chance 8%, lekin place 95%. Matlab: 95% holes ka forecast is se bhi kam ya barabar hai. Koi aap ko "95%" dikhaye to poocho: <b>chance hai ya place?</b></p>
+<h4>What breaks, and how you notice</h4>
+<p>Sirf EPSS se sort karo to do ajeeb cheezen upar aa jati hain. Number 5 par <b>training room</b> ka computer, jis tak koi pohanch hi nahi sakta. Number 8 par ek Log4j hole jo sirf program ko <b>rok</b> sakta hai, data nahi churata. Forecast poori duniya ka hai, aap ke bank ka nahi.</p>
+<h4>Where it stops</h4>
+<p>EPSS apni FAQ me khud kehta hai: damage nahi batata, aap ka network nahi janta, aur jo hole pehle se proof ke saath use ho chuka hai us ke liye KEV dekho. Aur CVSS × EPSS multiply mat karo, us number ka koi matlab nahi. Purane mashhoor holes me ek aur problem hai: hamare 46 me se 24 ka forecast 0.9 se upar hai. Un me EPSS farq hi nahi dikhata.</p></div><div class="concept" id="cD"><div class="concept-head"><h3>D. KEV: it was really used</h3></div>
+<p class="def"><b>KEV is CISA's list of known exploited vulnerabilities: holes with reliable proof that somebody used them in a real attack.</b></p>
+<h4>Why it exists</h4>
+<p>"Ho sakta hai" aur "ho chuka hai" me bohat farq hai. Board meeting me score par behas hoti hai. Lekin agar aap kaho "is hole se logon par sach me attack hua hai, aur hamare VPN box par bhi yeh khula hai", to behas khatam.</p>
+<h4>What happens inside</h4>
+<p>CISA ki catalogue page par teen conditions hain, teeno zaroori:</p>
+<ol><li>Hole ka CVE number ho.</li><li>Reliable proof ho ke kisi ne bina permission ke use kiya, ya attack me use karne ki koshish ki. Sirf scan, ya sirf sample code kaafi nahi.</li><li>Karne ke liye kuch saaf ho: update, ya product hatana.</li></ol>
+<p>CISA ki 2026 ki guidance me ek chauthi bhi likhi hai: hole US government ke systems ke liye bara risk ho. Neeche "Where it stops" me isi ka asar dekhoge.</p>
+<p>Hamari download me <b>1,867</b> holes the, 434,025 me se. Aadhe percent se bhi kam. 366 ke saath likha hai ke ransomware groups ne use kiye.</p>
+<h4>What breaks, and how you notice</h4>
+<p>Log sochte hain KEV aur EPSS ek hi baat kehte hain. Lab ne kuch aur dikhaya: <b>454 holes KEV me hain aur un ka forecast 10% se kam hai</b>, yani har chautha. Hamare bank me backup system isi ki misaal hai. Veeam ka <code>CVE-2022-26501</code>: score 9.8, forecast sirf 4%, lekin KEV me hai aur ransomware groups ne use kiya. Backup server, soch lo! Backup gaya to ransom dene ke siwa kya bachega?</p>
+<p>Is liye rule: proof forecast se pehle aata hai. EPSS ki FAQ bhi yehi kehti hai.</p>
+<h4>Where it stops</h4>
+<p><b>KEV me na hona safe hona nahi hai.</b> Bas itna ke CISA ke paas proof nahi. Hamare netbank server ka Apache hole <code>CVE-2021-44790</code> list me nahi hai, magar forecast 97% hai. Aur list US ki agency banati hai, us ka kaam pehle US government ke offices ke liye hai. Aap ke local software ka hole shayad kabhi us me na aaye.</p></div><div class="concept" id="cE"><div class="concept-head"><h3>E. Reach and loss: the part that nobody can sell you</h3></div>
+<p class="def"><b>Reach says who can get to the machine. Loss says what it costs the bank if it falls. Both come from your own map, not from a list.</b></p>
+<h4>Why it exists</h4>
+<p>Same hole, same score, same forecast. Ek machine training room me hai jahan koi cable hi nahi, doosri ATM hai. BlueKeep dono par hai. Public lists in dono me farq nahi kar saktin. Aap kar sakte ho.</p>
+<h4>What happens inside</h4>
+<p>Do columns ki ek chhoti table, <code>vuln.asset</code>:</p>
+<div class="tbl"><table><thead><tr><th>Machine</th><th>Reach</th><th>Loss</th><th>BlueKeep: place by score</th><th>Place at the end</th></tr></thead><tbody>
+<tr><td>15 ATMs</td><td>inside</td><td>high</td><td>6</td><td><b>13</b></td></tr>
+<tr><td>3 training computers</td><td>none</td><td>low</td><td>7</td><td><b>45</b></td></tr></tbody></table></div>
+<p>Reach lesson 5 aur 7 se aata hai: firewall ki table aur aap ka apna scan. Loss business batata hai: "agar yeh ek din band ho, ya koi is se order bhej de, to kya hoga?"</p>
+<h4>What breaks, and how you notice</h4>
+<p>Asli bank me table hamesha adhoori hoti hai. Hamare lab me do lines jaan boojh kar kharab hain:</p>
+<ul><li><b>srv-old-17</b>: scanner ne dekha, kisi ki list me nahi. Agar aap <code>JOIN</code> likho, to us ke 2 holes <b>chup chaap gayab</b>. Koi error nahi. 503 ki jagah 501. <code>LEFT JOIN</code> usay rakhta hai.</li><li><b>report-02</b>: list me hai, magar reach khali. SQL me <code>NULL = 'internet'</code> sach nahi hota, to bina soche yeh "andar" gina jata hai aur aap ki top 20 se nikal jata hai.</li></ul>
+<p>Hamara rule: <b>jo pata nahi, woh reachable hai</b>, jab tak koi dekh kar na bataye. Yeh thora annoying hai, aur yehi faida hai: 5 minute me Rehan bata deta hai, aur line neeche chali jati hai. CISA thora alag chalti hai: exposure nahi likha to woh signs dekhti hai, jaise public address, aur koi sign na mile to "inside" maan leti hai. Hum zyada strict hain.</p>
+<h4>Where it stops</h4>
+<p>"Nobody can reach it" sirf aaj ka sach hai. Kal ek naya firewall rule aaya to training room bhi khula. Is liye lesson 5 ka door test bar bar chalta hai. Aur "inside" ka matlab safe nahi: lesson 7 me hum staff laptop se do steps me payment program tak pohanch gaye the.</p></div><div class="concept" id="cF"><div class="concept-head"><h3>F. Count jobs, not lines</h3></div>
+<p class="def"><b>One hole on sixty machines of the same kind is one repair job. Group by cause before you rank.</b></p>
+<p>503 lines dekh kar team ka dil baith jata hai. Lekin dekho: 60 branch servers ek hi image se bane hain. Teen holes × 60 = 180 lines, aur asal me <b>teen jobs</b>. SQL me yeh sirf <code>GROUP BY role, cve</code> hai:</p>
+<div class="tbl"><table><thead><tr><th>What we count</th><th>Number</th></tr></thead><tbody>
+<tr><td>Lines in the scan report</td><td>503</td></tr>
+<tr><td>Different CVE numbers</td><td>44</td></tr>
+<tr><td>Jobs (one hole on one kind of machine)</td><td><b>46</b></td></tr></tbody></table></div>
+<p>Ab ek trap. 60 me se 59 machines "inside" hain aur ek ka reach khali hai. Group ka reach kya likhoge? Agar <code>MAX()</code> laga diya to <code>NULL</code> gayab, aur job "inside" ban jata hai. Hamara view pehle ginta hai: <code>COUNT(*) &gt; COUNT(reach)</code>? To poora job <b>unknown</b>. Ek khula darwaza kaafi hota hai.</p>
+<p>Ek aur baat jo sirf insaan dekhta hai: hamari list me place 20 aur 21 dono Veeam ke holes hain. Supplier ki page ke mutabiq <b>ek hi update</b> dono band karta hai. To line 20 ke baad list kaatni nahi, neeche ek nazar zaroor dalo. Idea G me dekhoge ke yeh hamari list ko bachata hai.</p></div><div class="concept" id="cG"><div class="concept-head"><h3>G. An order that you can defend</h3></div>
+<p class="def"><b>Sort by reach, proven use and loss first. The forecast and the score only decide between equals.</b></p>
+<h4>Why it exists</h4>
+<p>Saba ko list nahi chahiye, unhein <b>reason</b> chahiye. "Yeh number 7 par kyun hai?" ka jawab ek sentence me hona chahiye. "9.8 tha" reason nahi, kyun ke 22 jobs ka score 9.8 hai.</p>
+<h4>What happens inside</h4>
+<p>Har job ko ek <b>turn</b> milta hai, yani kab. Upar se neeche parho, jo pehle fit ho wohi:</p>
+<div class="tbl"><table><thead><tr><th>Turn</th><th>Rule</th><th>When</th><th>Jobs</th></tr></thead><tbody>
+<tr><td>5</td><td>nobody can reach it</td><td>later, but test that it stays so</td><td>2</td></tr>
+<tr><td>1</td><td>open to strangers (or unknown) and really used</td><td>today: repair, or close the way</td><td>11</td></tr>
+<tr><td>2</td><td>really used and high loss, or open and high loss</td><td>this week</td><td>14</td></tr>
+<tr><td>3</td><td>one of the three: used, open, or high loss</td><td>this month</td><td>8</td></tr>
+<tr><td>4</td><td>none of them</td><td>next patch day</td><td>11</td></tr></tbody></table></div>
+<p>Ek turn ke andar: pehle loss, phir KEV, phir forecast, aur <b>score sab se aakhir me</b>. Dekho kya hota hai:</p>
+<div class="tbl"><table><thead><tr><th>Job</th><th>Score</th><th>Place by score</th><th>Our place</th></tr></thead><tbody>
+<tr><td>VPN, Fortinet fixed key</td><td>6.5</td><td>41</td><td class="good"><b>9</b></td></tr>
+<tr><td>Netbank, jQuery</td><td>6.1</td><td>43</td><td class="good"><b>7</b></td></tr>
+<tr><td>Directory, Zerologon</td><td>10.0</td><td>1</td><td>15</td></tr>
+<tr><td>20 Linux servers, Python</td><td>9.8</td><td>10</td><td>38</td></tr></tbody></table></div>
+<p>Score wali top 20 me se sirf <b>9</b> jobs hamari list me bache. <b>Baqi 11 ki jagah kisi zyada zaroori kaam ki thi.</b></p>
+<h4>What breaks, and how you notice</h4>
+<p>Pehli koshish me hamari query turn 2 me jQuery ko Veeam backup se upar rakh rahi thi: loss same, aur jQuery ka forecast zyada. Magar jQuery ka woh hole KEV me nahi tha, Veeam ka tha. Rule likha hua tha "proof pehle", query kuch aur kar rahi thi. Is liye <b>list ko aankhon se parho</b>, sirf test green hona kaafi nahi.</p>
+<h4>Where it stops</h4>
+<p>Saba ka sab se mushkil sawal: turn 1 aur 2 mil kar <b>25</b> jobs hain, team sirf 20 kar sakti hai. Place 23 par netbank ka Apache hole hai, internet par khula, forecast 97%. Woh line ke neeche kyun? Jawab updates me hai. Place 21 Veeam hai, place 20 wala update usay bhi band karta hai. Place 22 jQuery hai: version 3.5.0 place 7 aur 22 dono ko theek karta hai. Place 23, 24 aur 25 Apache ke hain: agar place 8 par aap seedha <b>naya</b> Apache lagao (2.4.54 ya baad ka), to teeno saath band. Purana 2.4.39 sirf place 8 band karta, baqi teen khule rehte. To team ko sirf CVE number mat do, <b>target version</b> do.</p>
+<p>Yeh hamara rule hai, qudrat ka law nahi. Koi bank keh sakta hai ke Zerologon number 1 hona chahiye, kyun ke directory sab ki chaabiyan rakhti hai. Theek hai! Reason likho, rule badlo, test badlo. Ghalat sirf yeh hai ke koi list ko chup chaap haath se upar neeche kare. CISA ka June 2026 ka order US offices ke liye bhi ab score se nahi, exposure aur KEV se shuru hota hai.</p></div><div class="panel stack tryit" id="tryRank"><span class="eyebrow">Try it here</span><h3>Rank the 46 jobs yourself</h3><p>These are the real scores, forecasts and KEV entries of 24 December 2026 for the invented machines of our lab. Choose an order and watch the top twenty.</p>
+<div class="toggles"><fieldset><legend>Sort by</legend>
+<label><input type="radio" name="tr" value="1" checked><span>1 score</span></label>
+<label><input type="radio" name="tr" value="2"><span>2 forecast</span></label>
+<label><input type="radio" name="tr" value="3"><span>3 really used, then forecast</span></label>
+<label><input type="radio" name="tr" value="4"><span>4 reach first</span></label>
+<label><input type="radio" name="tr" value="5"><span>5 reach, use and loss</span></label></fieldset>
+<fieldset><legend>Unknown reach counts as</legend><label><input type="checkbox" id="trUnk" checked><span>reachable</span></label></fieldset></div>
+<p class="verdict" id="trSay" aria-live="polite"></p>
+<div class="tbl"><table><thead><tr><th>Place</th><th>Job</th><th>Score</th><th>EPSS</th><th>KEV</th><th>Reach, loss</th><th>By score</th></tr></thead><tbody id="trOut"></tbody></table></div></div></div>
+  <div class="panel stack" id="flow"><span class="eyebrow">The whole way, step by step</span><h3>Four holes on their way through the query</h3><div class="diagram-box flowbox" data-n="12">
+<div class="stepper" hidden><button type="button" class="btn" data-go="-1">Back</button><span class="where" aria-live="polite"></span><button type="button" class="btn primary" data-go="1">Next</button><button type="button" class="btn all" data-all>Show all</button></div>
+<ol class="fsteps"><li data-i="1"><p class="who"><b>1</b> fetch.py, load.py → Public lists: <span class="lab">CISA: the KEV list</span></p><p>Ek normal download, jaise browser karta hai. Yeh data sab ke liye hai.</p></li><li data-i="2"><p class="who"><b>2</b> Public lists → fetch.py, load.py: <span class="lab">1,867 used holes</span></p><p>File ke andar khud likha hai ke kitne hone chahiye. Hum ginte hain. Adhoori file refuse ho jati hai.</p><pre class="wrap-pre data">kev    2,012,516 bytes    1,867 entries  version 2026.12.23</pre></li><li data-i="3"><p class="who"><b>3</b> fetch.py, load.py → Public lists: <span class="lab">FIRST: the EPSS file</span></p><p>Compressed CSV. Pehli line me model ka version hai.</p></li><li data-i="4"><p class="who"><b>4</b> Public lists → fetch.py, load.py: <span class="lab">434,025 forecasts</span></p><p>Check: pehli line sahi hai? Sab numbers 0 aur 1 ke beech hain? Agar website error page bhej de, to purani file bachi rehti hai.</p><pre class="wrap-pre data">epss   3,037,234 bytes  434,025 entries  version v2026.06.15</pre></li><li data-i="5"><p class="who"><b>5</b> fetch.py, load.py → SQL Server: <span class="lab">lists + 142 machines + 503 findings</span></p><p>Sab ek transaction me. Beech me fail ho to purani tables wahin rehti hain.</p></li><li data-i="6"><p class="who"><b>6</b> SQL Server: <span class="lab">LEFT JOIN, GROUP BY: 46 jobs</span></p><p>Do cheezen yahan decide hoti hain: srv-old-17 gayab nahi hota, aur 60 same servers ek job bante hain.</p></li><li data-i="7"><p class="who"><b>7</b> SQL Server: <span class="lab">1. by score</span></p><p>Junaid ka idea. Zerologon pehle, VPN ka 6.5 wala hole bohat neeche.</p><pre class="wrap-pre data">Zerologon 10.0           place 1
+Python library 9.8       place 10
+Veeam backup 9.8         place 19
+Fortinet fixed key 6.5   place 41</pre></li><li data-i="8"><p class="who"><b>8</b> SQL Server: <span class="lab">2. by forecast</span></p><p>Library neeche gir gayi, theek. Lekin Veeam bhi gir gaya, us ka forecast sirf 4% hai.</p><pre class="wrap-pre data">Zerologon                place 17
+Python library           place 33
+Veeam backup             place 43
+Fortinet fixed key       place 37</pre></li><li data-i="9"><p class="who"><b>9</b> SQL Server: <span class="lab">3. really used first</span></p><p>KEV Veeam aur Fortinet ko upar lata hai. Magar bees me abhi bhi do training room ke jobs hain, jahan koi pohanch nahi sakta.</p><pre class="wrap-pre data">Zerologon                place 16
+Python library           place 39
+Veeam backup             place 29
+Fortinet fixed key       place 26</pre></li><li data-i="10"><p class="who"><b>10</b> SQL Server: <span class="lab">4. reach first</span></p><p>Ab internet wale upar. Training room 45 par. Lekin ek campaign website number 1 ban gayi, jis par sirf purane poster hain.</p><pre class="wrap-pre data">Zerologon                place 23
+Python library           place 38
+Veeam backup             place 31
+Fortinet fixed key       place 11</pre></li><li data-i="11"><p class="who"><b>11</b> SQL Server: <span class="lab">5. and loss</span></p><p>Loss aakhri tukra hai. Campaign website 11 par jati hai, directory aur backup wapas aate hain.</p><pre class="wrap-pre data">Zerologon                place 15
+Python library           place 38
+Veeam backup             place 21
+Fortinet fixed key       place 9</pre></li><li data-i="12"><p class="who"><b>12</b> SQL Server → Owners in the bank: <span class="lab">twenty jobs, each with a reason</span></p><p>Rehan ko VPN, web team ko netbank. Aur ek job aap ka apna: srv-old-17 kis ka hai?</p><pre class="wrap-pre data">9  turn 1  vpn        CVE-2019-6693    6.5  0.0827  KEV  internet high</pre></li></ol>
+<div class="svg-scroll" tabindex="0" role="group" aria-label="Flow diagram, scrolls sideways on a small screen"><svg viewBox="0 0 768 627" role="img" aria-label="Sequence: the script downloads two public lists and checks them, loads them with our own inventory into SQL Server, the query joins and groups, five orders are tried one after another, and the final list with reasons goes to the owners." style="min-width:688px"><defs><marker id="seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><path class="life" d="M105 35V623"/><rect x="18" y="4" width="174" height="31" rx="9" style="fill:var(--c-env-bg);stroke:var(--c-env);stroke-width:2"/><text class="act ink" x="105" y="24" text-anchor="middle">Public lists</text><path class="life" d="M291 35V623"/><rect x="204" y="4" width="174" height="31" rx="9" style="fill:var(--c-llm-bg);stroke:var(--c-llm);stroke-width:2"/><text class="act ink" x="291" y="24" text-anchor="middle">fetch.py, load.py</text><path class="life" d="M477 35V623"/><rect x="390" y="4" width="174" height="31" rx="9" style="fill:var(--c-plan-bg);stroke:var(--c-plan);stroke-width:2"/><text class="act ink" x="477" y="24" text-anchor="middle">SQL Server</text><path class="life" d="M663 35V623"/><rect x="576" y="4" width="174" height="31" rx="9" style="fill:var(--c-mem-bg);stroke:var(--c-mem);stroke-width:2"/><text class="act ink" x="663" y="24" text-anchor="middle">Owners in the bank</text><g class="msg" data-i="1"><rect class="hit" x="93" y="53" width="210" height="31" rx="8"/><text class="lbl ink" x="204" y="68" text-anchor="middle">CISA: the KEV list</text><path class="arrow" d="M280 77H108" marker-end="url(#seq)"/><circle class="num" cx="291" cy="77" r="10"/><text class="numt" x="291" y="81" text-anchor="middle">1</text></g><g class="msg" data-i="2"><rect class="hit" x="93" y="93" width="210" height="31" rx="8"/><text class="lbl ink" x="204" y="108" text-anchor="middle">1,867 used holes</text><path class="arrow dashed" d="M116 117H288" marker-end="url(#seq)"/><circle class="num" cx="105" cy="117" r="10"/><text class="numt" x="105" y="121" text-anchor="middle">2</text></g><g class="msg" data-i="3"><rect class="hit" x="93" y="133" width="210" height="31" rx="8"/><text class="lbl ink" x="204" y="148" text-anchor="middle">FIRST: the EPSS file</text><path class="arrow" d="M280 157H108" marker-end="url(#seq)"/><circle class="num" cx="291" cy="157" r="10"/><text class="numt" x="291" y="161" text-anchor="middle">3</text></g><g class="msg" data-i="4"><rect class="hit" x="93" y="173" width="210" height="31" rx="8"/><text class="lbl ink" x="204" y="188" text-anchor="middle">434,025 forecasts</text><path class="arrow dashed" d="M116 197H288" marker-end="url(#seq)"/><circle class="num" cx="105" cy="197" r="10"/><text class="numt" x="105" y="201" text-anchor="middle">4</text></g><g class="msg" data-i="5"><rect class="hit" x="279" y="213" width="210" height="44" rx="8"/><text class="lbl ink" x="390" y="228" text-anchor="middle">lists + 142 machines +</text><text class="lbl ink" x="390" y="241" text-anchor="middle">503 findings</text><path class="arrow" d="M302 250H474" marker-end="url(#seq)"/><circle class="num" cx="291" cy="250" r="10"/><text class="numt" x="291" y="254" text-anchor="middle">5</text></g><g class="msg" data-i="6"><rect class="hit" x="388" y="268" width="178" height="48" rx="8"/><rect class="self" x="398" y="272" width="158" height="40" rx="7"/><text class="lbl ink" x="482" y="288" text-anchor="middle">LEFT JOIN, GROUP</text><text class="lbl ink" x="482" y="301" text-anchor="middle">BY: 46 jobs</text><circle class="num" cx="398" cy="292" r="10"/><text class="numt" x="398" y="296" text-anchor="middle">6</text></g><g class="msg" data-i="7"><rect class="hit" x="388" y="326" width="178" height="35" rx="8"/><rect class="self" x="398" y="330" width="158" height="27" rx="7"/><text class="lbl ink" x="482" y="346" text-anchor="middle">1. by score</text><circle class="num" cx="398" cy="344" r="10"/><text class="numt" x="398" y="348" text-anchor="middle">7</text></g><g class="msg" data-i="8"><rect class="hit" x="388" y="371" width="178" height="35" rx="8"/><rect class="self" x="398" y="375" width="158" height="27" rx="7"/><text class="lbl ink" x="482" y="391" text-anchor="middle">2. by forecast</text><circle class="num" cx="398" cy="388" r="10"/><text class="numt" x="398" y="392" text-anchor="middle">8</text></g><g class="msg" data-i="9"><rect class="hit" x="388" y="416" width="178" height="48" rx="8"/><rect class="self" x="398" y="420" width="158" height="40" rx="7"/><text class="lbl ink" x="482" y="436" text-anchor="middle">3. really used</text><text class="lbl ink" x="482" y="449" text-anchor="middle">first</text><circle class="num" cx="398" cy="440" r="10"/><text class="numt" x="398" y="444" text-anchor="middle">9</text></g><g class="msg" data-i="10"><rect class="hit" x="388" y="474" width="178" height="35" rx="8"/><rect class="self" x="398" y="478" width="158" height="27" rx="7"/><text class="lbl ink" x="482" y="494" text-anchor="middle">4. reach first</text><circle class="num" cx="398" cy="492" r="10"/><text class="numt" x="398" y="496" text-anchor="middle">10</text></g><g class="msg" data-i="11"><rect class="hit" x="388" y="519" width="178" height="35" rx="8"/><rect class="self" x="398" y="523" width="158" height="27" rx="7"/><text class="lbl ink" x="482" y="539" text-anchor="middle">5. and loss</text><circle class="num" cx="398" cy="536" r="10"/><text class="numt" x="398" y="540" text-anchor="middle">11</text></g><g class="msg" data-i="12"><rect class="hit" x="465" y="562" width="210" height="44" rx="8"/><text class="lbl ink" x="576" y="577" text-anchor="middle">twenty jobs, each with</text><text class="lbl ink" x="576" y="590" text-anchor="middle">a reason</text><path class="arrow" d="M488 599H660" marker-end="url(#seq)"/><circle class="num" cx="477" cy="599" r="10"/><text class="numt" x="477" y="603" text-anchor="middle">12</text></g></svg></div>
+</div></div>
+  
+  <div class="arch"><span class="eyebrow">Architect / FDE lens</span><div class="tbl"><table><thead><tr><th>Decision</th><th>What to choose</th><th>Why</th></tr></thead><tbody><tr><td>The scanner has its own risk score. Use it?</td><td>Yes as a start, but ask what is inside, and add reach and loss yourself</td><td>A number that nobody can explain can't be defended in front of an auditor</td></tr><tr><td>How often do we rank again?</td><td>KEV every day, the whole list every week</td><td>KEV can change overnight. A yearly list is history</td></tr><tr><td>What if the patch can't be installed this week?</td><td>Take away the reach today, patch after a test</td><td>Closing a door takes minutes. Core banking needs a test window</td></tr><tr><td>Who may say "we accept this hole"?</td><td>A named person from the business, with a reason and an end date</td><td>Otherwise accepted means forgotten</td></tr><tr><td>Copy the public lists into our own database?</td><td>Yes, with date and size, and a check that the file is complete</td><td>You can show later what you knew on that day, and the internet may be closed on the server</td></tr></tbody></table></div>
+    <p><b>Ask the client:</b> "Show me your last twenty repairs. How many of them were on the KEV list, and how many could be reached from the internet?"</p><p><b>First-week tip:</b> Join the client's scan report with their server list on the first day. The machines without a partner are your first finding, and it needs no new tool.</p></div>
+  <div class="later"><span class="eyebrow">Saved for later</span><ul class="later-list"><li><span class="pri hi">High</span><div><b>Is the hole really on the machine?</b> Scanners often read only a version number. Linux distributors repair a hole without changing it. So check before you wake up a team.</div></li><li><span class="pri mid">Medium</span><div><b>SSVC</b> A decision tree instead of numbers: act now, soon, or watch. CISA uses this way of thinking. Good for clients who dislike scores.</div></li><li><span class="pri mid">Medium</span><div><b>CVSS 4.0 with threat and environment</b> The newer version can include use and your own network in the score. Useful when suppliers deliver these scores widely.</div></li><li><span class="pri mid">Medium</span><div><b>Grouping by update</b> Often one update closes several holes. A table of updates would turn 46 jobs into fewer. Our two Veeam holes show it.</div></li><li><span class="pri lo">Low</span><div><b>Software lists (SBOM)</b> Which library sits inside which program? Lesson 11.</div></li></ul></div>
+</section>
+
+<section class="step" id="banao">
+  <div class="stephead"><span class="eyebrow"><b>Step 3</b> · 65 min · Lab</span><h2>From 503 lines to twenty reasons</h2><p>Windows, Python and your local SQL Server, schema <code>vuln</code> in <code>AIL_DEV_BANKDEF</code>. The CVE numbers, scores, forecasts and KEV entries are real. The 142 machines, their owners and which hole sits on which machine are <b>invented</b>. We attack nothing. We only decide what to repair.</p></div>
+  <div class="panel stack task" id="t1"><h3>Task 1. Get the two public lists <span class="muted small">(12 min)</span></h3><p>The program asks CISA and FIRST for one file each, checks them and saves them in <code>data/</code>. This folder stays out of git, because the files are big and new every day.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_149">Copy</button></div><pre id="cb8_149" class="wrap-pre">cd "C:\AI-vs-AI\projects\bank-defence-lab\vuln"
+py -X utf8 fetch.py</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>kev    2,012,516 bytes    1,867 entries  version 2026.12.23, released 2026-12-23T17:48:01.4745Z
+epss   3,037,234 bytes  434,025 entries  version v2026.06.15, released 2026-12-24T12:00:20Z</pre></div><p class="means"><b>What it means.</b> Your numbers will be a little higher, because the lists grow. Date, size and a fingerprint of each file stand in <code>data/sources.json</code>. When somebody asks "what did you know on that day?", this is your answer.</p><p>Now load everything into SQL Server. This takes one to two minutes, because 434,025 forecasts are a lot. No internet? Then use <code>load.py --extract</code> here and skip <code>numbers.sql</code>.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_150">Copy</button></div><pre id="cb8_150" class="wrap-pre">py -X utf8 load.py
+sqlcmd -S localhost -E -d AIL_DEV_BANKDEF -W -i numbers.sql</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>  asset        142 rows
+  finding      503 rows
+  cvss          44 rows
+  kev        1,867 rows
+  epss     434,025 rows
+  source         2 rows
+loaded in 116.5 seconds, the complete lists
+
+holes_with_forecast forecast_10_percent_or_more really_used really_used_but_forecast_below_10
+------------------- --------------------------- ----------- ---------------------------------
+434025 17962 1867 454</pre></div><p class="means"><b>What it means.</b> Read the last row as four sentences. Most holes are never used by anybody. And 454 holes were really used although their forecast is low. So you need both lists.</p></div><div class="panel stack task" id="t2"><h3>Task 2. Look at one score from the inside <span class="muted small">(8 min)</span></h3><p><code>cvss.py</code> calculates a score from its vector. First Zerologon, then the same hole as if the attacker must already sit on the machine (<code>AV:L</code>) and nobody else is hurt (<code>S:U</code>).</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_151">Copy</button></div><pre id="cb8_151" class="wrap-pre">py -X utf8 cvss.py CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+py -X utf8 cvss.py CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>10.0
+8.4</pre></div><p class="means"><b>What it means.</b> Every answer moves the number. But look at the list of questions: none of them asks about <b>your</b> network.</p><p>From now on use the small extract, so that your lists look exactly like ours. It holds the same data of 24 December 2026, but only for our 44 CVE numbers.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_152">Copy</button></div><pre id="cb8_152" class="wrap-pre">py -X utf8 load.py --extract
+py -X utf8 compare.py 1</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>loaded in 4.0 seconds, only the extract
+ 1  directory  CVE-2020-1472   10.0  0.9939  KEV  inside   high      2  Windows domain controller (Zerologon)
+ 2  payments   CVE-2021-44228  10.0  1.0000  KEV  inside   high      1  Log4j (Log4Shell)
+ 3  campaign   CVE-2017-5638    9.8  1.0000  KEV  internet low       1  Apache Struts
+...
+ 7  training   CVE-2019-0708    9.8  1.0000  KEV  none     low       3  Windows Remote Desktop (BlueKeep)
+...
+10  linux      CVE-2021-3177    9.8  0.2400       inside   medium   20  Python 3, ctypes
+11  linux      CVE-2021-33574   9.8  0.0355       inside   medium   20  glibc library
+...
+20  netbank    CVE-2022-31813   9.8  0.0354       internet high      2  Apache web server, mod_proxy</pre></div><p class="means"><b>What it means.</b> This is Junaid's list. Place 3 to 20 all have 9.8, so the CVE number decides who comes first. Place 7 is a computer that nobody can reach.</p></div><div class="panel stack task" id="t3"><h3>Task 3. Write the ranking, first half <span class="muted small">(13 min)</span></h3><p>The view <code>vuln.job</code> already has one row per job. Look at it once in SQL Server Management Studio: <code>SELECT * FROM vuln.job</code>. It gives 46 rows. Then make a file <code>my_rank.sql</code> in this folder with the first version:</p><div class="codebox"><div class="codebar"><span>my_rank.sql</span><button type="button" data-copy="cb8_153">Copy</button></div><pre id="cb8_153">SELECT TOP (20) role, cve, product, machines, cvss, epss, in_kev, reach, loss
+FROM vuln.job
+ORDER BY cvss DESC, cve, role;</pre></div><p>Run it. Then replace <code>cvss DESC</code> by <code>epss DESC, cvss DESC</code> and run it again. What went up, what fell? Did you see the training room?</p><div class="turn"><span class="eyebrow">Your turn</span><p>Now put what was <b>really used</b> first, then the forecast, then the score. Keep <code>cve, role</code> at the end: without a last rule for equals, SQL Server may give another order each time. Compare with our number 3: <code>py -X utf8 compare.py my_rank.sql 3</code></p><details class="keybox"><summary>Compare with our solution</summary><div class="codebox"><div class="codebar"><span>my_rank.sql</span><button type="button" data-copy="cb8_154">Copy</button></div><pre id="cb8_154">SELECT TOP (20) role, cve, product, machines, cvss, epss, in_kev, reach, loss
+FROM vuln.job
+ORDER BY in_kev DESC, epss DESC, cvss DESC, cve, role;</pre></div></details></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>20 of 20 places are the same as ours</pre></div><p class="means"><b>What it means.</b> All twenty were really used in attacks now. Better, but two of them are in the training room, and nobody has asked what the bank would lose.</p></div><div class="panel stack task" id="t4"><h3>Task 4. Write the ranking, second half <span class="muted small">(15 min)</span></h3><div class="turn"><span class="eyebrow">Your turn</span><p>Give each job a turn with <code>CASE</code>, from the table in idea G. Start with <code>reach = 'none'</code>, because the first match wins. Treat <code>'unknown'</code> like <code>'internet'</code>, and an unknown loss like <code>'high'</code>. Inside one turn: loss, used, forecast, score. Check with <code>py -X utf8 compare.py my_rank.sql</code></p><details class="keybox"><summary>Compare with our solution</summary><div class="codebox"><div class="codebar"><span>my_rank.sql</span><button type="button" data-copy="cb8_155">Copy</button></div><pre id="cb8_155">SELECT TOP (20) role, cve, product, machines, cvss, epss, in_kev, reach, loss
+FROM vuln.job
+ORDER BY CASE
+        WHEN reach = 'none'                                                      THEN 5
+        WHEN reach IN ('internet', 'unknown') AND in_kev = 1                     THEN 1
+        WHEN loss  IN ('high', 'unknown')     AND in_kev = 1                     THEN 2
+        WHEN reach IN ('internet', 'unknown') AND loss IN ('high', 'unknown')    THEN 2
+        WHEN in_kev = 1                                                          THEN 3
+        WHEN reach IN ('internet', 'unknown') OR  loss IN ('high', 'unknown')    THEN 3
+        ELSE 4 END,
+    CASE loss WHEN 'unknown' THEN 0 WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
+    in_kev DESC, epss DESC, cvss DESC, cve, role;</pre></div></details></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>20 of 20 places are the same as ours</pre></div><p>Now see all five orders side by side, and then our last one in full.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_156">Copy</button></div><pre id="cb8_156" class="wrap-pre">py -X utf8 compare.py
+py -X utf8 compare.py 5</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>...
+of the 20 in the first list, still there: forecast 12, used 12, reach 12, loss 9
+
+ 1  turn 1  vpn        CVE-2018-13379   9.8  1.0000  KEV  internet high      1  Fortinet FortiOS, VPN page
+ 2  turn 1  mail       CVE-2021-34473   9.8  1.0000  KEV  internet high      1  Microsoft Exchange (ProxyShell)
+ 3  turn 1  srv-old-17 CVE-2021-40438   9.0  1.0000  KEV  unknown  unknown   1  Apache web server, mod_proxy
+...
+ 7  turn 1  netbank    CVE-2020-11023   6.1  0.8489  KEV  internet high      2  jQuery, script in a page
+...
+ 9  turn 1  vpn        CVE-2019-6693    6.5  0.0827  KEV  internet high      1  Fortinet FortiOS, fixed key in backup files
+10  turn 1  reports    CVE-2020-0618    8.8  0.9905  KEV  unknown  medium    1  SQL Server Reporting Services
+11  turn 1  campaign   CVE-2017-5638    9.8  1.0000  KEV  internet low       1  Apache Struts
+...
+15  turn 2  directory  CVE-2020-1472   10.0  0.9939  KEV  inside   high      2  Windows domain controller (Zerologon)
+...
+20  turn 2  backup     CVE-2022-26500   8.8  0.0588  KEV  inside   high      1  Veeam Backup</pre></div><p class="means"><b>What it means.</b> Only 9 jobs of the first list are left. Take three lines and say the reason aloud, in one sentence each, as if Saba asked. If you can't, the rule is wrong or you haven't understood it yet.</p></div><div class="panel stack task" id="t5"><h3>Task 5. Break it: the machine that vanishes <span class="muted small">(10 min)</span></h3><p>First the tests, while everything is right. They change rows inside a transaction and take everything back.</p><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_157">Copy</button></div><pre id="cb8_157" class="wrap-pre">py -X utf8 -m unittest test_vuln</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>................
+Ran 16 tests in 2.956s
+OK</pre></div><div class="breakit"><span class="eyebrow">Break it on purpose</span><p>Open <code>schema.sql</code>. In the view <code>vuln.job</code> change <code>LEFT JOIN vuln.asset</code> to <code>JOIN vuln.asset</code>. Save, load again, look at the list and run the tests.</p></div><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_158">Copy</button></div><pre id="cb8_158" class="wrap-pre">py -X utf8 load.py --extract
+py -X utf8 compare.py 5
+py -X utf8 -m unittest test_vuln</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre> 1  turn 1  vpn        CVE-2018-13379 ...
+ 2  turn 1  mail       CVE-2021-34473 ...
+ 3  turn 1  mail       CVE-2021-26855 ...
+...
+ERROR: test_machine_that_nobody_listed_stays_and_comes_early
+KeyError: ('nobody-knows-me', 'CVE-2018-15473')
+FAIL: test_no_finding_vanishes
+AssertionError: 501 != 503
+Ran 16 tests in 3.317s
+FAILED (failures=1, errors=1)</pre></div><p class="means"><b>What it means.</b> The list still looks perfect: twenty lines, no error. But srv-old-17 is gone, the one machine that has no owner. Only the test that <b>counts</b> noticed it. Now change it back to <code>LEFT JOIN</code>, load again, and run the tests until they are green.</p></div><div class="panel stack task" id="t6"><h3>Task 6. Break it: the empty field <span class="muted small">(7 min)</span></h3><div class="breakit"><span class="eyebrow">Break it on purpose</span><p>In your own <code>my_rank.sql</code> replace each <code>reach IN ('internet', 'unknown')</code> by <code>reach = 'internet'</code>. It is what most people write first. Compare again.</p></div><div class="codebox"><div class="codebar"><span>PowerShell on Windows</span><button type="button" data-copy="cb8_159">Copy</button></div><pre id="cb8_159" class="wrap-pre">py -X utf8 compare.py my_rank.sql</pre></div><div class="outbox"><span class="eyebrow">What you should see</span><pre>2 of 20 places are the same as ours
+  place 3: yours mail CVE-2021-26855, ours srv-old-17 CVE-2021-40438
+  ...
+  place 10: yours atm CVE-2019-0708, ours reports CVE-2020-0618
+  place 11: yours srv-old-17 CVE-2021-40438, ours campaign CVE-2017-5638
+  ...</pre></div><p class="means"><b>What it means.</b> The report server isn't in your twenty any more. Nobody decided that. An empty field did. Turn it back, and then do what a real engineer does: ask Rehan where the machine stands, and fill the field.</p><p>Try the answer: <code>UPDATE vuln.asset SET reach = 'inside' WHERE asset = 'report-02'</code>, then <code>compare.py 5</code>. The job leaves the top twenty, this time for a reason. <code>load.py --extract</code> brings the start back.</p></div>
+  <div class="panel stack"><span class="eyebrow">What went wrong when we built this lab</span><ul class="tight"><li><b>The big list took too long to load.</b> Sent as single inserts, 434,025 rows had not finished after two minutes, and we stopped it. Now Python sends nine JSON texts and SQL Server unpacks them with <code>OPENJSON</code>. Our laptop was busy with other work and still needed about two minutes.</li><li><b>Our own last query did not do what our rule said.</b> In turn 2 a jQuery hole that isn't in KEV stood above the Veeam backup, which is. All tests were green, because no test asked this question. We saw it when we read the list line by line, and added KEV before the forecast. Now two tests ask it: one for exactly this case, and one that writes our rule again in Python and compares the whole order. With the old query both turn red.</li><li><b>The number for one hole had two values.</b> NVD gives Zerologon 10.0, Microsoft gives it 5.5. We take NVD's number and write down who gave it. For one hole only Microsoft had given a score, and that stands in the file too.</li><li><b>The score database told us to slow down.</b> We opened the pages too quickly and got "429 Too Many Requests". We waited and read a few at a time. A public service is shared by everybody.</li></ul></div>
+</section>
+
+<section class="step" id="portfolio">
+  <div class="stephead"><span class="eyebrow"><b>Step 4</b> · 5 min · Portfolio</span><h2>An order that you can explain</h2></div>
+  <div class="panel stack"><p>Anybody can sort by score. You show a ranking on real public data, with a reason for each line and tests for the two mistakes that nobody sees: the lost machine and the empty field.</p><ul class="tight"><li><code>vuln/fetch.py</code>: gets both lists, checks them, notes date and size</li><li><code>vuln/extract/</code>: a small dated extract, so the lab works without the internet</li><li><code>vuln/schema.sql</code>: tables and the view with one row per job</li><li><code>vuln/ranking/</code>: five orders, from the score alone to reach, use and loss</li><li><code>vuln/compare.py</code>: shows how the top twenty changes</li><li><code>vuln/test_vuln.py</code>: 16 tests, also for the order itself</li></ul>
+    <div class="checks" data-save="aiagents-sec08-portfolio-v1"><label><input type="checkbox" id="pt1"> <span>I wrote both halves of the ranking myself and compared them</span></label><label><input type="checkbox" id="pt2"> <span>I saw srv-old-17 vanish with JOIN and can explain why there was no error</span></label><label><input type="checkbox" id="pt3"> <span>I can give the reason for any line of the top twenty in one sentence</span></label><label><input type="checkbox" id="pt4"> <span>The big downloads are not in git</span></label></div>
+    <h3>Text for your README</h3><div class="codebox"><div class="codebar"><span>README.md</span><button type="button" data-copy="cb8_160">Copy</button></div><pre id="cb8_160">## Lesson 8: five hundred holes, time for twenty
+
+The folder `vuln/` ranks 503 findings of an invented bank with real public data: CVSS scores
+(NVD), the EPSS forecast (FIRST) and the KEV list (CISA). Only 9 of the first 20 jobs by score
+are still in the list after reach, proven use and loss are taken into account.
+
+    py -X utf8 fetch.py                # optional: today's lists, 5 MB
+    py -X utf8 load.py --extract       # or without the internet: extract of 24 December 2026
+    py -X utf8 compare.py
+    py -X utf8 -m unittest test_vuln
+
+It needs SQL Server with the database AIL_DEV_BANKDEF. The machines are invented, the CVE
+numbers and lists are real. What I learned: a machine without an owner must not disappear
+from the list, and an unknown reach counts as reachable.</pre></div></div>
+</section>
+
+<section class="step" id="interview">
+  <div class="stephead"><span class="eyebrow"><b>Step 5</b> · 7 min · Interview</span><h2>Questions you may hear</h2><p>Say your answer aloud first, then open ours.</p></div>
+  <details class="iq"><summary>What is the difference between CVSS, EPSS and KEV?</summary><p>CVSS says how severe a hole is if somebody uses it. EPSS estimates the chance that it is used in the next 30 days. KEV lists holes with proof of real use. None of them knows my network, so I add who can reach the machine and what we would lose. I use all of them, but the score only decides between equals.</p></details><details class="iq"><summary>Why not simply repair the highest scores first?</summary><p>Because severity is not risk. In my lab 22 of 46 jobs had exactly 9.8, so the score couldn't even sort them. A 9.8 in a library deep inside took the place of a 6.5 on the VPN box that faced the internet and was used in real attacks. When I ranked by reach, proven use and loss, only 9 of the first 20 stayed.</p></details><details class="iq"><summary>A hole is not in the KEV list. Can we wait?</summary><p>Not for that reason alone. KEV means there is proof. Missing means that there is no proof on this list, and new or regional attacks appear there late or never. I look at the forecast, at the reach and at the loss. An open web server with a 97 percent forecast doesn't wait.</p></details><details class="iq"><summary>How do you handle machines that are in the scan but in no inventory?</summary><p>They stay in the list, and near the top. In SQL that means LEFT JOIN from the findings to the inventory, and an unknown reach counts as reachable. I have a test that counts the findings before and after the join. The first job for such a machine is to find its owner.</p></details><details class="iq arch"><summary>A bank's IT team is proud: "We close all critical holes within 30 days." Still they had a break-in through a medium one. What do you change?</summary><p>I ask for the scan report, the server list and the last break-in. I join the first two and show how many findings have no owner. Then I rank again with KEV, forecast, reach and loss, and we look where the medium hole would have been: with reach and proven use probably in the first turn. I replace the single 30-day rule by turns: today, this week, this month, patch day. For things that can't be patched in time, we close the way first. The trade-off is that somebody must keep reach and loss up to date, and that some 9.8 holes now wait longer. So I let a named manager sign that rule, and we check the unreachable ones again after each firewall change.</p></details>
+  <p class="misaal"><b>Remember:</b> The score describes the hole. Reach, proven use and loss describe the danger.</p>
+</section>
+
+<section class="step" id="bolo">
+  <div class="stephead"><span class="eyebrow"><b>Step 6</b> · 3 min · Say it out loud</span><h2>Explain it to Junaid, who wants to sort by score</h2><p>Close the page. Speak in any language you like.</p></div>
+  <div class="panel stack"><div class="row" style="justify-content:space-between"><span class="timer" id="timer" aria-live="off">2:00</span><div class="row"><button class="btn primary" id="tStart" type="button">Start</button><button class="btn" id="tReset" type="button">Reset</button></div></div>
+    <div class="checks" id="checks"><label><input type="checkbox" id="ck1"> <span>What CVE, CVSS, EPSS and KEV each answer</span></label><label><input type="checkbox" id="ck2"> <span>Why 9.8 can wait and 6.5 can't</span></label><label><input type="checkbox" id="ck3"> <span>Who knows reach and loss, and why nobody can sell it</span></label><label><input type="checkbox" id="ck4"> <span>How 503 lines became 46 jobs</span></label><label><input type="checkbox" id="ck5"> <span>What vanished with JOIN, and why nobody saw an error</span></label><label><input type="checkbox" id="ck6"> <span>Your five sorting rules in the right order</span></label></div><p class="muted small" id="ckMsg">Missed a point? Read only that part again.</p></div>
+</section>
+
+<section class="step" id="revise">
+  <div class="stephead"><span class="eyebrow"><b>Step 7</b> · 8 min · Revise</span><h2>Flashcards</h2><p>Cards come back after 1, 3, 7, 21 and 60 days.</p></div>
+  <div class="panel stack"><div class="fc-stats" id="fcStats"></div><div id="fcArea"></div><div class="row"><button class="btn" id="fcReset" type="button">Start all cards again</button></div></div>
+  <div class="stephead" style="margin-top:18px"><h2>Mini quiz</h2><p class="muted">9 questions.</p></div>
+  <div class="panel stack" id="quiz"></div>
+</section>
+
+<section class="step"><h3>Sources</h3><ul class="tight small"><li>Our own run on 25 December 2026, SQL Server 2019. All places and counts come from it</li><li>CISA: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">the KEV catalogue</a>, version 2026.12.23, 1,867 entries, licence CC0 1.0, and <a href="https://www.cisa.gov/known-exploited-vulnerabilities">its three conditions</a>. Our use of it doesn't mean that CISA supports this course</li><li>FIRST: <a href="https://www.first.org/epss/data">EPSS data</a>, model v2026.06.15, scores of 24 December 2026, free of charge, and <a href="https://www.first.org/epss/faq">the questions and answers</a></li><li>NIST: <a href="https://nvd.nist.gov/">National Vulnerability Database</a>, CVSS 3.1 scores and vectors of 44 holes, read one by one on 25 December 2026 (one score is Microsoft's)</li><li>FIRST: <a href="https://www.first.org/cvss/v3-1/specification-document">the CVSS 3.1 formula</a> and <a href="https://www.first.org/cvss/v4-0/user-guide">the guide that warns against the base score alone</a></li><li>CISA: <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">directive BOD 26-04</a> of June 2026 (exposure, KEV, automation, impact) and <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk">its guidance</a> (what counts when nobody wrote down the exposure, and the four conditions for KEV)</li><li>Veeam: <a href="https://www.veeam.com/kb4288">KB4288</a>, one update for both holes. Apache: <a href="https://httpd.apache.org/security/vulnerabilities_24.html">which version closes which hole</a>. jQuery: 3.5.0 closes <a href="https://github.com/advisories/GHSA-gxr4-xjj5-5px2">the first</a> and <a href="https://github.com/advisories/GHSA-jpcq-cgw6-v4j6">the second</a> hole</li><li>Reference page: <a href="../bootcamp/ai-vs-ai-cybersecurity/step-15.html">Step 15</a> of the cyber defence guide</li></ul><div class="removed"><p><b>Not checked:</b></p><ul class="tight small"><li>FIRST names no licence for the EPSS files, only that they are free and open to everybody. So only 44 rows of them are in our repo.</li><li>The mix of machines and holes is invented. No scanner ran in this lesson.</li><li>The five turns are our suggestion. CISA's exact table of deadlines is a picture that we couldn't read. Only one case stands in its text: open to the internet, in KEV, easy to automate and full control means three days.</li></ul></div></section>
+<footer class="next"><div class="panel stack"><span class="eyebrow">Next · Lesson 9</span><h3>When a form becomes a command</h3><p>Why does a good password not help against a badly built web page?</p></div>
+  <nav class="daynav" aria-label="Change lesson"><a href="lesson-07.html"><span class="eyebrow">Previous</span><b>Lesson 7 · Think like an attacker</b></a><a href="../index.html"><span class="eyebrow">Back to</span><b>Course Home</b></a><a class="nxt" href="lesson-09.html"><span class="eyebrow">Next</span><b>Lesson 9 · When a form becomes a command</b></a></nav></footer>
+</div>
+<script>window.DAY = {"id": "sec08", "cards": [["What does a CVE number tell you?", "Which publicly known hole is meant. Nothing about how dangerous it is."], ["What does the CVSS base score measure?", "Severity: how easy the attack is and how much damage it does. Not the risk in your network."], ["From which CVSS score on is a hole \"critical\"?", "9.0. From 7.0 to 8.9 it is high."], ["AV:N in a CVSS vector?", "The attack works over the network. AV:L means the attacker must already be on the machine."], ["What does EPSS 0.05 mean?", "Of 100 holes with this value, about 5 will be used in attacks within the next 30 days."], ["EPSS probability or percentile?", "Probability is the chance. Percentile is the place among all holes. 8% chance can be place 95%."], ["Three conditions for the KEV list?", "A CVE number, reliable proof of real attacks, and a clear action for the defender. CISA's guidance of 2026 adds: a big risk for US government systems."], ["Not in KEV: is it safe?", "No. It only means that this list has no proof."], ["How many KEV holes had a forecast below 10% in our download?", "454 of 1,867, about one in four."], ["Which two facts stand on no public list?", "Who can reach the machine, and what the bank would lose."], ["Our order in five words?", "Reach, proven use, loss, forecast, score."], ["Why LEFT JOIN from findings to assets?", "With JOIN a machine that nobody listed vanishes without an error."], ["Reach is NULL. What does the ranking do?", "It counts as reachable until somebody has looked."], ["What is a job in our ranking?", "One hole on all machines of one role. Sixty equal servers are one job."], ["Can't patch this week. What do you do today?", "Take away the reach, then patch after a test."], ["Why add cve and role at the end of ORDER BY?", "So that the order stays the same when everything else is equal."]], "quiz": [{"q": "Hole A has CVSS 9.8 on a computer without any network. Hole B has 6.5, faces the internet and is in KEV. What does a good order do?", "o": ["A first, because 9.8 is critical", "B first, because it can be used tonight", "Both together, because the sum counts", "Neither of them, both need a new scan first"], "a": 1, "w": "Strangers can reach B, and it is used in real attacks. A waits, and you test that it stays unreachable."}, {"q": "EPSS shows 0.08 and percentile 0.95 for a hole. What is right?", "o": ["95% chance of an attack this month", "8% of all banks have this hole", "The hole is worse than 95% of others", "8% chance of use within 30 days"], "a": 3, "w": "The first number is the chance. The percentile only says that 95% of all holes have the same forecast or a lower one."}, {"q": "Which statement about KEV is true?", "o": ["Each entry has proof of real use", "It holds all critical holes", "It forecasts the next 30 days", "It lists only holes without a patch"], "a": 0, "w": "Proof of use is a condition. The forecast is EPSS, and many critical holes never get on the list."}, {"q": "Your query joins findings to the inventory with JOIN. A server is missing in the inventory. What happens?", "o": ["SQL Server stops with an error", "The server gets the value NULL", "Its findings vanish without a message", "It goes to the top of the repair list"], "a": 2, "w": "An inner join keeps only rows with a partner. NULL and a high place come only with LEFT JOIN and a rule for it."}, {"q": "The column reach is NULL for one server. Your rule says WHEN reach = 'internet'. How is it treated?", "o": ["As not reachable from the internet", "As reachable from everywhere on the internet", "The query fails", "The row is deleted"], "a": 0, "w": "NULL = 'internet' is not true, so the row falls through to the lower turns. Nobody decided that, an empty field did."}, {"q": "Which question does the CVSS base score NOT ask?", "o": ["Can the attack come over the network?", "Must a person click on something?", "Can the attacker change all the data on it?", "Is the machine protected by a firewall?"], "a": 3, "w": "The base score describes the hole alone. Your firewall belongs to your own map."}, {"q": "60 equal branch servers have the same 3 holes. How should they appear in the plan for the team?", "o": ["As 180 separate tasks", "As 3 jobs for 60 machines", "As 60 jobs, one for each server", "As 1 job with the highest score"], "a": 1, "w": "Same image, same repair. One job per hole and kind of machine shows the real work."}, {"q": "The web server's hole can only be patched after a test next week. It is open to the internet and in KEV. What now?", "o": ["Wait, a test is important", "Set its status to accepted until then", "Close or limit the way to it today", "Lower its score in the table"], "a": 2, "w": "You can take away the reach today and still test the patch properly. Changing the number changes nothing in the world."}, {"q": "All tests are green, but the backup server stands below a hole that was never used. What is the lesson?", "o": ["Read the result line by line too", "The tests should be deleted", "Backup servers are not important", "KEV has a wrong entry"], "a": 0, "w": "This happened to us. Tests answer only the questions that somebody wrote down."}], "parts": {"cvss": {"name": "CVSS: severity", "color": "var(--c-llm)", "bg": "var(--c-llm-bg)", "what": "Eight answers about the hole and a formula. The same number for every company, whatever stands around the machine.", "bank": "Doctor ki kitab: yeh bimari kitni khatarnak hai, sab ke liye."}, "epss": {"name": "EPSS: forecast", "color": "var(--c-plan)", "bg": "var(--c-plan-bg)", "what": "A model calculates it new every day for every published hole. 0.05 means: of 100 such holes, about 5 will be used in the next 30 days.", "bank": "Mausam ka forecast: kal barish ka 80% chance."}, "kev": {"name": "KEV: proven use", "color": "var(--c-env)", "bg": "var(--c-env-bg)", "what": "A list by the US agency CISA. A hole gets on it only when there is reliable proof of a real attack and something that you can do about it.", "bank": "Barish ho chuki hai, sarak geeli hai."}, "own": {"name": "Reach and loss", "color": "var(--c-tool)", "bg": "var(--c-tool-bg)", "what": "From lessons 5 and 7: which zone the machine is in, who can get there, and what the bank loses if it falls.", "bank": "Yeh mareez, abhi, is haalat me. Kitab me nahi likha."}}, "partsOrder": ["cvss", "epss", "kev", "own"], "partsDefault": "cvss"};</script>
+<script src="../course/assets/course.js"></script>
+<script src="assets/security.js"></script>
+<script>
+(function () {
+var Q = [
+  ['AV', 'From where?', [['N', 'network', .85], ['A', 'same network only', .62], ['L', 'on the machine', .55], ['P', 'by hand', .2]], 'L'],
+  ['AC', 'Does it need luck?', [['L', 'no', .77], ['H', 'yes', .44]], 'L'],
+  ['PR', 'Rights before?', [['N', 'none', .85], ['L', 'normal user', .62], ['H', 'admin', .27]], 'L'],
+  ['UI', 'Must somebody click?', [['N', 'no', .85], ['R', 'yes', .62]], 'N'],
+  ['S', 'Hurts others too?', [['U', 'no', 0], ['C', 'yes', 0]], 'U'],
+  ['C', 'Reading data', [['H', 'all', .56], ['L', 'some', .22], ['N', 'none', 0]], 'H'],
+  ['I', 'Changing data', [['H', 'all', .56], ['L', 'some', .22], ['N', 'none', 0]], 'H'],
+  ['A', 'Stopping it', [['H', 'fully', .56], ['L', 'partly', .22], ['N', 'no', 0]], 'H']];
+var box = document.getElementById('tvBox'), vec = document.getElementById('tvVec'), say = document.getElementById('tvSay');
+box.innerHTML = Q.map(function (q) {
+  return '<label style="display:flex;flex-direction:column;gap:4px"><span class="small">' + q[1] + '</span><select data-m="' + q[0] + '">' + q[2].map(function (o) {
+    return '<option value="' + o[0] + '"' + (o[0] === q[3] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
+}).join('');
+function roundup(x) { var n = Math.round(x * 100000); return n % 10000 === 0 ? n / 100000 : (Math.floor(n / 10000) + 1) / 10; }
+function draw() {
+  var v = {}, w = {};
+  Q.forEach(function (q) {
+    v[q[0]] = box.querySelector('[data-m="' + q[0] + '"]').value;
+    w[q[0]] = q[2].filter(function (o) { return o[0] === v[q[0]]; })[0][2];
+  });
+  var ch = v.S === 'C', pr = ch ? { N: .85, L: .68, H: .5 }[v.PR] : w.PR;
+  var iss = 1 - (1 - w.C) * (1 - w.I) * (1 - w.A);
+  var impact = ch ? 7.52 * (iss - .029) - 3.25 * Math.pow(iss - .02, 15) : 6.42 * iss;
+  var ease = 8.22 * w.AV * w.AC * pr * w.UI;
+  var s = impact <= 0 ? 0 : roundup(Math.min((ch ? 1.08 : 1) * (impact + ease), 10));
+  vec.textContent = 'CVSS:3.1/' + Q.map(function (q) { return q[0] + ':' + v[q[0]]; }).join('/');
+  say.className = 'verdict' + (s >= 9 ? ' bad' : '');
+  say.textContent = s.toFixed(1) + ', ' + (s >= 9 ? 'critical' : s >= 7 ? 'high' : s >= 4 ? 'medium' : s > 0 ? 'low' : 'none') + '. No question asked where your machine stands or who attacks it.';
+}
+box.addEventListener('change', draw); draw();
+})();
+(function () {
+var J = [
+  ["atm", "2017-0144", "Windows file sharing (EternalBlue)", 15, 8.8, 0.9923, 1, "inside", "high"],
+  ["atm", "2019-0708", "Windows Remote Desktop (BlueKeep)", 15, 9.8, 0.99999, 1, "inside", "high"],
+  ["backup", "2022-26500", "Veeam Backup", 1, 8.8, 0.05876, 1, "inside", "high"],
+  ["backup", "2022-26501", "Veeam Backup", 1, 9.8, 0.04138, 1, "inside", "high"],
+  ["branch", "2019-1388", "Windows certificate dialog, local rights", 60, 7.8, 0.08589, 1, "inside", "medium"],
+  ["branch", "2021-34527", "Windows print service (PrintNightmare)", 60, 8.8, 0.99792, 1, "inside", "medium"],
+  ["branch", "2022-24521", "Windows log driver, local rights", 60, 7.8, 0.07134, 1, "inside", "medium"],
+  ["camera", "2021-36260", "Hikvision camera", 30, 9.8, 0.99869, 1, "inside", "low"],
+  ["campaign", "2017-5638", "Apache Struts", 1, 9.8, 0.99999, 1, "internet", "low"],
+  ["core-db", "2019-1068", "Microsoft SQL Server", 2, 8.8, 0.57273, 1, "inside", "high"],
+  ["directory", "2020-1472", "Windows domain controller (Zerologon)", 2, 10.0, 0.99389, 1, "inside", "high"],
+  ["directory", "2021-42278", "Active Directory, account names", 2, 7.5, 0.73297, 1, "inside", "high"],
+  ["directory", "2022-26925", "Windows LSA, false identity", 2, 5.9, 0.10476, 1, "inside", "high"],
+  ["files", "2017-7494", "Samba file server", 1, 9.8, 0.99448, 1, "inside", "medium"],
+  ["files", "2021-44142", "Samba file server, vfs_fruit", 1, 8.8, 0.73589, 0, "inside", "medium"],
+  ["linux", "2018-15473", "OpenSSH, user names", 20, 5.3, 0.98675, 0, "inside", "medium"],
+  ["linux", "2021-3156", "sudo (Baron Samedit)", 20, 7.8, 0.99962, 1, "inside", "medium"],
+  ["linux", "2021-3177", "Python 3, ctypes", 20, 9.8, 0.24002, 0, "inside", "medium"],
+  ["linux", "2021-33574", "glibc library", 20, 9.8, 0.03552, 0, "inside", "medium"],
+  ["linux", "2022-23218", "glibc library", 20, 9.8, 0.0565, 0, "inside", "medium"],
+  ["linux", "2022-25235", "Expat library", 20, 9.8, 0.05324, 0, "inside", "medium"],
+  ["linux", "2022-32221", "curl", 20, 9.8, 0.06609, 0, "inside", "medium"],
+  ["linux", "2022-37434", "zlib library", 20, 9.8, 0.19243, 0, "inside", "medium"],
+  ["linux", "2022-40674", "Expat library", 20, 8.1, 0.0254, 0, "inside", "medium"],
+  ["linux", "2023-38408", "OpenSSH agent", 20, 9.8, 0.797, 0, "inside", "medium"],
+  ["linux", "2023-38545", "curl, SOCKS5", 20, 9.8, 0.78317, 0, "inside", "medium"],
+  ["mail", "2020-0688", "Microsoft Exchange, fixed key", 1, 8.8, 0.99983, 1, "internet", "high"],
+  ["mail", "2021-26855", "Microsoft Exchange (ProxyLogon)", 1, 9.8, 0.99998, 1, "internet", "high"],
+  ["mail", "2021-34473", "Microsoft Exchange (ProxyShell)", 1, 9.8, 0.99999, 1, "internet", "high"],
+  ["netbank", "2019-0211", "Apache web server, local rights", 2, 7.8, 0.65005, 1, "internet", "high"],
+  ["netbank", "2020-11022", "jQuery, script in a page", 2, 6.1, 0.99215, 0, "internet", "high"],
+  ["netbank", "2020-11023", "jQuery, script in a page", 2, 6.1, 0.84887, 1, "internet", "high"],
+  ["netbank", "2021-44790", "Apache web server, mod_lua", 2, 9.8, 0.9684, 0, "internet", "high"],
+  ["netbank", "2022-22720", "Apache web server, request handling", 2, 9.8, 0.28189, 0, "internet", "high"],
+  ["netbank", "2022-31813", "Apache web server, mod_proxy", 2, 9.8, 0.03543, 0, "internet", "high"],
+  ["payments", "2021-44228", "Log4j (Log4Shell)", 1, 10.0, 0.99999, 1, "inside", "high"],
+  ["payments", "2021-44832", "Log4j, changed settings", 1, 6.6, 0.97906, 0, "inside", "high"],
+  ["payments", "2021-45105", "Log4j, endless loop", 1, 5.9, 0.99999, 0, "inside", "high"],
+  ["reports", "2020-0618", "SQL Server Reporting Services", 1, 8.8, 0.99046, 1, "unknown", "medium"],
+  ["srv-old-17", "2021-40438", "Apache web server, mod_proxy", 1, 9.0, 0.99999, 1, "unknown", "unknown"],
+  ["srv-old-17", "2021-41773", "Apache web server 2.4.49", 1, 9.8, 0.99992, 1, "unknown", "unknown"],
+  ["training", "2017-0144", "Windows file sharing (EternalBlue)", 3, 8.8, 0.9923, 1, "none", "low"],
+  ["training", "2019-0708", "Windows Remote Desktop (BlueKeep)", 3, 9.8, 0.99999, 1, "none", "low"],
+  ["vcenter", "2021-21972", "VMware vCenter", 1, 9.8, 0.99865, 1, "inside", "high"],
+  ["vpn", "2018-13379", "Fortinet FortiOS, VPN page", 1, 9.8, 0.99999, 1, "internet", "high"],
+  ["vpn", "2019-6693", "Fortinet FortiOS, fixed key in backup files", 1, 6.5, 0.08269, 1, "internet", "high"]];
+var box = document.getElementById('tryRank'), out = document.getElementById('trOut'), say = document.getElementById('trSay');
+function str(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+function order(n, unk) {
+  var open = function (j) { return j[7] === 'internet' || (unk && j[7] === 'unknown'); };
+  var hurts = function (j) { return j[8] === 'high' || j[8] === 'unknown'; };
+  var turn = function (j) {
+    return j[7] === 'none' ? 5 : open(j) && j[6] ? 1 : hurts(j) && j[6] ? 2 : open(j) && hurts(j) ? 2 : j[6] ? 3 : open(j) || hurts(j) ? 3 : 4;
+  };
+  var reach = function (j) { return open(j) ? 1 : j[7] === 'none' ? 3 : 2; };
+  var loss = function (j) { return hurts(j) ? 0 : j[8] === 'medium' ? 1 : 2; };
+  return J.slice().sort(function (a, b) {
+    var d = 0;
+    if (n === 1) d = b[4] - a[4];
+    if (n === 4) d = reach(a) - reach(b);
+    if (n === 5) d = turn(a) - turn(b) || loss(a) - loss(b);
+    if (n >= 3) d = d || b[6] - a[6];
+    if (n >= 2) d = d || b[5] - a[5] || b[4] - a[4];
+    return d || str(a[1], b[1]) || str(a[0], b[0]);
+  });
+}
+var first = order(1, true).map(function (j) { return j[0] + j[1]; });
+function draw() {
+  var n = +box.querySelector('input[name="tr"]:checked').value, l = order(n, document.getElementById('trUnk').checked), top = l.slice(0, 20);
+  out.innerHTML = top.map(function (j, i) {
+    var was = first.indexOf(j[0] + j[1]) + 1;
+    return '<tr><td>' + (i + 1) + '</td><td><b>' + j[0] + '</b>, ' + j[2] + (j[3] > 1 ? ' (' + j[3] + ' machines)' : '') + '</td><td>' + j[4].toFixed(1) + '</td><td>' + (j[5] * 100).toFixed(1) + '%</td><td>' + (j[6] ? 'yes' : '') + '</td><td>' + j[7] + ', ' + j[8] + '</td><td class="' + (was > 20 ? 'good' : '') + '">' + was + '</td></tr>';
+  }).join('');
+  var kept = top.filter(function (j) { return first.indexOf(j[0] + j[1]) < 20; }).length, kev = top.filter(function (j) { return j[6]; }).length;
+  var none = top.filter(function (j) { return j[7] === 'none'; }).length, rep = l.map(function (j) { return j[0]; }).indexOf('reports') + 1;
+  say.textContent = kept + ' of the first list are still here. ' + kev + ' of 20 were really used in attacks. ' + (none ? none + ' of 20 can\'t be reached by anybody. ' : '') + 'The report server, whose reach nobody wrote down, is on place ' + rep + '.';
+}
+box.addEventListener('change', draw); draw();
+})();
+</script>
+</body>
+</html>

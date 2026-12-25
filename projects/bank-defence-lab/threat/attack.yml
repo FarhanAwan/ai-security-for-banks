@@ -1,0 +1,13 @@
+# The numbers from MITRE ATT&CK that this model uses. Each one was opened on attack.mitre.org on 25 December 2026 (version 20.2).
+# threat.py refuses a number that doesn't stand here. To add one: open its page, copy number, name and tactics.
+checked: 2026-12-25
+version: "20.2"
+techniques:
+  T1566: {name: Phishing, tactics: [Initial Access]}
+  T1200: {name: Hardware Additions, tactics: [Initial Access]}
+  T1046: {name: Network Service Discovery, tactics: [Discovery]}
+  T1552.001: {name: Credentials In Files, tactics: [Credential Access]}
+  T1210: {name: Exploitation of Remote Services, tactics: [Lateral Movement]}
+  T1078: {name: Valid Accounts, tactics: [Stealth, Persistence, Privilege Escalation, Initial Access]}
+  T1657: {name: Financial Theft, tactics: [Impact]}
+  T1685.006: {name: Clear Linux or Mac System Logs, tactics: [Defense Impairment]}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Fri Dec 25 11:49:18 2026 as: nmap -n -PS80,445,8443 -sS -p 1-1024,1433,3389,8080,8443 -&#45;max-retries 1 -&#45;max-rtt-timeout 100ms -oX &quot;/mnt/c/AI-vs-AI/projects/bank-defence-lab/threat/out/logs.xml&quot; 10.66.20.0/24 -->
+<nmaprun scanner="nmap" args="nmap -n -PS80,445,8443 -sS -p 1-1024,1433,3389,8080,8443 -&#45;max-retries 1 -&#45;max-rtt-timeout 100ms -oX &quot;/mnt/c/AI-vs-AI/projects/bank-defence-lab/threat/out/logs.xml&quot; 10.66.20.0/24" start="1798181358" startstr="Fri Dec 25 11:49:18 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="1028" services="1-1024,1433,3389,8080,8443"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.20.1" addrtype="ipv4"/>
+<address addr="02:D1:D2:01:E4:2F" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.20.80" addrtype="ipv4"/>
+<address addr="02:79:2A:22:D5:A0" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.20.90" addrtype="ipv4"/>
+<address addr="02:34:BE:56:02:D4" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1798181360" endtime="1798181364"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.20.1" addrtype="ipv4"/>
+<address addr="02:D1:D2:01:E4:2F" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="1027">
+<extrareasons reason="no-response" count="1027" proto="tcp" ports="1-52,54-1024,1433,3389,8080,8443"/>
+</extraports>
+<port protocol="tcp" portid="53"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+</ports>
+<times srtt="99" rttvar="1216" to="100000"/>
+</host>
+<host starttime="1798181360" endtime="1798181360"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.20.80" addrtype="ipv4"/>
+<address addr="02:79:2A:22:D5:A0" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="1027">
+<extrareasons reason="reset" count="1027" proto="tcp" ports="1-79,81-1024,1433,3389,8080,8443"/>
+</extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" method="table" conf="3"/></port>
+</ports>
+<times srtt="16" rttvar="1" to="100000"/>
+</host>
+<host starttime="1798181360" endtime="1798181360"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.20.90" addrtype="ipv4"/>
+<address addr="02:34:BE:56:02:D4" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="1027">
+<extrareasons reason="reset" count="1027" proto="tcp" ports="1-444,446-1024,1433,3389,8080,8443"/>
+</extraports>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="microsoft-ds" method="table" conf="3"/></port>
+</ports>
+<times srtt="19" rttvar="7" to="100000"/>
+</host>
+<host starttime="1798181364" endtime="1798181364"><status state="up" reason="localhost-response" reason_ttl="0"/>
+<address addr="10.66.20.50" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="1027">
+<extrareasons reason="reset" count="1027" proto="tcp" ports="1-79,81-1024,1433,3389,8080,8443"/>
+</extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" method="table" conf="3"/></port>
+</ports>
+<times srtt="11" rttvar="1" to="100000"/>
+</host>
+<runstats><finished time="1798181364" timestr="Fri Dec 25 11:49:24 2026" summary="Nmap done at Fri Dec 25 11:49:24 2026; 256 IP addresses (4 hosts up) scanned in 6.60 seconds" elapsed="6.60" exit="success"/><hosts up="4" down="252" total="256"/>
+</runstats>
+</nmaprun>

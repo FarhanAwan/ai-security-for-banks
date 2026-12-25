@@ -1,0 +1,45 @@
+cve,product,cvss,vector,scored_by
+CVE-2017-0144,Windows file sharing (EternalBlue),8.8,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2017-5638,Apache Struts,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2017-7494,Samba file server,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2018-13379,"Fortinet FortiOS, VPN page",9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2018-15473,"OpenSSH, user names",5.3,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N,NVD
+CVE-2019-0211,"Apache web server, local rights",7.8,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2019-0708,Windows Remote Desktop (BlueKeep),9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2019-1068,Microsoft SQL Server,8.8,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2019-1388,"Windows certificate dialog, local rights",7.8,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2019-6693,"Fortinet FortiOS, fixed key in backup files",6.5,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N,NVD
+CVE-2020-0618,SQL Server Reporting Services,8.8,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2020-0688,"Microsoft Exchange, fixed key",8.8,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2020-11022,"jQuery, script in a page",6.1,CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N,NVD
+CVE-2020-11023,"jQuery, script in a page",6.1,CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N,NVD
+CVE-2020-1472,Windows domain controller (Zerologon),10.0,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H,NVD
+CVE-2021-21972,VMware vCenter,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-26855,Microsoft Exchange (ProxyLogon),9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-3156,sudo (Baron Samedit),7.8,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-3177,"Python 3, ctypes",9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-33574,glibc library,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-34473,Microsoft Exchange (ProxyShell),9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-34527,Windows print service (PrintNightmare),8.8,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-36260,Hikvision camera,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-40438,"Apache web server, mod_proxy",9.0,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H,NVD
+CVE-2021-41773,Apache web server 2.4.49,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-42278,"Active Directory, account names",7.5,CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-44142,"Samba file server, vfs_fruit",8.8,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-44228,Log4j (Log4Shell),10.0,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H,NVD
+CVE-2021-44790,"Apache web server, mod_lua",9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-44832,"Log4j, changed settings",6.6,CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2021-45105,"Log4j, endless loop",5.9,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H,NVD
+CVE-2022-22720,"Apache web server, request handling",9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-23218,glibc library,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-24521,"Windows log driver, local rights",7.8,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,Microsoft
+CVE-2022-25235,Expat library,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-26500,Veeam Backup,8.8,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-26501,Veeam Backup,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-26925,"Windows LSA, false identity",5.9,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N,NVD
+CVE-2022-31813,"Apache web server, mod_proxy",9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-32221,curl,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-37434,zlib library,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2022-40674,Expat library,8.1,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2023-38408,OpenSSH agent,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD
+CVE-2023-38545,"curl, SOCKS5",9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,NVD

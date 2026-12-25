@@ -1,0 +1,7 @@
+{
+  "assistant": "Qasid 0.9, test system",
+  "model_address": "https://eu.model-house.example/v1",
+  "model_key": "comes from the bank's vault at the start, not from this file",
+  "old_key": "mk_live_9fQ2xT7bLw4ZsV8nKd3RcY6hJp",
+  "messages_a_day": 40
+}

@@ -1,0 +1,16 @@
+{
+  "note": "EXAMPLES. Put your bank's own numbers here. Only the two token prices have a public source.",
+  "harmless_cases_per_month": 900,
+  "attacks_per_month": 2,
+  "minutes_per_case": 10,
+  "minutes_saved_by_a_prepared_page": 5,
+  "pkr_per_minute": 30,
+  "pkr_per_wrong_closure": 5000000,
+  "usd_per_million_tokens_in": 4,
+  "usd_per_million_tokens_out": 20,
+  "token_prices_from": "Claude Opus 5.6, platform.claude.com/docs/en/about-claude/pricing, read on 2026-12-25",
+  "tokens_in_per_call": 1500,
+  "tokens_out_per_call": 1000,
+  "pkr_per_usd": 280,
+  "pkr_fixed_per_month": 40000
+}

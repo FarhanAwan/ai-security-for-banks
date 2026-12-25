@@ -1,0 +1,21 @@
+nr,utc,technique,target,what
+1,2020-10-22T08:29:53Z,T1110.003,lrodriguez,tried one password
+2,2020-10-22T08:29:53Z,T1110.003,pgustavo,tried one password
+3,2020-10-22T08:29:53Z,T1110.003,sysmonsvc,tried one password
+4,2020-10-22T08:29:53Z,T1110.003,sbeavers,tried one password
+5,2020-10-22T08:29:53Z,T1110.003,mscott,tried one password
+6,2020-10-22T08:29:53Z,T1110.003,pbeesly,tried one password
+7,2020-10-22T08:29:53Z,T1110.003,nxlogsvc,tried one password
+8,2020-10-22T08:29:54Z,T1558.003,sysmonsvc,took a service ticket
+9,2020-10-22T08:29:54Z,T1558.003,nxlogsvc,took a service ticket
+10,2020-10-22T08:29:54Z,T1558.003,defensesvc,took a service ticket
+11,2020-10-22T08:29:54Z,T1558.003,otrsvc,took a service ticket
+12,2020-10-22T08:29:54Z,T1558.003,mordorsvc,took a service ticket
+13,2020-10-22T08:29:54Z,T1135,WEC,listed the shared folders
+14,2020-10-22T08:29:54Z,T1135,WORKSTATION6,listed the shared folders
+15,2020-10-22T08:29:54Z,T1135,MORDORDC,listed the shared folders
+16,2020-10-22T08:29:54Z,T1135,WORKSTATION7,listed the shared folders
+17,2020-10-22T08:29:59Z,T1021.006,WORKSTATION7,started a program from far away
+18,2020-10-22T08:30:00Z,T1021.006,WEC,started a program from far away
+19,2020-10-22T08:30:00Z,T1021.006,WORKSTATION6,started a program from far away
+20,2020-10-22T08:30:01Z,T1021.006,MORDORDC,started a program from far away

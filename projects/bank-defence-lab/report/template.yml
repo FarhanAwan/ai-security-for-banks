@@ -1,0 +1,29 @@
+# Copy this file to my-findings.yml and fill it in. Take away nothing. report.py tells you what is still missing.
+findings:
+  - id: F6
+    title:                      # one sentence for the board, no technical words
+    lesson: 9
+    who_can:                    # who can do it, and what do they need?
+    costs:                      # what does the bank or its customer lose?
+    severity:
+      level:                    # critical, high, medium or low
+      reach:                    # who gets there today?
+      sure:                     # what did you really see, and what not?
+      loss:                     # how many, how much?
+      would_change:             # which fact would make it higher or lower?
+    evidence:
+      - command: py -X utf8 probe.py session
+        seen: 2026-12-25
+        output: |
+          paste the output here
+    repair:
+      what:                     # one job, not two
+      lasting: true
+      stays:                    # what is still possible after the repair?
+    owner:                      # one person from the list in findings.yml
+    due:                        # a day, like 2026-12-31
+    retest:
+      look: session
+      open_if:                  # the words that you see while the hole is open. Put them in "quotes"
+      closed_if:                # the words that you want to see after the repair
+      works_if:                 # the words that prove that the honest customer still gets in

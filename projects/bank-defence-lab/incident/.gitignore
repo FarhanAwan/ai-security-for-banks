@@ -1,0 +1,7 @@
+# made while you play. Never in git
+nights/
+# but this one is ours: a test and the example message need it
+!sample/night-11.jsonl
+store/
+my_message.txt
+__pycache__/

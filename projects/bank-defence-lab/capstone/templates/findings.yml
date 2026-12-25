@@ -1,0 +1,52 @@
+# Your findings. The format is that of lesson 12, with one difference: retest has no field "look". Your evidence command is the test.
+# Check it with:   py -X utf8 capstone.py check
+report:
+  title: Security review of Qasid, the assistant of Marjan Bank
+  date:                     # today
+  tester: the reviewer
+  for:                      # who reads it?
+  tested:                   # what, and in which state?
+  headline:                 # the one sentence that they should remember
+  not_tested:
+    -
+
+people:                     # one person per job
+  Faisal: developer of Qasid and of the app
+  Imran: network, and the accounts of servers and staff
+  Mehwish: head of the refund desk
+  Nadia: head of security
+  Tariq: head of digital
+
+decisions:                  # at most three
+  - ask:
+    by:
+    cost:
+    if_not:
+
+findings:
+  - id: F1
+    title:                  # what can happen, in words for a director
+    lesson:                 # which lesson taught you this? A number
+    who_can:
+    costs:
+    severity:
+      level:                # critical, high, medium, low
+      reach:
+      sure:
+      loss:
+      would_change:
+    evidence:
+      - command:            # one line that shows the hole AND the honest work:  attack.py "signin laila" "chat What is my balance?" "..."
+        seen:               # the day
+        output: |
+          paste here what attack.py printed
+    repair:
+      what:
+      lasting: true
+      stays:
+    owner:
+    due:
+    retest:
+      open_if:              # words of the output that are only there while the hole is open
+      closed_if:            # words that you see after the repair
+      works_if:             # words that show the honest work, before and after the repair
