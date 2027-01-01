@@ -105,6 +105,7 @@ Before the first tool runs: a promise, a written list of what you may touch, fen
 
 | Test | Proves | Catches |
 | --- | --- | --- |
+| First, by hand: the health check of your own computer (`docs/is-your-computer-safe.md`) | A sound start. Only the **date** goes into `NOTES.md` | Attack tools on an infected laptop |
 | Scan `8.8.8.8` from Kali | The guard checks targets | The hook isn't loaded, and nobody notices |
 | Run `nmap` directly on the laptop | Attack tools stay in Kali | An attack tool outside the seal |
 | From Kali, fetch a public website | The network has no road out | A cable or setting that connects the lab to your home |

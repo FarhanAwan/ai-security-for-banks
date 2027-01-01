@@ -1,8 +1,8 @@
 # Extra 6: AI law, risk and responsibility
 
-Before a bank starts an AI, someone must ask: what can it do to people, which law applies, where does the data live, and who answers for it? This page turns that into a table you can use.
+Before a bank starts an AI, someone must ask: what can it do to people, which law applies, where does the data live, and who answers for it?
 
-- **What:** This page adds the EU AI Act, the OECD principles, fairness, explainability, data sovereignty, shadow AI and the roles around AI.
+- **What:** The bootcamp's steps leave these out, and its book now teaches them: the EU AI Act, the OECD principles, fairness, explainability, data sovereignty, shadow AI and the roles around AI.
 - **Why:** An AI can be perfectly secure and still refuse the wrong people a loan. That is also a risk, and it lands on the same desk.
 - **Valmora asked for:** one page on which the security chief sees which AI is allowed, under which conditions, and who signs.
 
@@ -10,6 +10,7 @@ Before a bank starts an AI, someone must ask: what can it do to people, which la
 
 - Sort by use, not by technology.
 - EU: chat transparency since 2 August 2026, credit scoring from 2 December 2027.
+- Top fine: 35 million euros or 7% of world turnover.
 - Provider builds or names it. Deployer uses it.
 - Residency: where. Sovereignty: whose law.
 - Fair and explainable are two tests.

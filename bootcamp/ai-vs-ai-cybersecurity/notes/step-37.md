@@ -2,7 +2,7 @@
 
 A branch says "the network is slow". Find out in a few minutes whether it is the cable, the computer or the network, and prove it with numbers.
 
-- **What:** This page adds copper and fibre, error counters, power over the cable, virtual machines, and the first checks on Windows, macOS and Linux.
+- **What:** Copper and fibre, error counters, power over the cable, virtual machines, and the first checks on Windows, macOS and Linux. The bootcamp's steps leave them out. Its book teaches them.
 - **Why:** Every later step assumes that the cable works. In real life it often doesn't, and then the best firewall rule helps nobody.
 - **Valmora asked for:** to say after a few minutes which part is ill, and how you know.
 

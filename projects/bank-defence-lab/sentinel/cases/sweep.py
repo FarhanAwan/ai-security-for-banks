@@ -6,6 +6,7 @@ import argparse
 
 from datetime import timedelta
 
+from sentinel.cases.pulse import beat, prepare
 from sentinel.cases.worker import tell, wake
 from sentinel.model import DEFAULT_DB, digest, now, open_db, parse, stamp, transaction
 
@@ -57,4 +58,5 @@ if __name__ == "__main__":
     print(f"sweep over {a.day}: {len(found)} new case" + ("" if len(found) == 1 else "s"))
     for title in found: print("  " + title)
     n = stuck(db, a.org)
+    prepare(db); beat(db, a.org, "sweep", f"looked at {a.day}")      # somebody must notice too when the sweep itself stays away
     if n: print(f"WARNING: {n} alerts wait in the queue and no worker takes them. A person is told.")

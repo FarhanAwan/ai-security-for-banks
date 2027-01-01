@@ -3,7 +3,8 @@
 **Open the course: https://farhanawan.github.io/ai-security-for-banks/** (works on a phone)
 
 - **30 lessons with labs** (`security/`): networks from zero, attack and defence, fraud, an AI defender of your own, and a security review of a bank's AI.
-- **A theory guide** (`bootcamp/`) of 37 steps and 6 extra exam pages for the free bootcamp [AI vs. AI by Panaversity](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity).
+- **A theory guide** (`bootcamp/`) of 37 steps and 6 extra exam pages for the free bootcamp [AI vs. AI by Panaversity](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity),
+  with a map of the bootcamp's own [book](https://aicybersecurity.panaversity.org/): which lesson and lab here goes with each of its 48 chapters.
 - **The lab code** (`projects/bank-defence-lab/`), for Windows 11 with Python, WSL and SQL Server. The setup steps are on the start page.
 
 **Language:** simple English. The lessons explain the hardest ideas in a mix of everyday Urdu and English.

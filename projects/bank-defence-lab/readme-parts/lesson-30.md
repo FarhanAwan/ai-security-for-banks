@@ -23,4 +23,17 @@ thing that it shows disappears in one copy, it has shown that weakness. A false 
 Before you hand in, don't read `test_capstone.py`, `judge.py` or the end of `capstone.py`: they give things away.
 The envelope `sealed.bin` keeps honest people honest. It is not encrypted.
 
-What I learned: a repair in a copy is not a repair at the bank, and the report must say so.
+After the report, the security profile (added on 1 January 2027, when the bootcamp began to grade one):
+
+    py -X utf8 security_profile.py start  # makes my/profile.yml, an empty form
+    py -X utf8 security_profile.py check  # 12 outcomes of NIST CSF 2.0, all six functions, a file for each rating
+    py -X utf8 security_profile.py gaps   # the gaps, the biggest first
+    py -X utf8 security_profile.py write  # writes my/security-profile.md
+    py -X utf8 -m unittest test_security_profile
+
+The findings say what is broken. The profile says how far the whole bank is, also where you tested nothing: what it does today,
+a rating from 1 to 5 with a file as evidence or the words "no evidence", and a target and a priority that you set. The five biggest
+gaps get an action with an owner and a date, or a role accepts them with a reason. The program checks the form. It opens no key
+and can't know whether a rating is true.
+
+What I learned: a repair in a copy is not a repair at the bank, and the report must say so. And a rating without a file is a hope.

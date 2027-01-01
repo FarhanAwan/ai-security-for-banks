@@ -94,6 +94,18 @@ class TheSwitch(unittest.TestCase):
             j, name = score.judges("claude:some-model", real=True, mine="none"); r = score.count(j["ai"][1], *self.few())
         self.assertEqual((name, j["ai"][0], len(sent), r["attacks"] + r["harmless"], j["ai"][1].silent), ("some-model", "model", 5, 5, 0))
 
+    def test_an_open_model_on_an_own_address_is_a_real_model_too(self):
+        """--ai local:<model>. A stand-in for llama-server, Ollama or vLLM: it answers in their form. No model runs, nothing is sent."""
+        sent = []
+        def post(url, headers, body, seconds=60, proxy=True): sent.append(url); return {"choices": [{"finish_reason": "stop", "message": {"content": fake.good(body["messages"][0]["content"])}}]}
+        with mock.patch.dict(os.environ, {**self.KEYS, "SENTINEL_LOCAL_URL": "http://127.0.0.1:1/v1"}), mock.patch.object(ask, "post", post), contextlib.redirect_stderr(io.StringIO()) as err:
+            with self.assertRaisesRegex(score.Sealed, "real model.*SENTINEL_LOCAL_URL"): score.judges("local:tiny-1")
+            j, name = score.judges("local:tiny-1", real=True, mine="none"); r = score.count(j["ai"][1], *self.few())
+        self.assertEqual((name, j["ai"][0], sent, r["attacks"] + r["harmless"], j["ai"][1].silent), ("local-tiny-1", "model", ["http://127.0.0.1:1/v1/chat/completions"] * 5, 5, 0))
+        self.assertIn("this computer only", err.getvalue())
+        with mock.patch.dict(os.environ, self.KEYS), self.assertRaisesRegex(ask.NoAnswer, "SENTINEL_LOCAL_URL is not set"):      # no address: refused before any case
+            os.environ.pop("SENTINEL_LOCAL_URL", None); score.judges("local:tiny-1", real=True)
+
     def test_a_service_that_is_down_is_counted(self):
         """No answer closes nothing wrongly. Without this count, a dead service would look like the safest model of all."""
         with mock.patch.dict(os.environ, self.KEYS), mock.patch.object(ask, "post", side_effect=ask.NoAnswer("down")), contextlib.redirect_stderr(io.StringIO()):

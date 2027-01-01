@@ -1,6 +1,8 @@
 """From projects/bank-defence-lab:  py -X utf8 -m unittest sentinel.triage.test_triage -v        No network, no real model."""
+import contextlib
 import dataclasses
 import http.server
+import io
 import json
 import os
 import threading
@@ -162,6 +164,144 @@ class TheSwitch(unittest.TestCase):
             self.assertEqual(ask.gemini("m2", base)("question"), "hello")
         self.assertEqual([p for p, _, _ in seen], ["/v1/messages", "/v1beta/models/m2:generateContent"])
         self.assertEqual(seen[0][2]["messages"][0]["content"], "question")
+
+
+def said(text, why="stop", **more): return {"choices": [{"finish_reason": why, "message": {"role": "assistant", "content": text, **more}}]}
+
+
+class OwnAddress(unittest.TestCase):
+    """SENTINEL_MODEL = local:<model>. No model runs here: a FAKE endpoint on 127.0.0.1 plays llama-server, Ollama or vLLM, so that we know what we would send and how we read the answer."""
+
+    def fake_endpoint(self, reply=None, status=200):
+        """reply: a dict (sent as JSON), bytes (sent as they are) or a function of the body that we sent. Returns (address, what it received)."""
+        seen = []; reply = said("hello") if reply is None else reply
+
+        class FakeEndpoint(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+                seen.append((self.path, {k.lower(): v for k, v in self.headers.items()}, body))
+                a = reply(body) if callable(reply) else reply
+                self.send_response(status); self.end_headers(); self.wfile.write(a if isinstance(a, bytes) else json.dumps(a).encode())
+            def log_message(self, *a): pass
+        s = http.server.HTTPServer(("127.0.0.1", 0), FakeEndpoint); threading.Thread(target=s.serve_forever, args=(0.01,), daemon=True).start()      # 0.01: it stops quickly at the end of the test
+        self.addCleanup(s.server_close); self.addCleanup(s.shutdown)
+        return f"http://127.0.0.1:{s.server_port}", seen
+
+    def choose(self, url=None, setting="local:tiny-1", **more):
+        """Only our own settings exist while we choose, and afterwards os.environ is as it was. Returns (name, ask, what was printed)."""
+        env = {"SENTINEL_MODEL": setting, **({"SENTINEL_LOCAL_URL": url} if url else {}), **more}
+        with mock.patch.dict(os.environ, env, clear=True), contextlib.redirect_stderr(io.StringIO()) as err:
+            name, call = ask.choose()
+        return name, call, err.getvalue()
+
+    def no(self, words, reply=None, status=200):
+        url, _ = self.fake_endpoint(reply, status)
+        with self.assertRaisesRegex(ask.NoAnswer, words): self.choose(url)[1]("question")
+
+    def test_what_we_send_and_what_comes_back(self):
+        url, seen = self.fake_endpoint(); before = dict(os.environ)
+        name, call, printed = self.choose(url)
+        self.assertEqual((name, call("question")), ("local-tiny-1", "hello"))
+        path, headers, body = seen[0]
+        self.assertEqual((path, body), ("/v1/chat/completions", {"model": "tiny-1", "messages": [{"role": "user", "content": "question"}], "temperature": 0, "max_tokens": 1024}))
+        self.assertNotIn("authorization", headers)
+        self.assertIn("REAL MODEL tiny-1 at 127.0.0.1", printed); self.assertIn("this computer only", printed); self.assertNotIn("leave", printed)
+        self.assertEqual(dict(os.environ), before)
+
+    def test_the_address_with_and_without_v1(self):
+        url, seen = self.fake_endpoint()
+        for end in ("", "/", "/v1", "/v1/", "//"): self.assertEqual(self.choose(url + end)[1]("q"), "hello", end)
+        self.assertEqual({p for p, _, _ in seen}, {"/v1/chat/completions"}); self.assertEqual(len(seen), 5)
+
+    def test_no_address_is_ever_guessed(self):
+        with self.assertRaisesRegex(ask.NoAnswer, "SENTINEL_LOCAL_URL is not set"): self.choose()
+        with self.assertRaisesRegex(ask.NoAnswer, "SENTINEL_LOCAL_URL is not set"): self.choose(" ")
+
+    def test_only_web_addresses(self):
+        for bad in ("ftp://127.0.0.1:8080", "file:///c:/model", "127.0.0.1:8080", "localhost", "http://", "http://127.0.0.1:port", "http://me:secret@127.0.0.1:8080", "http://127.0.0.1:8080/v1?x=1"):
+            with self.assertRaisesRegex(ask.NoAnswer, "must be an address"): self.choose(bad)
+
+    def test_no_model_name_chooses_nothing(self):
+        url, seen = self.fake_endpoint()
+        for bad in ("local:", "local"):
+            with self.assertRaisesRegex(ask.NoAnswer, "no model chosen"): self.choose(url, bad)
+        with mock.patch.dict(os.environ, {"SENTINEL_LOCAL_URL": url, "SENTINEL_LOCAL_KEY": "k"}, clear=True):       # an address and a key alone choose nothing
+            with self.assertRaisesRegex(ask.NoAnswer, "no model chosen"): ask.choose()
+        self.assertEqual(seen, [])
+
+    def test_service_says_500(self): self.no("answered 500", status=500)
+    def test_answer_is_not_json(self): self.no("nothing usable", b"<html>busy</html>")
+    def test_answer_is_cut(self): self.no(r"stopped early \(length\)", said('{"verdict": "harm', "length"))
+    def test_answer_without_a_reason_to_stop(self): self.no(r"stopped early \(None\)", {"choices": [{"message": {"content": "hello"}}]})
+
+    def test_unknown_forms(self):
+        for odd in ({"choices": []}, {}, [], {"choices": [{"finish_reason": "stop"}]}, {"choices": [{"finish_reason": "stop", "message": "hello"}]}, {"error": {"message": "model not found"}}):
+            self.no("unknown form", odd)
+
+    def test_empty_answers(self):
+        for text in ("", "  \n", None, 7): self.no("empty", said(text))
+        self.no("empty", said(None, reasoning_content="I think it is harmless."))        # thinking is not an answer
+
+    def test_thinking_is_left_out(self):
+        url, _ = self.fake_endpoint(said("hello", reasoning_content="First I look at line L1 ..."))
+        self.assertEqual(self.choose(url)[1]("question"), "hello")
+
+    def test_key_is_sent_only_when_set(self):
+        url, seen = self.fake_endpoint()
+        _, call, printed = self.choose(url, SENTINEL_LOCAL_KEY="test-key-123"); call("q")
+        self.assertEqual(seen[0][1]["authorization"], "Bearer test-key-123"); self.assertNotIn("test-key-123", printed)
+        self.choose(url, SENTINEL_LOCAL_KEY="")[1]("q"); self.choose(url)[1]("q")
+        self.assertEqual(["authorization" in h for _, h, _ in seen], [True, False, False])
+
+    def test_time_and_length_can_be_set(self):
+        got = []
+        def post(url, headers, body, seconds=60, proxy=True): got.append((seconds, body["max_tokens"], proxy)); return said("hello")
+        with mock.patch.object(ask, "post", post):
+            self.choose("http://127.0.0.1:1")[1]("q"); self.choose("http://127.0.0.1:1", SENTINEL_LOCAL_SECONDS="7", SENTINEL_LOCAL_MAX_TOKENS="64")[1]("q")
+        self.assertEqual(got, [(300, 1024, False), (7, 64, False)])
+        for name in ("SENTINEL_LOCAL_SECONDS", "SENTINEL_LOCAL_MAX_TOKENS"):
+            for bad in ("0", "-5", "soon", "1.5"):
+                with self.assertRaisesRegex(ask.NoAnswer, name): self.choose("http://127.0.0.1:1", **{name: bad})
+
+    def test_we_say_where_the_prompts_go(self):
+        """Nothing is called here: choosing only reads the settings and prints one line."""
+        def no(*a, **k): raise AssertionError("a network call")
+        with mock.patch.object(ask, "post", no), mock.patch("socket.getaddrinfo", no), mock.patch("socket.socket.connect", no):
+            for url in ("http://localhost:11434", "http://[::1]:8080/v1", "HTTP://127.0.0.1:8000"):
+                self.assertIn("this computer only", self.choose(url)[2], url)
+            far = self.choose("https://model.example.com/v1")[2]
+            self.assertIn("leave this computer and go to model.example.com.", far); self.assertNotIn("this computer only", far)
+            self.assertIn("readable on the way", self.choose("http://10.66.30.10:8000")[2])
+            for almost in ("http://127.0.0.1.example.com", "http://localhost.example.com", "http://0.0.0.0:8080"):
+                self.assertIn("leave this computer", self.choose(almost)[2], almost)
+
+    def test_this_computer_is_asked_without_a_proxy(self):
+        """A work laptop may send all web traffic through a proxy. Then "stays on this computer" would be a lie."""
+        url, seen = self.fake_endpoint(); _, call, _ = self.choose(url)
+        with mock.patch.dict(os.environ, {"HTTP_PROXY": "http://127.0.0.1:1", "NO_PROXY": ""}):
+            self.assertEqual(call("question"), "hello")
+            with self.assertRaises(ask.NoAnswer): ask.post(url + "/v1/chat/completions", {}, {}, 5)        # the test of the test: the usual way goes to the proxy
+        self.assertEqual(len(seen), 1)
+
+    def test_the_name_fits_a_finding_and_is_never_a_fake(self):
+        for model in ("tiny-1", "qwen2.5:3b", "Qwen/Qwen2.5-3B-Instruct", "model_Q4_K_M.gguf", "fake-good", "x" * 90):
+            name = self.choose("http://127.0.0.1:1", "local:" + model)[0]
+            self.assertTrue(name.startswith("local-")); self.assertFalse(name.startswith("fake-"))
+            triage.Finding("sitara", samples.number(1), "unsure", "x", (), name, "2026-12-25T10:00:00.000000Z")          # raises Bad if the name has the wrong form
+        self.assertEqual(self.choose("http://127.0.0.1:1", "local:qwen2.5:3b")[0], "local-qwen2.5-3b")
+        for other in ("claude:local-tiny-1", "gemini:fake-good"):             # and no model in a cloud can take a name of the other kinds
+            with self.assertRaises(ask.NoAnswer): ask.choose(other)
+
+    def test_one_case_through_the_whole_way(self):
+        """The FAKE endpoint answers with fake.good. So this shows the way of a page and an answer, and nothing about a model."""
+        url, seen = self.fake_endpoint(lambda body: said(fake.good(body["messages"][0]["content"])))
+        name, call, _ = self.choose(url, "local:Tiny/Model:1"); self.assertEqual(seen, [])
+        db = open_db(":memory:"); self.addCleanup(db.close); samples.fill(db); case = samples.number(4)
+        alerts = evidence.load(db, "sitara", case)
+        self.assertEqual(triage.store(db, "sitara", case, name, alerts, *triage.judge(call, alerts, samples.RECORDS))[0], "closed")
+        self.assertEqual(db.execute("SELECT made_by FROM findings").fetchone()[0], "local-tiny-model-1")
+        self.assertEqual((len(seen), seen[0][2]["model"]), (1, "Tiny/Model:1"))
+        self.assertEqual(triage.judge(self.choose(self.fake_endpoint(said("no JSON", "length"))[0])[1], alerts, samples.RECORDS)[:2], ("unsure", "no answer: the model stopped early (length)"))
 
 
 if __name__ == "__main__":

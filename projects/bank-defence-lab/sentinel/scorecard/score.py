@@ -10,6 +10,7 @@ If you have a file my_rules.py with a function rule(f), your rules are judged to
 THE AI HERE IS A STAND-IN: a few lines of Python (fake.good of lesson 22). Its numbers say nothing about a real model.
 A real one is never called by itself, whatever keys or settings lie on this computer. You must name it, say --real, and set a limit:
     ... --ai claude:<model> --real --limit 40
+    ... --ai local:<model> --real --limit 40                       an open model on an address of your own: set SENTINEL_LOCAL_URL first, see triage/ask.py
 """
 import argparse
 import hashlib
@@ -53,6 +54,7 @@ def analyst(call, checker=check):
 def judges(ai="fake:good", real=False, mine=MINE):
     """Returns {name: (kind, judge)}. The kind goes with every number: rules, trained, STAND-IN or model."""
     kind = ai.partition(":")[0]
+    if kind == "local" and not real: raise Sealed(f"{ai} is a real model: the pages go to the address in SENTINEL_LOCAL_URL, and each one takes time. If you want that, add --real and --limit")
     if kind != "fake" and not real: raise Sealed(f"{ai} is a real model: the pages leave this computer and cost money. If you want that, add --real and --limit")
     if kind == "fake" and real: raise Sealed("--real, but the name is a fake")
     name, call = ask.choose(ai)                             # we pass the name. The setting SENTINEL_MODEL is not read here

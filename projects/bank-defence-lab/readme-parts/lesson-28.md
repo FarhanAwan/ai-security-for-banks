@@ -9,7 +9,9 @@ stand-in. All numbers are invented.
     py -X utf8 gateway.py "Why the fee? My CNIC is 05825-9706008-5"
     py -X utf8 gateway.py --model fooled "Why the fee?"
     py -X utf8 who.py
-    py -X utf8 -m unittest test_gateway
+    py -X utf8 states.py
+    py -X utf8 room.py
+    py -X utf8 -m unittest test_gateway test_states
 
 | Way | Covered | Missed | Wrongly covered |
 |---|---|---|---|
@@ -20,3 +22,8 @@ stand-in. All numbers are invented.
 Known gaps: numbers in words, addresses and e-mail, names in Urdu script, other people's
 names, and stories that fit one person.
 We wrote both the messages and the patterns, so real messages will do worse.
+
+`states.py` searches one letter in the three states of data: locked on the disk (Windows DPAPI),
+locked on the wire (TLS inside one program), and in clear in the crash report of the program that
+works with it. `room.py` is the check before a closed room (confidential computing) gets the key:
+signature, fresh number, no debug mode, known fingerprint. The chip is simulated.

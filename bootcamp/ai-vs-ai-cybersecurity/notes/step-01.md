@@ -21,18 +21,18 @@ Watch one web page travel through a small bank's network, packet by packet. Then
  desktop ---------------> ROUTER ---------------> web server
 
  [ MAC to: router   ]            [ MAC to: web server ]  new
- [ IP to: 10.66.20.80 ]          [ IP to: 10.66.20.80 ]  same
+ [ IP to: 10.66.2.10  ]          [ IP to: 10.66.2.10  ]  same
  [ port to: 443     ]            [ port to: 443       ]  same
  [ content          ]            [ content            ]  same
 ```
 
 ## The flow
 
-1. Staff desktop -> Router: ARP to all: who is 10.66.10.1?
+1. Staff desktop -> Router: ARP to all: who is 10.66.1.1?
 2. Router -> Staff desktop: I am, MAC ends in :01
 3. Staff desktop -> Router: DNS: where is web.valmora.lab?
-4. Router -> Staff desktop: 10.66.20.80
-5. Staff desktop -> Router: TCP SYN for 10.66.20.80
+4. Router -> Staff desktop: 10.66.2.10
+5. Staff desktop -> Router: TCP SYN for 10.66.2.10
 6. Router -> Web server: same IP packet, new envelope
 7. Web server -> Router: SYN-ACK
 8. Router -> Staff desktop: SYN-ACK, new envelope
@@ -101,9 +101,9 @@ Watch one web page travel through a small bank's network, packet by packet. Then
 | --- | --- | --- |
 | Log in by SSH as a named user, on all four routers | The safe way works | You block Telnet and yourself too |
 | Try Telnet: refused | The unsafe way is closed | SSH was added, but Telnet still answers |
-| Compare the configuration before and after a restart | It was saved | A change that lives only in memory |
-| Set up branch 3 from blank, AI closed | You know the commands | Only the agent knows them |
-| `lab/down.sh`, `lab/up.sh`, then log in again | Everything is in files | Users or SSH that existed only in the old container |
+| Compare the configuration before and after `lab/up.sh --restart br1-rtr` | It was saved (addresses and SSH aren't) | A change that lives only in memory |
+| Branch 3 from blank, AI closed: lab-form commands, then the tests | You know the commands and their proof | Only the agent knows them |
+| `lab/down.sh`, `lab/up.sh --servers`, both scripts, log in again | Your restore script is complete | Users or SSH that existed only in the old container |
 
 ## Recipe for another business
 

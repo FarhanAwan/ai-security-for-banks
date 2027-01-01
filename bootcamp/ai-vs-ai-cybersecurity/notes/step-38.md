@@ -2,7 +2,7 @@
 
 Somebody plugs a small box into the socket in the lobby. Seven protections in the switch decide whether that is a visitor without luck or the start of a break-in.
 
-- **What:** This page adds the protections for the socket in the wall: against false servers, false gateways, false root switches, loops and floods. The switch also gets an address of its own.
+- **What:** The protections for the socket in the wall, against false servers, false gateways, false root switches, loops and floods, and the switch's own address. The bootcamp's steps leave them out. Its book teaches them.
 - **Why:** A firewall guards the way between networks. These tricks happen **inside** one network, so the firewall never sees them.
 - **Valmora asked for:** a socket that serves an honest device at once, stops a dishonest one, and tells somebody.
 

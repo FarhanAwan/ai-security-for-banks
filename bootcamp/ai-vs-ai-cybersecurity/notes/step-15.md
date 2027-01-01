@@ -74,7 +74,7 @@ Find everything an outsider can reach, decide which hole to close first, close i
 ### How much freedom does an autonomous AI get?
 
 - **Options:** A person approves each command; A person approves goal and plan, controls do the rest; Full freedom
-- **Chosen:** Goal and plan by a person. Then a tool list, limits for steps and time, a log and a stop. (given by the bootcamp)
+- **Chosen:** Goal and plan by a person. Then a tool list, limits for steps and time, a log and a stop switch. (given by the bootcamp)
 - **Why:** Nobody reads hundreds of commands with care. Limits hold at any speed.
 - **Cost:** The controls must be built and tested first.
 - **Decide differently when:** Mistakes can't be undone, as in a live bank. Then approve each step.
@@ -106,6 +106,7 @@ Find everything an outsider can reach, decide which hole to close first, close i
 | The second scan no longer shows the finding | The running program is new | Installed, but never restarted |
 | Repeat the attempt: the rule fires | You would notice it | A rule that never matches |
 | Raider gets a public address, a half-allowed network, a set-up site such as github.com, an unknown tool and a broken guard: nothing starts | The limits hold | A check that allows when it crashes |
+| Use Raider's stop switch during a scan | No tool still runs inside Kali, and Raider won't start until you clear it | A stop that ends Raider but not its scan |
 | After the drill the patch is back, and its test passes | The lab is safe again | The weak version stays on |
 | Open doors minus approved doors is empty | No surprise service | A test database on the web server |
 

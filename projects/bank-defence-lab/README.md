@@ -77,7 +77,19 @@ and the desktop both show that they are alive.
 `subnet.py` shows an address as 32 bits and works out its network without a library. On Windows, from `lesson-02/`:
 
     py -X utf8 subnet.py 10.66.45.200/20 10.66.50.1
-    py -X utf8 -m unittest test_subnet test_walls
+    py -X utf8 -m unittest test_subnet test_walls test_loop
+
+`loop.py` is a ring of three switches with its own small network. It doesn't need the bank. In BankLab, from the folder `net/`:
+
+    python3 ../lesson-02/loop.py up
+    python3 ../lesson-02/loop.py storm              # the ring closed for 2 seconds: one broadcast, 234 copies, no ping comes back
+    python3 ../lesson-02/loop.py tree               # spanning tree on: who is the root, which cable rests
+    python3 ../lesson-02/loop.py pull               # the good cable dies: about 30 seconds without a network (then: mend)
+    python3 ../lesson-02/loop.py laptop             # a laptop claims to be the root (then: laptop --out)
+    python3 ../lesson-02/loop.py down
+
+Each cable has a brake (5 ms, 1 Mbit/s), and the storm ends by itself. `loop.py plan` works out the root and the resting cable on paper, on Windows too. Linux
+speaks only the old spanning tree (802.1D). Rapid spanning tree was not tried.
 
 What I learned: the dangerous mistake is the quiet one. A camera in the wrong VLAN breaks nothing that people notice, so a test must ask.
 
@@ -91,14 +103,28 @@ Three routers (FRRouting, OSPF), two direct lines and a backup line. In BankLab,
     python3 ../lesson-03/failover.py --silent --hello 5 --dead 20    # 16 to 20 seconds
     python3 bank.py in br1-rtr python3 ../lesson-03/way.py 10.66.20.80
 
-`way.py` chooses a line of the routing table by longest prefix match and compares its answer with Linux. Tests, on Windows, from `lesson-03/`:
+`way.py` chooses a line of the routing table by longest prefix match and compares its answer with Linux.
+
+A typed spare route (a second static route with a worse number), and a comparison of routing tables:
+
+    python3 ../lesson-03/spare.py                # silent line, nobody tests the far end: the spare never takes over
+    python3 ../lesson-03/spare.py --watch        # a ping over the main line only: 3.3 to 3.7 seconds, then the spare
+    python3 bank.py in hq-rtr python3 ../lesson-03/changes.py save /tmp/hq-good.txt
+    python3 bank.py in hq-rtr python3 ../lesson-03/changes.py compare /tmp/hq-good.txt
+
+`spare.py` needs `bank.py up --no-routing --no-firewall` and the typed routes of Lesson 3, Task 2. Its watcher is a small stand-in for what real routers do with
+IP SLA and `track` (Cisco) or BFD (FRRouting from 8.5). `changes.py` shows each line that is gone or new, and where its addresses go now. It can't say if a change
+was allowed. Save the table when OSPF has settled.
+
+26 tests, on Windows, from `lesson-03/`:
 
     py -X utf8 -m unittest test_lesson03
 
 New in `net/bank.py`: `cut hq-rtr br1-rtr --silent`, a line that dies in the middle while both cards stay up. `mend` repairs both kinds.
 
 What I learned: a failover test with a pulled cable is the easy half. Lines often die silently, and then the dead timer is the outage. And when both lines are
-gone, the default route sends internal traffic toward the internet, unless a null route stops it.
+gone, the default route sends internal traffic toward the internet, unless a null route stops it. A typed spare route sleeps through a silent line, unless
+something tests the far end.
 
 ## Lesson 4: who gives a laptop its address? (`lesson-04/`)
 
@@ -172,7 +198,7 @@ a number from MITRE ATT&CK, something that stops it, something that shows it, an
     cd threat
     python3 ../net/bank.py up
     python3 forgotten.py plant                       # the old page, only until the bank is closed
-    python3 scan.py staff1 10.66.20.0/24             # refused unless scope.yml allows it
+    python3 scan.py staff1 10.66.20.0/24             # refused unless scope.yml allows it, and every owner said yes
     python3 scan.py logs 10.66.20.0/24
     python3 scan.py logs 10.66.20.0/24 --udp
     python3 inventory.py out/*.xml                   # what runs that nobody listed?
@@ -180,7 +206,7 @@ a number from MITRE ATT&CK, something that stops it, something that shows it, an
     python3 signs.py python3 scan.py staff1 10.66.20.50
     python3 ../net/bank.py down
     python3 threat.py check                          # "build" writes the document
-    python3 -m unittest test_threat                  # 42 tests, no network
+    python3 -m unittest test_threat                  # 47 tests, no network
 
 `sample/` holds our scans of 25 December 2026, so the tests and the comparison also run without the bank. The repair of
 `forgotten.py` lives until `bank.py down` or `reload`. The lasting one is in the table:
@@ -435,9 +461,17 @@ A queue, a worker, a sweep and a desk. 512 real alerts become 11 cases, the swee
     py -X utf8 -m sentinel.cases.desk --model down --db $DB          # no model: a person is told
     py -X utf8 -m sentinel.cases.board --db $DB
     py -X utf8 -m sentinel.cases.kill_test                           # kills a real worker again and again, then compares
-    py -X utf8 -m unittest sentinel.cases.test_cases
+    py -X utf8 -m sentinel.cases.pulse --db $DB                      # the watcher: which part gave no sign of life for too long?
+    py -X utf8 -m sentinel.cases.close 33b473e4 --by asma --because "Planned test of the web team, ticket 4711" --db $DB
+    py -X utf8 -m sentinel.cases.handover --db $DB                   # the page for the morning, from the database only
+    py -X utf8 -m unittest sentinel.cases.test_cases                 # 33 tests
 
 The model is a fake with a fixed sentence. A real one comes in lesson 22.
+
+A dead worker looks like a quiet night. So the worker and the sweep leave a sign of life after finished work (table `heartbeats`), and `pulse.py`, a separate
+program, rings when the last sign is too old, missing or from the future. A database from before 1 January 2027 gets the table by itself. `worker --hang-after 200`
+plays a process that runs and does nothing, and `--timer` shows why a sign of life must not come from a clock. The morning handover puts open cases first, and its
+numbers must add up: came in = closed + open + not read yet + given up + refused. Simulated: the watcher runs on the same computer, and its message is printed.
 
 What I learned: I can't promise that a job runs only once. I can make the second time harmless: a key made from the content, one transaction, and a loan
 that ends by itself when the worker dies.
@@ -557,6 +591,7 @@ A small classifier for invented complaints. 60 of 730 training rows carry a fals
     py -X utf8 doors.py approve --author bilal --approver saba
     py -X utf8 doors.py docs
     py -X utf8 privacy.py person | members | copy
+    py -X utf8 shelf.py build | ask "question" | check | thief
     py -X utf8 -m unittest test_sources
 
 | Trained on | Average, real mix | QR code fraud found |
@@ -569,6 +604,13 @@ A small classifier for invented complaints. 60 of 730 training rows carry a fals
 What I learned: an average can hide a topic that is completely broken. Papers tell you
 whom to ask, not what is true. And a confidence number tells more than the answer.
 
+`shelf.py` is the search of an assistant, with a toy embedding that counts pieces of
+words. One planted page that repeats the question comes first (0.89 against 0.42). The
+approved list keeps it out, when the index is built and again at each search. It does not
+help against a wrong page that somebody approved. `thief` gets names and topics back from
+the numbers alone. So a vector store needs the same protection as its documents. What real
+embedding models give away: Morris and others, arXiv 2310.06816.
+
 ## Lesson 28: what leaves the bank
 
 One door between the bank and a model. It sends few fields, replaces numbers by labels,
@@ -580,7 +622,9 @@ stand-in. All numbers are invented.
     py -X utf8 gateway.py "Why the fee? My CNIC is 05825-9706008-5"
     py -X utf8 gateway.py --model fooled "Why the fee?"
     py -X utf8 who.py
-    py -X utf8 -m unittest test_gateway
+    py -X utf8 states.py
+    py -X utf8 room.py
+    py -X utf8 -m unittest test_gateway test_states
 
 | Way | Covered | Missed | Wrongly covered |
 |---|---|---|---|
@@ -591,6 +635,11 @@ stand-in. All numbers are invented.
 Known gaps: numbers in words, addresses and e-mail, names in Urdu script, other people's
 names, and stories that fit one person.
 We wrote both the messages and the patterns, so real messages will do worse.
+
+`states.py` searches one letter in the three states of data: locked on the disk (Windows DPAPI),
+locked on the wire (TLS inside one program), and in clear in the crash report of the program that
+works with it. `room.py` is the check before a closed room (confidential computing) gets the key:
+signature, fresh number, no debug mode, known fingerprint. The chip is simulated.
 
 ## Lesson 29: a red team that never forgets
 
@@ -636,4 +685,17 @@ thing that it shows disappears in one copy, it has shown that weakness. A false 
 Before you hand in, don't read `test_capstone.py`, `judge.py` or the end of `capstone.py`: they give things away.
 The envelope `sealed.bin` keeps honest people honest. It is not encrypted.
 
-What I learned: a repair in a copy is not a repair at the bank, and the report must say so.
+After the report, the security profile (added on 1 January 2027, when the bootcamp began to grade one):
+
+    py -X utf8 security_profile.py start  # makes my/profile.yml, an empty form
+    py -X utf8 security_profile.py check  # 12 outcomes of NIST CSF 2.0, all six functions, a file for each rating
+    py -X utf8 security_profile.py gaps   # the gaps, the biggest first
+    py -X utf8 security_profile.py write  # writes my/security-profile.md
+    py -X utf8 -m unittest test_security_profile
+
+The findings say what is broken. The profile says how far the whole bank is, also where you tested nothing: what it does today,
+a rating from 1 to 5 with a file as evidence or the words "no evidence", and a target and a priority that you set. The five biggest
+gaps get an action with an owner and a date, or a role accepts them with a reason. The program checks the form. It opens no key
+and can't know whether a rating is true.
+
+What I learned: a repair in a copy is not a repair at the bank, and the report must say so. And a rating without a file is a hope.

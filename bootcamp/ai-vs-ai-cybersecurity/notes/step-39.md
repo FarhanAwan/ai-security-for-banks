@@ -2,7 +2,7 @@
 
 Step 5 again, with the long addresses: how a computer makes its own address, how a router finds the way, and how a backup waits until it is needed.
 
-- **What:** This page adds what CCNA tests and the bootcamp leaves out: addresses that computers make themselves, typed IPv6 routes, and OSPFv3, the protocol by which routers tell each other the IPv6 ways.
+- **What:** What CCNA tests, the bootcamp's steps leave out and its book now teaches: addresses that computers make themselves, typed IPv6 routes, and OSPFv3, the protocol by which routers tell each other the IPv6 ways.
 - **Why:** Most computers already speak IPv6. If nobody plans it, it still runs, and nobody watches it.
 - **Valmora asked for:** "Our partner bank will reach us by IPv6 next year. Does a failed line hurt IPv6 as little as IPv4?"
 

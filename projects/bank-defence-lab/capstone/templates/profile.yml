@@ -1,0 +1,32 @@
+# The security profile of Marjan Bank. Do it after your report: the report and the retests are your evidence.
+# Check it with:   py -X utf8 security_profile.py check        Write the page:   py -X utf8 security_profile.py write
+# Open NIST's document beside this form: https://doi.org/10.6028/NIST.CSWP.29 (Appendix A, the list of outcomes, from the printed page 16 on).
+
+scope:                      # one sentence: which part of the bank does this profile describe?
+date:                       # the day of your assessment, like 2027-01-08
+
+roles:                      # the roles at the bank that can own an action. Roles, never the names of people
+  -
+  -
+
+outcomes:                   # exactly 12. At least one of each function: GV, ID, PR, DE, RS, RC
+  - id:                     # like PR.AA-05. The number from NIST's document, not from memory
+    wording:                # the outcome in NIST's words
+    today:                  # what the bank does today. One sentence, from the papers and from your tests
+    rating:                 # 1 not started, 2 started, 3 done in part, 4 done, 5 done and tested
+    evidence:               # a file under client/ or my/, like my/REPORT.md. Or: no evidence
+    target:                 # 1 to 5. You decide, from the risk. Not every target is 5
+    priority:               # high, medium or low
+    reason:                 # why this target and this priority? The risk, in one sentence
+
+actions:                    # each of the five biggest gaps (security_profile.py gaps) needs an action, or a line under "accepted"
+  - outcome:                # a number from above
+    action:                 # what is done
+    owner:                  # one of the roles above
+    deadline:               # a date after the date of the profile
+    needs:                  # what must be there first: money, people, a decision
+
+accepted: []                # a big gap that stays open on purpose. Like:
+#  - outcome: RC.CO-04
+#    by: head of security   # a role that may accept the bank's risk. Not the tester
+#    why: one sentence that the board can read

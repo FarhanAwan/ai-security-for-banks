@@ -2,7 +2,7 @@
 
 Do it all again for a client who isn't a bank, from the first meeting to the handover. Here it is a hospital, where a wrong security action can hurt a patient.
 
-- **What:** You design and build a small hospital network in the lab, attack it with permission, fix it, connect it to Sentinel, run a timed incident, write the report and a one-page offer, and defend your work.
+- **What:** You design and build a small hospital network in the lab, attack it with permission, fix it, connect it to Sentinel, run a timed incident, write the report, a security profile and a one-page offer, and defend your work.
 - **Why:** Doing it twice shows what you really learned, and what was only true for the bank.
 - **Valmora asked for:** "A friend runs a group of hospitals. They want what we have: a network that holds, a defender day and night, and an offer their board can decide on."
 
@@ -13,6 +13,7 @@ Do it all again for a client who isn't a bank, from the first meeting to the han
 - No signature, no packet.
 - Three companies, six directions. Zero leaks.
 - Promise what you measured. Count the people.
+- Profile first. The offer names three gaps.
 - Defence, five minutes at most: one attack, one drill, one rail, one decision.
 - Exam: all CCNA and all SecAI+ domains, says the course. PCCD-F Paper S for the questions.
 
@@ -93,7 +94,7 @@ Do it all again for a client who isn't a bank, from the first meeting to the han
 ### What do you promise in the offer?
 
 - **Options:** "24/7 protection"; Numbers that you measured, and who does what
-- **Chosen:** Suggested: "a case within 5 minutes, day and night. Your own on-call person approves. We answer by phone on weekdays, 9 to 18." (you will decide this)
+- **Chosen:** Suggested: "a case within 5 minutes, day and night. Your own on-call person approves. We answer by phone on weekdays, 9 to 18." And the three gaps from the action plan to close first. (you will decide this)
 - **Why:** One seat day and night needs more than four people.
 - **Cost:** It sounds smaller than the competitor's page.
 - **Decide differently when:** You have a partner for the nights. Then promise it, and test it at 03:00.
@@ -115,6 +116,7 @@ Do it all again for a client who isn't a bank, from the first meeting to the han
 | Start the hospital lab from nothing | It lives in files | Commands that only you remember |
 | Six directions between three companies | Nobody sees another's cases | A new table without row rules |
 | Each finding has a fix, a test and a rule | The loop is closed | "Fixed" with nothing behind it |
+| Open the proof behind five profile ratings | Each links to evidence in `capstone/` or says there is none | A rating copied from the bank |
 | Sign an alert with the hospital's key and write "valmora" in it | The key decides the company | An alert that lands at the wrong client |
 | Ask Sentinel to isolate a treatment device | The bridge refuses, even with a yes | The hospital's list was never loaded |
 | Let someone else run the stop switch from your page | The handover works | A manual only its writer understands |
@@ -131,6 +133,6 @@ Do it all again for a client who isn't a bank, from the first meeting to the han
 
 ## Say it in 30 seconds
 
-I helped a second organisation, a hospital in my lab, with the same method that I used for a bank. First I asked what must never stop. Then I got written permission, tested, repaired and proved it. The same AI watches both, but neither can see the other. And nobody cuts off a machine at a bed without asking the ward.
+I helped a second organisation, a hospital in my lab, with the method I used for a bank. First I asked what must never stop. Then I got written permission, tested, repaired and proved it. The same AI watches both, but neither can see the other. Nobody cuts off a machine at a bed without asking the ward.
 
 _Made by build.py from content/step_33.py. Change the content file, not this page._

@@ -15,6 +15,11 @@ targets:                     # the only addresses that we may scan
   - 10.66.20.0/24            # servers
   - 10.66.30.0/24            # payments
 
+owners:                      # whose is it, and who of them said yes? A bank can't say yes for a machine that belongs to somebody else
+  10.66.20.0/24: {owner: Sitara Bank, yes_from: Saba, date: 2026-12-25}
+  10.66.30.0/24: {owner: Sitara Bank, yes_from: Saba, date: 2026-12-25}
+  10.66.30.10/32: {owner: the supplier who looks after the payment program, yes_from: their head of operations, date: 2026-12-25}
+
 excluded:                    # never, even if somebody adds a bigger block above
   10.66.50.0/24: guests bring their own phones, and those don't belong to the bank
   10.66.255.0/24: a fault on the lines between the routers would stop all branches

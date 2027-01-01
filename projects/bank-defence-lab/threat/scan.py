@@ -20,11 +20,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 TCP = "1-1024,1433,3389,8080,8443"        # the well-known doors, plus four that banks often have open
 UDP = "53,67,514"                         # names, addresses, log messages
-FIELDS = ["system", "goal", "approved_by", "tester", "from", "until", "places", "targets", "excluded", "never", "if_something_breaks"]
+FIELDS = ["system", "goal", "approved_by", "tester", "from", "until", "places", "targets", "owners", "excluded", "never", "if_something_breaks"]
 
 
 class Refused(Exception):
     """The permission doesn't cover this."""
+
+
+def owners_said_yes(owners, net, asked, today):
+    """Raises Refused unless everybody who owns a part of this network said yes, on or before today."""
+    if not isinstance(owners, dict):
+        raise Refused("owners must be a list of networks, each with owner, yes_from and date")
+    touched = [(ipaddress.ip_network(n), o if isinstance(o, dict) else {}) for n, o in owners.items()]
+    touched = [(n, o) for n, o in touched if n.overlaps(net)]
+    if not any(net.subnet_of(n) for n, _ in touched):
+        raise Refused(f"nobody wrote down whose {asked} is. First find the owner, then ask for a yes")
+    for n, o in touched:                                                 # a small entry inside a big one counts too: one machine can have another owner
+        who = o.get("owner") or "somebody"
+        if not (o.get("owner") and o.get("yes_from")):
+            raise Refused(f"{asked} touches {n}, which belongs to {who}, and there is no yes from them")
+        if not isinstance(o.get("date"), datetime.date) or o["date"] > today:
+            raise Refused(f"{asked} touches {n}: the yes of {who} has no date, or a date that hasn't come yet")
 
 
 def check(scope, place, targets, today):
@@ -54,6 +70,7 @@ def check(scope, place, targets, today):
             raise Refused(f"{t} touches a network that is excluded")
         if not any(net.subnet_of(a) for a in allowed):
             raise Refused(f"{t} is not in the list of targets")
+        owners_said_yes(scope["owners"], net, t, today)
         nets.append(net)
     return nets
 

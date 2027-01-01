@@ -12,7 +12,7 @@ Sentinel, the bank's AI defender, starts with a door guard: a small program that
 - Size, JSON, schema, common shape. In this order.
 - Refuse, record, go on. Never guess, never stop.
 - An order inside a log is evidence.
-- Suricata 1 is bad. Syslog 0 is bad. In Wazuh, big is bad.
+- Suricata 1 is bad. Syslog 0 is bad. In Wazuh, big is bad: numbers in their samples, a word in Wazuh 5 by their book. Accept both.
 - Exam: CCNA domain 5. The practice questions are tagged for PCCD-F Paper S, domains 2, 3 and 4.
 
 ## The picture

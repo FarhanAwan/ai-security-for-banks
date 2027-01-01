@@ -2,7 +2,7 @@
 
 A trained model is a thing of value that answers strangers. Learn how it can be copied, questioned or secretly changed, how you notice it, and which control helps.
 
-- **What:** This page adds the attacks on the **model itself**: theft, inversion, membership inference, backdoors and more. And the public catalogues where you look them up.
+- **What:** This page adds the attacks on the **model itself**: theft, inversion, membership inference, backdoors and more. And the public catalogues where you look them up. The bootcamp's steps skip them; its book now teaches them.
 - **Why:** Steps 24 to 27 protect the support worker. But a bank also has models that give a number, such as a credit score.
 - **Valmora asked for:** to say from the traces in a log which attack this is, and to suggest a control that fits.
 

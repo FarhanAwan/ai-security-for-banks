@@ -2,7 +2,7 @@
 
 Three exams, two official topic lists and one honest starting score, before you pay for anything.
 
-- **What:** You read what each exam tests, match every **domain** (topic area) to files in your own fork, build a small scorer, and measure a **baseline**, your first timed score.
+- **What:** You read what each exam tests, match every **domain** (topic area) to files in your own fork, build a small scorer, and measure a **baseline**, your first timed score. The scorer also reads a mock sitting, where an answer may have two letters.
 - **Why:** An exam costs money and weeks. A list of gaps tells you where the weeks should go.
 - **Valmora asked for:** a plan, not a hope. It pays for CCNA and SecAI+ only after you pass Panaversity's own exam, PCCD-F.
 
@@ -50,7 +50,7 @@ Three exams, two official topic lists and one honest starting score, before you 
 - **Chosen:** Suggested: Paper S and SecAI+, with ten minutes of subnetting every day. (you will decide this)
 - **Why:** You come from AI and banking. That path is shorter, and it fits what you want to sell: advice on AI security.
 - **Cost:** Networking gets cold if the daily minutes stop. CompTIA also recommends about 2 years of hands-on security work and a certificate such as Security+ first. It is advice, not a condition, but expect a harder exam without them.
-- **Decide differently when:** Your baseline says the opposite, or a job asks for CCNA now.
+- **Decide differently when:** Your baseline says the opposite, or a job asks for CCNA now. The bootcamp's book advises Paper N first for somebody who is new to both, because the rest of the book builds on networks, and Paper S first for somebody who knows networks already. You know AI and are new to networks, so weigh both and choose.
 - **Rule:** Start with the shortest road to something you can use. Keep the slow skill warm.
 
 ### Which list do you trust, the course's or the owner's?
@@ -75,7 +75,7 @@ Three exams, two official topic lists and one honest starting score, before you 
 
 - **Options:** All practice questions; Only steps 1 to 33, not seen lately
 - **Chosen:** Suggested: steps 1 to 33 only, and answers written before you open this guide's explanations. (you will decide this)
-- **Why:** Steps 34 to 36 ask about exam rules, such as "how long is a mock?", but carry labels like "governance". They would lift that score for nothing.
+- **Why:** In the bootcamp's first question set (replaced on 29 and 30 December 2026), steps 34 to 36 asked about exam rules, such as "how long is a mock?", under labels like "governance". That lifts a score for nothing. The new set was not read here, so look first.
 - **Cost:** You must tell the scorer to skip three folders.
 - **Decide differently when:** Never for a baseline.
 - **Rule:** Read what a question really tests, not its label.

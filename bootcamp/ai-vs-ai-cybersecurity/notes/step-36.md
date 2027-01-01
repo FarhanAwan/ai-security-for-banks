@@ -9,7 +9,7 @@ Four timed sittings, one rule written before the results, and a clear answer to 
 ## Remember
 
 - Gate: both mocks 80 percent, no domain under 60. Aim for 85.
-- Never open a `mock-` folder before the clock runs.
+- Never open a `mock-` folder before the clock runs. Sit it on its page, on paper or with the skill.
 - 72 seconds a question in Paper N, 60 in Paper S.
 - Retry: Cisco 5 days, CompTIA none before the second try, 14 days before later ones. PCCD-F 14 days (draft).
 - Change something before you try again. Write the stop rule first.
@@ -18,7 +18,7 @@ Four timed sittings, one rule written before the results, and a clear answer to 
 ## The picture
 
 ```text
- trial mock written by your agent (doesn't count)
+ book's practice exam, 40 questions (trial run)
    |
    v
  Mock A ---- under 80, or a domain under 60 --+
@@ -39,12 +39,12 @@ Four timed sittings, one rule written before the results, and a clear answer to 
 
 ## The flow
 
-1. You, timed, no AI -> Mock skill, scorer: begin Paper S, Mock A
+1. You, timed, no AI -> Mock and scorer: begin Paper S, Mock A
 2. You, timed, no AI: two rounds
-3. Mock skill, scorer -> You, timed, no AI: 52 of 60: passed
+3. Mock and scorer -> You, timed, no AI: 52 of 60: passed
 4. You, timed, no AI: drill governance
-5. You, timed, no AI -> Mock skill, scorer: begin Mock B, days later
-6. Mock skill, scorer -> You, timed, no AI: 53 of 60: passed
+5. You, timed, no AI -> Mock and scorer: begin Mock B, days later
+6. Mock and scorer -> You, timed, no AI: 53 of 60: passed
 7. You, timed, no AI: decide, in writing
 8. You, timed, no AI -> PCCD-F, then CompTIA: sit Paper S
 9. You, timed, no AI -> PCCD-F, then CompTIA: book SecAI+
@@ -93,14 +93,14 @@ Four timed sittings, one rule written before the results, and a clear answer to 
 - **Chosen:** Best guess, mark it, go on, return at the end. (given by the bootcamp)
 - **Why:** Paper N gives you 72 seconds for a question, Paper S 60. Five minutes on one costs four others.
 - **Cost:** You leave with a bad feeling, and must trust the plan.
-- **Decide differently when:** The exam doesn't let you go back. Candidates report this about Cisco's exams. Then decide once and move on.
+- **Decide differently when:** The exam doesn't let you go back. The bootcamp's step 36 still teaches "flag and return", and for the mocks it fits. Its book says more for the real exams: for PCCD-F the way back is not decided yet for the first cohort, and in CCNA you may skip a question but can't come back to it. So ask "can I come back?" before the first question. If not, decide once and move on.
 - **Rule:** Each point costs the same. Buy the cheap ones first.
 
 ### Do the mocks prepare you for the real exam?
 
 - **Options:** Yes, they copy it; Only in part
 - **Chosen:** Suggested: only in part. For CCNA, do one mock written by your agent without ever going back, and type each configuration line of Cisco's list in Packet Tracer. For SecAI+, practise with logs, access rules and prompts, not only with letters. (you will decide this)
-- **Why:** The mocks have four options and one right answer. Both outside exams also have tasks where you do something.
+- **Why:** The mocks are written questions. Most have four options and one right answer, some are choose two, matching or ordering, and half sit on shared cases. Both outside exams also have tasks where you do something.
 - **Cost:** Extra hours without a score.
 - **Decide differently when:** The outside exam has the same form as the test.
 - **Rule:** Practise in the form in which you will be tested.

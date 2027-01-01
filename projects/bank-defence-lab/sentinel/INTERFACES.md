@@ -10,7 +10,7 @@ Start everything from `projects/bank-defence-lab/`: `py -X utf8 -m sentinel.door
 | Folder | Lesson | Reads | Writes |
 |---|---|---|---|
 | `door/` | 19 | log lines from outside | `alerts` and `queue` (in one transaction), `refusals` |
-| `cases/` | 20 | `queue`, `alerts` | `cases`, `case_alerts`, `budget`, `notices` |
+| `cases/` | 20 | `queue`, `alerts` | `cases`, `case_alerts`, `budget`, `notices`, `heartbeats` (made by `cases/pulse.py`), and `findings` when a person closes a case |
 | `tenants/` | 21 | the shapes here | its own tables in PostgreSQL and SQL Server |
 | `triage/` | 22 | `cases`, `alerts` | `findings`, `proposals` |
 | `approval/` | 23 | `proposals` | `approvals`, `orders` |

@@ -63,7 +63,7 @@ Notice that strangers sign in as your customers, stop the money before it leaves
 ### What if nobody decides about a held payment?
 
 - **Options:** It goes out; It is cancelled; It waits for ever
-- **Chosen:** Suggested: cancelled after a fixed time. The money stays and the customer is told. (you will decide this)
+- **Chosen:** Suggested: cancelled after a fixed time. The money stays and the customer is told. The bootcamp's book adds another way: before the time is over, a second person is called. (you will decide this)
 - **Why:** If silence means yes, an attacker needs only a busy night.
 - **Cost:** People at night, or angry calls in the morning.
 - **Decide differently when:** Salary files: call a named person instead.

@@ -90,6 +90,36 @@ class Permission(unittest.TestCase):
     def test_empty_file_is_refused(self):
         self.refused(scope={})
 
+    def test_the_supplier_has_not_said_yes(self):
+        self.scope["owners"]["10.66.30.10/32"]["yes_from"] = None
+        self.refused(targets=["10.66.30.10"])
+        self.refused(targets=["10.66.30.0/24"])                          # the block holds the supplier's machine, and the bank's yes doesn't cover it
+        self.assertEqual(len(scan.check(self.scope, "staff1", ["10.66.20.0/24"], DAY)), 1)
+
+    def test_a_yes_for_the_block_is_no_yes_for_the_machine_inside(self):
+        with self.assertRaisesRegex(scan.Refused, "supplier"):
+            self.scope["owners"]["10.66.30.10/32"].pop("yes_from")
+            scan.check(self.scope, "staff1", ["10.66.30.0/24"], DAY)
+
+    def test_an_address_without_an_owner_is_refused(self):
+        del self.scope["owners"]["10.66.20.0/24"]
+        self.refused()
+        self.scope["owners"]["10.66.20.0/25"] = {"owner": "Sitara Bank", "yes_from": "Saba", "date": DAY}
+        self.refused()                                                   # only half of the network has an owner
+
+    def test_a_yes_needs_a_day_that_has_come(self):
+        for date in (None, "yesterday", datetime.date(2026, 12, 27)):
+            self.scope["owners"]["10.66.20.0/24"]["date"] = date
+            self.refused()
+
+    def test_owners_as_text_or_without_a_name_are_refused(self):
+        self.scope["owners"]["10.66.20.0/24"] = "Sitara Bank said yes"
+        self.refused()
+        self.scope["owners"] = "all ours"
+        self.refused()
+        self.scope["owners"] = None
+        self.refused()
+
 
 class Inventory(unittest.TestCase):
     def rows(self, known=None, drop=()):

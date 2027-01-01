@@ -9,7 +9,7 @@ a number from MITRE ATT&CK, something that stops it, something that shows it, an
     cd threat
     python3 ../net/bank.py up
     python3 forgotten.py plant                       # the old page, only until the bank is closed
-    python3 scan.py staff1 10.66.20.0/24             # refused unless scope.yml allows it
+    python3 scan.py staff1 10.66.20.0/24             # refused unless scope.yml allows it, and every owner said yes
     python3 scan.py logs 10.66.20.0/24
     python3 scan.py logs 10.66.20.0/24 --udp
     python3 inventory.py out/*.xml                   # what runs that nobody listed?
@@ -17,7 +17,7 @@ a number from MITRE ATT&CK, something that stops it, something that shows it, an
     python3 signs.py python3 scan.py staff1 10.66.20.50
     python3 ../net/bank.py down
     python3 threat.py check                          # "build" writes the document
-    python3 -m unittest test_threat                  # 42 tests, no network
+    python3 -m unittest test_threat                  # 47 tests, no network
 
 `sample/` holds our scans of 25 December 2026, so the tests and the comparison also run without the bank. The repair of
 `forgotten.py` lives until `bank.py down` or `reload`. The lasting one is in the table:

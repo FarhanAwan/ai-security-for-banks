@@ -1,10 +1,10 @@
 # Step 32: Incident response and governance
 
-Lead a bad day from the first alarm to the last report: stop the harm, keep the evidence, bring the bank back in the right order, tell the right people on time. Then prove all of it to an auditor.
+Lead a bad day from first alarm to last report: stop the harm, keep the evidence, bring the bank back, tell the right people on time. Then prove it to an auditor.
 
-- **What:** You write a plan for the bad day, build a switch that turns off online banking, run a timed drill, draft the notices, hold a review without blame, and link each protection to a standard and to proof.
-- **Why:** On the day itself nobody has time to decide who decides.
-- **Valmora asked for:** "The rival bank needed three days to say what happened. I want to know in an hour, tell the regulator on time, and show any auditor that our controls work."
+- **What:** A plan for the bad day, a switch that turns off online banking, a timed drill, draft notices, a review without blame, each protection linked to a standard and to proof, and a security profile: today, target, gaps.
+- **Why:** On the day nobody has time to decide who decides.
+- **Valmora asked for:** "The rival bank needed three days to say what happened. I want to know in an hour, tell the regulator on time, and show any auditor our controls work."
 
 ## Remember
 
@@ -13,6 +13,7 @@ Lead a bad day from the first alarm to the last report: stop the harm, keep the 
 - Restore what the others stand on, from a checked copy.
 - Notice: known, unknown, next message.
 - No proof? Say so, with owner and date.
+- Profile: today, target, gap, plan.
 - Exam: SecAI+ domains 3 (AI-assisted security) and 4 (governance, risk and compliance). PCCD-F Paper S.
 
 ## The picture
@@ -104,6 +105,15 @@ Lead a bad day from the first alarm to the last report: stop the harm, keep the 
 - **Decide differently when:** A client sells AI itself. Then look at ISO/IEC 42001, a standard for managing AI.
 - **Rule:** Every machine that decides has a person who answers for it.
 
+### How do you set a target that you can defend?
+
+- **Options:** 5 everywhere; What the risk needs, with a reason
+- **Chosen:** Suggested: the second. Fill in the targets yourself, before you ask the agent. It may challenge them, not change them. (you will decide this)
+- **Why:** The step says a target isn't always 5: fit it to the risk, the regulator's rules and what the bank can pay for.
+- **Cost:** One line of reason per outcome.
+- **Decide differently when:** The regulator names the level.
+- **Rule:** A target without a reason is a wish.
+
 ## Tests
 
 | Test | Proves | Catches |
@@ -111,20 +121,21 @@ Lead a bad day from the first alarm to the last report: stop the harm, keep the 
 | Press the switch, with a session already open | The app is off, also for the thief | Only new connections are blocked |
 | A branch works while the switch is on | You closed one door, not the bank | A hidden dependency |
 | Pick five answers for the auditor and open the proof | The link shows what the answer says | "Yes" with a policy behind it |
+| Open the proof behind five profile ratings | Each rests on a file or says "no evidence", in all six functions | A rating from memory |
 | Restore one server on an empty network, with a clock | Your promise about hours is true | A backup without its key |
 | Hash the evidence again | Nothing changed | Somebody opened the original |
 
 ## Recipe for another business
 
 1. One page: who leads, who writes, who decides, phone numbers on paper.
-2. One switch per service that customers use, tested twice a year.
+2. One switch per customer service, tested twice a year.
 3. A list of what comes back first, with hours.
 4. One backup copy out of reach, one restore each quarter.
-5. Drafts of the notices, with gaps for the facts.
-6. After each drill: three changes, each with a name and a date.
+5. Draft notices, with gaps for the facts.
+6. After each drill: three changes with name and date.
 
 ## Say it in 30 seconds
 
-When something goes wrong, one named person leads. We close only the service under attack, so branches keep working. We save the traces before we repair. We bring things back in an order that we agreed before, from a copy that the attacker couldn't reach. We tell the regulator and customers early what we know. And for every protection we can show proof.
+One named person leads. We close only the service under attack, so branches keep working. We save the traces before we repair. We bring things back in an agreed order, from a copy the attacker couldn't reach. We tell the regulator and customers early. For every protection we show proof, and we know our gaps.
 
 _Made by build.py from content/step_32.py. Change the content file, not this page._

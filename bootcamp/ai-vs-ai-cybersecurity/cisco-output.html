@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Read this output: AI vs. AI cyber defence theory guide</title>
+<link rel="stylesheet" href="assets/course.css">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<div class="wrap">
+<div class="coursebar"><a href="../../index.html">Course Home</a><span><a href="index.html">Big picture</a> · <a href="their-book.html">Their book</a> · <a href="technology.html">Technology</a> · <a href="decisions.html">Decisions</a> · <a href="exam-words.html">Exam words</a> · <a href="cisco-output.html">Read this output</a></span></div>
+<header class="top"><span class="eyebrow">AI vs. AI cyber defence theory guide</span><h1>Read this output</h1><p class="lede">CCNA wants you to find faults with <code>show</code> commands. My lab runs FRRouting and Linux, so here are the Cisco screens that the lab never showed you, each with one fault or one trap in it.</p></header>
+<nav class="routine" aria-label="Groups"><ol><li><a href="#vlans-and-trunks">VLANs and trunks</a></li><li><a href="#bundles-and-neighbours">Bundles and neighbours</a></li><li><a href="#spanning-tree">Spanning tree</a></li><li><a href="#routes-and-ospf">Routes and OSPF</a></li><li><a href="#ipv6-and-wireless">IPv6 and wireless</a></li></ol></nav>
+<section class="step"><h2>Before you start</h2><p><b>How to use it:</b> look at the output first and say aloud what you see. Then read the three lines under it. Then answer the question before you open it.</p>
+<p><b>Where the outputs come from:</b> I wrote them by hand in Cisco's form, with invented names and addresses. No Cisco device stands in this lab. A real one shows more lines and other spaces, and it differs between models. The words and the columns you must know are the same.</p>
+<p>Read the theory in the bootcamp's book first (<a href="their-book.html">chapters 7 to 12</a>). For real practice you need Cisco's own simulator, Packet Tracer, or real devices.</p>
+<p><b>Topic numbers</b> are from version 2.0 of Cisco's list, like everywhere in this guide. That exam starts on 3 February 2027. Version 1.1 has other numbers.</p></section>
+<section class="step" id="vlans-and-trunks"><div class="stephead"><h2>VLANs and trunks</h2><p class="muted">Steps 3 and 38 of this guide, Lesson 2. CCNA v2.0: 2.1, 2.2 and 2.4.</p></div><article class="tcard" id="show-vlan-brief"><div class="concept-head"><h3>show vlan brief</h3></div>
+<div class="codebox"><pre>SW-KHI# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi1/0/11, Gi1/0/12
+10   TELLERS                          active    Gi1/0/1, Gi1/0/2, Gi1/0/3
+30   CAMERAS                          active    Gi1/0/7
+999  PARKED                           act/lshut</pre></div>
+<dl><dt>What you see</dt><dd>Which <b>access</b> ports belong to which VLAN. The cameras have their own one. <code>act/lshut</code> at VLAN 999 means: it exists, but somebody shut it down on this switch.</dd><dt>Easy to miss</dt><dd>Port Gi1/0/24, the trunk to the next switch, isn't there. That is normal: a trunk carries many VLANs and belongs to none.</dd><dt>The fault</dt><dd>Gi1/0/11 and 12 are still in VLAN 1. Every port starts there, so these two were forgotten. Move them to an unused VLAN and shut them down.</dd></dl><details><summary>You delete VLAN 30 with <code>no vlan 30</code>. What happens to the camera on Gi1/0/7?</summary><p>It goes silent. The port still says VLAN 30, but that VLAN doesn't exist any more. The port doesn't move back to VLAN 1 by itself, and it disappears from this list.</p></details></article><article class="tcard" id="show-interfaces-trunk"><div class="concept-head"><h3>show interfaces trunk</h3></div>
+<div class="codebox"><pre>SW-KHI# show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi1/0/24    on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi1/0/24    10,20,30
+
+Port        Vlans allowed and active in management domain
+Gi1/0/24    10,30
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi1/0/24    10</pre></div>
+<dl><dt>What you see</dt><dd>Three lists, each one shorter. Allowed: what you typed. Active: what also <b>exists</b> on this switch. Forwarding: what really passes now.</dd><dt>Easy to miss</dt><dd>The native VLAN carries frames without a tag. It must be the same on both ends, and it shouldn't be VLAN 1.</dd><dt>The fault</dt><dd>VLAN 20 is missing in the second list: nobody created it here. VLAN 30 is missing in the third: spanning tree blocks it on this port, perhaps rightly, because another way is open.</dd></dl><details><summary>VLAN 50 is new, and you type <code>switchport trunk allowed vlan 50</code> on this port. What did you just do?</summary><p>You replaced the whole list. Only VLAN 50 is allowed now, and the tellers behind this trunk are offline. With the word <code>add</code> the old list stays: <code>switchport trunk allowed vlan add 50</code>.</p></details></article><article class="tcard" id="will-it-become-a-trunk-dtp"><div class="concept-head"><h3>Will it become a trunk? (DTP)</h3></div>
+<div class="codebox"><pre>SW-FLOOR2# show interfaces Gi1/0/8 switchport
+Name: Gi1/0/8
+Switchport: Enabled
+Administrative Mode: dynamic auto
+Operational Mode: static access
+Negotiation of Trunking: On</pre></div>
+<dl><dt>What you see</dt><dd><b>Administrative</b> is what somebody set. <b>Operational</b> is what came out. DTP is the protocol with which two Cisco ports agree on a trunk.</dd><dt>Easy to miss</dt><dd><code>dynamic auto</code> only waits to be asked. <code>dynamic desirable</code> asks. <code>trunk</code> is a trunk in any case, and by default it also asks.</dd><dt>The fault</dt><dd>This port should be a trunk, and it is an access port: only one VLAN passes. Probably the other end is <code>dynamic auto</code> too, so both wait. Set <code>switchport mode trunk</code> on both ends.</dd></dl><details><summary>Why does a bank set <code>switchport mode access</code> and <code>switchport nonegotiate</code> on the port of a teller?</summary><p>So that a laptop on that port can't ask for a trunk and then reach other VLANs. <code>mode access</code> refuses every trunk. <code>nonegotiate</code> also stops the DTP messages, so the port doesn't even talk about it.</p></details></article></section><section class="step" id="bundles-and-neighbours"><div class="stephead"><h2>Bundles and neighbours</h2><p class="muted">Steps 3 and 37. CCNA v2.0: 2.1 (bundles) and 2.3 (CDP, LLDP).</p></div><article class="tcard" id="show-etherchannel-summary"><div class="concept-head"><h3>show etherchannel summary</h3></div>
+<div class="codebox"><pre>SW-KHI# show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        R - Layer3      S - Layer2
+        U - in use
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------
+1      Po1(SU)         LACP      Gi1/0/21(P)    Gi1/0/22(s)
+2      Po2(SD)         LACP      Gi1/0/23(I)</pre></div>
+<dl><dt>What you see</dt><dd><b>Po1(SU)</b>: Layer 2, in use. It works, with one of its two cables. LACP is the open protocol with which both ends agree on a bundle.</dd><dt>Easy to miss</dt><dd>One conversation stays on one cable. Two cables of 1 Gbit/s carry more conversations, but one single copy doesn't get faster than 1 Gbit/s.</dd><dt>The fault</dt><dd>Gi1/0/22 is suspended (s): something on this port doesn't match the others, such as speed or the list of VLANs. Gi1/0/23 is alone (I): no LACP comes from the other side. Some models show <b>s</b> in that case too, so look at the other end as well.</dd></dl><details><summary>Left side <code>passive</code>, right side <code>passive</code>. Is there a bundle? And with <code>on</code> against <code>active</code>?</summary><p>No, and no. Passive only answers, so nobody asks. <code>on</code> doesn't speak LACP at all, so <code>active</code> gets no answer. The side with <code>on</code> still believes in its bundle, and that can even make a loop.</p></details></article><article class="tcard" id="show-cdp-neighbors"><div class="concept-head"><h3>show cdp neighbors</h3></div>
+<div class="codebox"><pre>SW-KHI# show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+RTR-KHI          Gig 1/0/23        138             R S I  ISR4431/K Gig 0/0/1
+SW-FLOOR2        Gig 1/0/24        151              S I   WS-C2960X Gig 1/0/1</pre></div>
+<dl><dt>What you see</dt><dd><b>Local Intrfce</b> is my port. <b>Port ID</b> is the port at the neighbour. So my 24 goes to port 1 of SW-FLOOR2.</dd><dt>Easy to miss</dt><dd>CDP lets a device introduce itself to the device at the other end of the cable. It is Cisco's own: a message each 60 seconds, forgotten after 180. LLDP is the open standard: 30 and 120, and on many Cisco switches you must switch it on with <code>lldp run</code>.</dd><dt>The fault</dt><dd>None. But everybody who listens on this cable reads the model and often the version of your switch. Switch it off towards guests, providers and staff computers: <code>no cdp enable</code> on the port. Where a Cisco phone is connected, leave it on: the phone learns its VLAN from it.</dd></dl><details><summary>The drawing says that port 24 goes to SW-FLOOR3. What do you do?</summary><p>Look from the other side too. CDP shows what is connected now, and the drawing shows what somebody planned. Then ask which of the two is wrong: correct the drawing, or move the cable.</p></details></article></section><section class="step" id="spanning-tree"><div class="stephead"><h2>Spanning tree</h2><p class="muted">Steps 3 and 38. CCNA v2.0: 2.5. Without it, one second cable between two switches can stop a whole branch.</p></div><article class="tcard" id="show-spanning-tree-vlan-10"><div class="concept-head"><h3>show spanning-tree vlan 10</h3></div>
+<div class="codebox"><pre>SW-FLOOR2# show spanning-tree vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     0c11.67aa.0100
+             Cost        4
+             Port        1 (GigabitEthernet1/0/1)
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     0c11.67aa.0200
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi1/0/1             Root FWD 4         128.1    P2p
+Gi1/0/2             Altn BLK 4         128.2    P2p
+Gi1/0/5             Desg FWD 4         128.5    P2p Edge</pre></div>
+<dl><dt>What you see</dt><dd>Another switch is the root, because 4106 is lower than my 32778. <b>Root</b> is my best way to it. <b>Altn</b> is the spare way, and it is blocked. <b>Desg</b> serves what hangs behind it.</dd><dt>Easy to miss</dt><dd>32778 is 32768 plus the VLAN number 10. 4106 is 4096 plus 10. That is why you can set priorities only in steps of 4096. And cost 4 is a cable of 1 Gbit/s in the short scale. Newer switches often use the long scale, where the same cable costs 20000.</dd><dt>The fault</dt><dd>None. BLK is no fault here (the rapid version calls this state <b>discarding</b>): the blocked cable is what keeps the loop away. It takes over when port 1 dies.</dd></dl><details><summary>How do you recognise the root switch itself in this output?</summary><p>It says "This bridge is the root", Root ID and Bridge ID are the same, and it has no root port: all its ports are designated.</p></details></article><article class="tcard" id="show-interfaces-status-err-disabled"><div class="concept-head"><h3>show interfaces status err-disabled</h3></div>
+<div class="codebox"><pre>SW-FLOOR2# show interfaces status err-disabled
+
+Port      Name               Status       Reason               Err-disabled Vlans
+Gi1/0/5   MEETING ROOM       err-disabled bpduguard</pre></div>
+<dl><dt>What you see</dt><dd>The switch has closed the port itself. The reason stands beside it.</dd><dt>Easy to miss</dt><dd><b>PortFast</b> lets a computer in at once, without waiting. In the spanning tree list such a port has the type <b>Edge</b>. <b>BPDU Guard</b> belongs to it. A BPDU is the message of spanning tree, and only switches send it. If one arrives here, the port is closed.</dd><dt>The fault</dt><dd>Somebody plugged a switch into the socket of the meeting room. (Many very cheap switches send no BPDU. This guard alone doesn't notice them.)</dd></dl><details><summary>You type <code>shutdown</code> and <code>no shutdown</code>, and a few seconds later it is closed again. Why?</summary><p>The switch is still there and sends its next BPDU. Take the cause away first, then open the port.</p></details></article></section><section class="step" id="routes-and-ospf"><div class="stephead"><h2>Routes and OSPF</h2><p class="muted">Step 5, Lesson 3. CCNA v2.0: 3.1 to 3.3.</p></div><article class="tcard" id="show-ip-route"><div class="concept-head"><h3>show ip route</h3></div>
+<div class="codebox"><pre>RTR-KHI# show ip route
+Codes: L - local, C - connected, S - static, O - OSPF, * - candidate default
+
+Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 203.0.113.1
+      10.0.0.0/8 is variably subnetted, 8 subnets, 5 masks
+O        10.20.0.0/16 [110/3] via 10.99.0.2, 01:12:44, GigabitEthernet0/0/2
+S        10.20.8.0/24 [1/0] via 10.99.0.6
+C        10.66.10.0/25 is directly connected, GigabitEthernet0/0/1
+L        10.66.10.1/32 is directly connected, GigabitEthernet0/0/1
+C        10.99.0.0/30 is directly connected, GigabitEthernet0/0/2
+L        10.99.0.1/32 is directly connected, GigabitEthernet0/0/2
+C        10.99.0.4/30 is directly connected, GigabitEthernet0/0/3
+L        10.99.0.5/32 is directly connected, GigabitEthernet0/0/3
+      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C        203.0.113.0/30 is directly connected, GigabitEthernet0/0/0
+L        203.0.113.2/32 is directly connected, GigabitEthernet0/0/0</pre></div>
+<dl><dt>What you see</dt><dd>In the brackets: first the <b>administrative distance</b> (how much I trust the source), then the <b>metric</b> (how far). C and L come in pairs: my network, and my own address in it. "8 subnets, 5 masks" only counts: eight lines under 10.0.0.0/8, with the lengths /16, /24, /25, /30 and /32.</dd><dt>Easy to miss</dt><dd><b>Gateway of last resort</b> is the default route. If the line says "not set", everything unknown is thrown away.</dd><dt>The fault</dt><dd>None, but one question: who typed 10.20.8.0/24 by hand, and why does it go another way than the rest of 10.20?</dd></dl><details><summary>Which way does a packet to 10.20.8.9 take, and why isn't it decided by 110 against 1?</summary><p>Via 10.99.0.6. The longer prefix, /24, wins over /16. The distance is asked only when two sources offer the <b>same</b> prefix.</p></details></article><article class="tcard" id="show-ip-ospf-neighbor"><div class="concept-head"><h3>show ip ospf neighbor</h3></div>
+<div class="codebox"><pre>RTR-KHI# show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.255.0.2        1   FULL/DR         00:00:36    10.99.0.2       GigabitEthernet0/0/2
+10.255.0.3        1   INIT/DROTHER    00:00:31    10.99.0.6       GigabitEthernet0/0/3</pre></div>
+<dl><dt>What you see</dt><dd><b>FULL</b>: both hold the same map. Good. The dead time counts down from 40 and starts again with each hello. Behind the slash stands the job of the neighbour on a shared network: <b>DR</b> is the main router, <b>BDR</b> its deputy, <b>DROTHER</b> is everybody else.</dd><dt>Easy to miss</dt><dd>On a shared network, two routers that are both DROTHER stay at <b>2WAY</b>. That is right, and no fault.</dd><dt>The fault</dt><dd>10.255.0.3 stays at INIT: I hear it, but it doesn't say my name. So it probably doesn't hear me, for example because of an access list in one direction.</dd></dl><details><summary>There is no line at all for a neighbour. Name three settings to compare.</summary><p>Area, subnet with mask, and the hello and dead times. Also the password, if there is one. The router IDs must be different.</p></details></article></section><section class="step" id="ipv6-and-wireless"><div class="stephead"><h2>IPv6 and wireless</h2><p class="muted">Steps 2, 4 and 39. CCNA v2.0: 1.4 (IPv6 addresses), 1.5 (wireless) and 3.2 (IPv6 routes).</p></div><article class="tcard" id="show-ipv6-interface-brief"><div class="concept-head"><h3>show ipv6 interface brief</h3></div>
+<div class="codebox"><pre>RTR-KHI# show ipv6 interface brief
+GigabitEthernet0/0/1   [up/up]
+    FE80::E11:67FF:FEAA:101
+    2001:DB8:66:10::1
+GigabitEthernet0/0/2   [up/up]
+    FE80::1</pre></div>
+<dl><dt>What you see</dt><dd>Each port has a <b>link-local</b> address (FE80). It works only on this one cable. The second address is global: other networks can reach it too.</dd><dt>Easy to miss</dt><dd>FF:FE in the middle means that it was built from the MAC address (modified EUI-64). Here that is 0C11.67AA.0101: FFFE goes into the middle, and one bit flips, so 0C becomes 0E. IPv6 doesn't write the zero in front. FE80::1 was typed by hand.</dd><dt>The fault</dt><dd>Port 2 has only a link-local address. For OSPFv3 and as a next hop that is enough. But nobody from another network can ping it.</dd></dl><details><summary>A static route goes to next hop FE80::2. What must the command also name?</summary><p>The port to go out of. FE80::2 can exist on every cable, so the router must know which one: <code>ipv6 route 2001:db8:20::/48 GigabitEthernet0/0/2 FE80::2</code>.</p></details></article><article class="tcard" id="what-a-pc-gets-from-a-router-message"><div class="concept-head"><h3>What a PC gets from a router message</h3></div>
+<div class="codebox"><pre>Router advertisement from FE80::E11:67FF:FEAA:101
+  Router lifetime      1800 seconds
+  Managed flag (M)     0
+  Other flag (O)       1
+  Prefix 2001:DB8:66:10::/64   on-link: yes   autonomous: yes</pre></div>
+<dl><dt>What you see</dt><dd><b>Autonomous: yes</b>: the PC builds its own address from the prefix (<b>SLAAC</b>). M = 0: it needs no address from a DHCPv6 server. O = 1: it asks that server only for the rest, such as the name server.</dd><dt>Easy to miss</dt><dd>If nobody types the gateway by hand, it comes from this message, never from DHCPv6.</dd><dt>The fault</dt><dd>None. This isn't the output of a Cisco command, only the fields of the message in a readable form.</dd></dl><details><summary>The router lifetime is 0. What does the PC do?</summary><p>It doesn't use this router as its way out. Its addresses can be fine. But without another router it reaches nothing outside its own network.</p></details></article><article class="tcard" id="wireless-which-setting-for-which-office"><div class="concept-head"><h3>Wireless: which setting for which office?</h3></div>
+<div class="codebox"><pre>WLAN           Security          Who proves it              Band      Channel
+BANK-STAFF     WPA3-Enterprise   each person, 802.1X        5 GHz     36
+BANK-GUEST     WPA2-Personal     one password for all       2.4 GHz   6
+ATM-BACKUP     WPA2-Personal     one password for all       2.4 GHz   8</pre></div>
+<dl><dt>What you see</dt><dd><b>Enterprise</b> asks a RADIUS server, person by person. <b>Personal</b> has one password. WPA3-Personal uses <b>SAE</b>: a recording of the login can't be used for guessing at home.</dd><dt>Easy to miss</dt><dd>In 2.4 GHz the plan to know is <b>1, 6 and 11</b>: these three don't overlap. 5 GHz has more room and reaches less far.</dd><dt>The fault</dt><dd>ATM-BACKUP is on channel 8 and disturbs channels 6 and 11. And one shared password for cash machines means: who leaves the company takes it along. (This table is mine. No command prints it.)</dd></dl><details><summary>A colleague leaves. What do you change in BANK-STAFF, and what in ATM-BACKUP?</summary><p>In BANK-STAFF close one account. In ATM-BACKUP change the password in the wireless network and on every machine.</p></details></article></section>
+<section class="step"><h3>Sources</h3><ul class="tight small"><li>The ideas follow the bootcamp's book, read on 1 January 2027: <a href="https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/overview/" target="_blank" rel="noopener">Switching</a>, <a href="https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/overview/" target="_blank" rel="noopener">Loops and spanning tree</a>, <a href="https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/overview/" target="_blank" rel="noopener">Routing</a>, <a href="https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/overview/" target="_blank" rel="noopener">Routers that talk</a>, <a href="https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/overview/" target="_blank" rel="noopener">Wireless</a>. Names, numbers and faults here are mine.</li><li>Cisco's <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf" target="_blank" rel="noopener">topic list for CCNA 200-301 v2.0</a>, and <a href="https://www.rfc-editor.org/rfc/rfc4861.txt" target="_blank" rel="noopener">RFC 4861</a> for the router's message.</li><li><b>Compared on 1 January 2027</b> with outputs that others published: VLAN list, trunk, switchport, CDP and the port table of spanning tree with <a href="https://www.practicalnetworking.net/stand-alone/configuring-vlans/" target="_blank" rel="noopener">Practical Networking</a>, the bundle with <a href="https://community.cisco.com/t5/switching/port-channel-issue/td-p/5160620" target="_blank" rel="noopener">a post in Cisco's community</a>, the routes with <a href="https://community.cisco.com/t5/networking-documents/local-host-routes-in-the-routing-table/ta-p/3115433" target="_blank" rel="noopener">an article there</a>, the IPv6 list with <a href="https://ipcisco.com/lesson/ipv6-configuration-on-cisco-packet-tracer/" target="_blank" rel="noopener">IPCisco</a> (Packet Tracer). <b>Not compared with a full sample:</b> the head of the spanning tree output, the err-disabled list and the OSPF list. No output comes from a real device, and Cisco's documentation pages refuse automatic reading. If Packet Tracer shows something else, believe Packet Tracer.</li></ul></section>
+
+</div>
+<script>window.DAY = { id: 'aivsaioutput' };</script>
+<script src="assets/course.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 One change night in the bank: an admin at home logs in safely, changes forty routers, moves a website to a new server, and in the morning the log can tell who did what.
 
-- **What:** This page adds what CCNA tests and the bootcamp leaves out: the DNS records, TACACS+ and RADIUS, SFTP and SCP, the two kinds and two modes of IPsec, reading syslog messages, and Ansible.
+- **What:** What CCNA tests, the bootcamp's steps leave out and its book now teaches: the DNS records, TACACS+ and RADIUS, SFTP and SCP, the two kinds and two modes of IPsec, reading syslog messages, and Ansible.
 - **Why:** Each is easy alone. A change night needs all of them, in the right order.
 - **Valmora asked for:** "On Saturday the website moves and all branch routers get a new log server. On Monday the auditor wants to see who typed what."
 

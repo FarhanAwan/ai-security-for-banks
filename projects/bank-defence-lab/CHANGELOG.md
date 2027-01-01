@@ -2,6 +2,42 @@
 
 A release is a state with a name: what is in it, what is simulated, what is missing. Newest first.
 
+## After bank-defence-v1.0 (no tag yet)
+
+734 tests, all green on 1 January 2027: 89 in part A, 147 in B, 138 in C, 187 in D and 173 in E.
+
+- **Lesson 2** (`lesson-02/loop.py`, 1 January 2027): three switches in a ring. Without spanning tree, one broadcast reached the teller 234 times in two
+  seconds, and 0 of 10 pings came back, because the switches saw the server on two ports. With spanning tree: the old switch becomes the root by accident, a
+  pulled cable costs about 30 seconds and its repair the same again, a silent line 51. A laptop with priority 0 takes the lead, and BPDU Guard and Root
+  Guard stop it. Simulated: the switches are Linux bridges, and each cable has a brake. Only the old 802.1D. The first version said "the teller noticed
+  nothing" after 12 seconds, too early: a switch believes an old message for 20. 14 new tests, so this folder has 25.
+- **Lesson 20** (`sentinel/cases/pulse.py`, `handover.py`, `close.py`, 1 January 2027): a sign of life after finished work, a watcher outside that rings when
+  it is too old, and a morning page made from the database only, with numbers that must add up. A person closes a case with a name and a reason. An older
+  database gets the new table by itself. Repaired: with two workers, one could wait more than 10 seconds for its turn to write and die of "database is
+  locked", so the old test was red now and then. An old reason does not count for a case that new alerts opened again. 13 new tests, so this folder has 33. Simulated: the watcher runs on the same computer, and no phone rings.
+- **Lesson 3** (`lesson-03/spare.py`, `changes.py`, 1 January 2027): a typed spare route that never takes over, because a silent line leaves the router's card
+  up (11.2 seconds of silence, until the line was mended), and the same with a ping over the main line only (3.3 to 3.7 seconds). `changes.py` compares a
+  routing table with a saved one, like `EXCEPT` in both directions, and names new lines that are more exact, a default route from a new source, and lines
+  that now fall to the default route. Simulated: the watcher stands in for IP SLA or BFD. The first "good" table was saved while OSPF was still settling,
+  so every comparison was full of noise. 15 new tests, so this folder has 26.
+- **Lesson 7** (`threat/scope.yml`, `scan.py`, 1 January 2027): the permission names who owns each network and who of them said yes. A machine of a
+  supplier inside the bank's own block needs the supplier's yes, otherwise the whole block is refused. 5 new tests (23 for the permission). The first
+  version called the date field `on`: YAML reads that word as "true", so every scan was refused. It is called `date` now.
+- **Lesson 30** (`capstone/templates/offer.md`): two lines. An offer is no permission, and an AI tool is named in the letter.
+- **Lesson 30** (`capstone/security_profile.py`, 1 January 2027): a security profile of Marjan Bank in the outcomes of NIST CSF 2.0, as the
+  bootcamp's steps 32 and 33 grade it since 30 December 2026. Twelve outcomes, all six functions, today's rating with a file as evidence
+  or "no evidence", your target and priority, the five biggest gaps, and an action plan with owners and dates. 43 tests, no database, no key.
+  The 106 outcome numbers were read from NIST's own document (CSWP 29). The program checks the form of a profile, not whether a rating is true.
+  Part E: 173 tests, all green on 1 January 2027, with lessons 27 and 28 (the capstone folder has 62 of them).
+- **Lesson 28** (`ai-review/gateway/states.py`, `room.py`, `room_worker.py`, 1 January 2027): one letter in the three states of data. It can't be
+  read on the disk (Windows DPAPI) or on the wire (TLS inside one program), and it can be read in the crash report of the program that works with
+  it. `room.py` is the check before a closed room gets the key: signature, fresh number, no debug mode, known fingerprint. Simulated: the chip.
+  Windows only. 10 new tests in `test_states.py`, so this folder has 30.
+- **Lesson 27** (`ai-review/sources/shelf.py`, 1 January 2027): the search of an assistant, with a toy embedding. One planted page that repeats the
+  question comes first (0.89 against 0.42). The approved list keeps it out when the index is built and at each search, and `check` finds rows that are
+  left over. It does not stop a wrong page that somebody approved. `thief` reads names and topics back from the numbers alone. No real embedding model.
+  9 new tests, so this folder has 27.
+
 ## bank-defence-v1.0: the whole course, and a review of a second bank (lessons 25 to 30)
 
 The last release of the course. It holds everything of the releases below, and part E.

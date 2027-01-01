@@ -2,7 +2,7 @@
 
 Let somebody break your lab, find the fault alone, and learn the few AI words that sound alike.
 
-- **What:** You turn the baseline into a plan with hours, run **fault drills** in your lab and **scenario drills** on your AI systems, answer 40 questions about AI basics, and measure again.
+- **What:** You turn the baseline and the "Missed" lines in your step notes into a plan with hours, run **fault drills** in your lab and **scenario drills** on your AI systems, answer 40 questions about AI basics, and measure again.
 - **Why:** Reading a page twice gives you the feeling of knowing it. Finding a fault shows whether you do.
 - **Valmora asked for:** "Don't reread your notes. Break something and fix it." And proof that the weak scores moved.
 

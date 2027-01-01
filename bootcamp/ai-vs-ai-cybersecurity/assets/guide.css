@@ -105,3 +105,10 @@ ol.worksheet{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:
 .worksheet span{display:block;color:var(--muted);font-size:.93rem}
 .worksheet .line{border-bottom:1px solid var(--muted);height:34px}
 @media print{ nav.routine,.stepper,.coursebar,.daynav{display:none} body{background:#fff} }
+
+/* Read in their book first (2027-01-01) */
+.bookfirst{margin:18px 0;border-left:4px solid var(--accent)}
+.bookfirst .bklist{list-style:none;padding-left:0;margin:0;columns:2 260px;column-gap:28px}
+.bookfirst .bklist li{break-inside:avoid;padding:2px 0}
+.bookfirst .bklist li.bkch{margin-top:8px}
+.bookfirst details>summary{cursor:pointer;font-size:.92rem;color:var(--muted)}
