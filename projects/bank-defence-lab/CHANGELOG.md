@@ -4,8 +4,13 @@ A release is a state with a name: what is in it, what is simulated, what is miss
 
 ## After bank-defence-v1.0 (no tag yet)
 
-734 tests, all green on 1 January 2027: 89 in part A, 147 in B, 138 in C, 187 in D and 173 in E.
+774 tests, all green on 1 January 2027: 89 in part A, 147 in B, 138 in C, 187 in D and 213 in E.
 
+- **Lesson 31** (`endpoint/`, 1 January 2027): a stolen laptop in seven situations with real XTS-AES encryption, a list of approved programs against 24 program
+  starts of a public recording, and the proof for one of 420 invented laptops. The list by folder refuses the attacker's tool in Downloads and allows it in
+  Windows\Temp, the one by signer refuses both. The easy sum says 99.5% encrypted, the honest one 96.4%. Simulated: disk, chip and memory are files. The first
+  version of `this_laptop.ps1` printed "no, good" when its question had failed; now it says "can't tell".
+  The second reader found that a loss without a time was called proven by a report from after the loss: the time is required now. 40 tests.
 - **Lesson 2** (`lesson-02/loop.py`, 1 January 2027): three switches in a ring. Without spanning tree, one broadcast reached the teller 234 times in two
   seconds, and 0 of 10 pings came back, because the switches saw the server on two ports. With spanning tree: the old switch becomes the root by accident, a
   pulled cable costs about 30 seconds and its repair the same again, a silent line 51. A laptop with priority 0 takes the lead, and BPDU Guard and Root

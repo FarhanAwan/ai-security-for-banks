@@ -5,7 +5,7 @@
     py -X utf8 release.py B         lessons 7 to 12       (needs SQL Server)
     py -X utf8 release.py C         lessons 13 to 18      (needs SQL Server)
     py -X utf8 release.py D         lessons 19 to 24      (needs SQL Server)
-    py -X utf8 release.py E         lessons 25 to 30      (needs nothing)
+    py -X utf8 release.py E         lessons 25 to 31      (needs nothing)
 """
 import os
 import re
@@ -19,7 +19,7 @@ PARTS = {
     "B": [(7, "threat"), (8, "vuln"), (9, "portal"), (10, "identity"), (11, "outside"), (12, "report")],
     "C": [(13, "detect"), (14, "detect/rules"), (15, "payments/approval"), (16, "payments/scoring"), (17, "payments/controls"), (18, "incident")],
     "D": [(19, "sentinel/door"), (20, "sentinel/cases"), (21, "sentinel/tenants"), (22, "sentinel/triage"), (23, "sentinel/approval"), (23, "sentinel/bridge"), (24, "sentinel/scorecard")],
-    "E": [(25, "ai-review/threat-model"), (26, "ai-review/injection"), (27, "ai-review/sources"), (28, "ai-review/gateway"), (29, "ai-review/ci"), (30, "capstone")],
+    "E": [(25, "ai-review/threat-model"), (26, "ai-review/injection"), (27, "ai-review/sources"), (28, "ai-review/gateway"), (29, "ai-review/ci"), (30, "capstone"), (31, "endpoint")],
 }
 
 

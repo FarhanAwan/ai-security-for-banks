@@ -1,7 +1,7 @@
 # bank-defence-lab
 
 The defence of a small invented bank, built step by step: from the first packet to an AI that asks a person before it acts.
-It is the project of a 30-lesson course, "AI security for banks". Every name, address and account is invented.
+It is the project of a 31-lesson course, "AI security for banks". Every name, address and account is invented.
 
 **Rules:** only our own practice bank is tested. It has no way to the internet. Every attack ends with a repair, a test and an alarm rule.
 
@@ -31,6 +31,7 @@ The learner goes through it lesson by lesson: runs it, breaks it, repairs it and
 | `sentinel/` | The AI defender: door for alerts, cases, two banks apart, an analyst with evidence, a signed yes for one action | Python, SQLite, SQL Server, PostgreSQL, Ubuntu |
 | `ai-review/` | The bank's own AI attacked and defended: chatbot, letters that give orders, poisoned sources, a gateway, a red team in the build | Windows, Python |
 | `capstone/` | A complete AI security review of an invented bank | Windows, Python |
+| `endpoint/` | A stolen laptop with real disk encryption, a list of approved programs, and the proof for one of 420 laptops | Windows, Python |
 
 Models are stand-ins in every test: they answer the way we tell them, often the way an attacker wants. A real model needs its own switch.
 
